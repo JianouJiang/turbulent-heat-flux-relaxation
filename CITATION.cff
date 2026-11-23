@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or these records, please cite this repository. Citation details of the article will be added on publication."
+title: "Turbulent heat-flux relaxation in a plane channel under streamwise-periodic heating and data-driven closure calibration"
+type: software
+authors:
+  - family-names: Jiang
+    given-names: Jianou
+    orcid: "https://orcid.org/0009-0004-6581-0319"
+    affiliation: "Department of Engineering Science, University of Oxford"
+abstract: >-
+  Code and derived records for a study of the turbulent heat flux in plane channel flow:
+  direct numerical simulation at Re_tau = 180 and Pr = 0.71 in which passive scalars share one
+  velocity field and differ only in a streamwise-periodic variation of their heating, budgets of
+  the turbulent heat flux, comparison with public DNS databases up to Re_tau = 5000, and a
+  relaxation closure for the heat flux with two rate constants.
+keywords:
+  - turbulent heat transfer
+  - turbulence modelling
+  - direct numerical simulation
+  - channel flow
+license: MIT
+repository-code: "https://github.com/JianouJiang/turbulent-heat-flux-relaxation"

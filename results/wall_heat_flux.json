@@ -1,0 +1,1067 @@
+{
+ "definition": "Wall heat flux under a streamwise-varying wall temperature, and the coupled test of the closures.\n\n1. Transfer function H(k) = q_w/T_w of the heated wall from the DNS (twelve wavenumbers on the continuation of\n   R1, kh = 2 on R1-R7), against two solutions without any turbulent flux: the Leveque solution (linear shear)\n   and the same equation with the DNS mean velocity (\"laminar\").\n2. Sensitivity of the DNS wall heat flux at kh = 2 to grid, time step and arithmetic precision.\n3. Coupled test: the mean scalar equation solved together with a closure for the fluxes,\n       ikU T + ik q_x + dq_y/dy = alpha (T'' - k^2 T),   T = 1 on the heated wall, 0 on the other,\n   for the relaxation closure (rates from the uniform member of the heated-wall pair, and from the\n   uniform-heat-flux scalar), the same without advection of the fluxes, two eddy diffusivities, and no turbulent\n   flux at all. Scored on the wall heat flux, the mean temperature, both fluxes and the temperature-variance\n   production. Consistency check: the DNS fluxes inserted in the mean equation must return the DNS temperature.\n4. A localized heating by superposition: a Gaussian strip that the twelve harmonics represent accurately, so that\n   no truncation question arises, and a raised-cosine strip of half-width h for comparison.\n\nOutputs: results/wall_heat_flux.{json,md} and results/wall_heat_flux_strip_{gaussian,raised_cosine}.npz.\n",
+ "transfer_function": [
+  {
+   "kh": 0.5,
+   "k_plus": 0.002777777777777778,
+   "wavelength_plus": 2261.946710584651,
+   "amplitude": 0.1272524314749851,
+   "phase": 25.60394023858135,
+   "amplitude_bootstrap": 0.0001338854793563743,
+   "phase_bootstrap": 0.0391915069623785,
+   "over_leveque": 0.9882610101606318,
+   "over_laminar": 1.0081915336240417,
+   "laminar_phase": 31.708180764387336
+  },
+  {
+   "kh": 1.0,
+   "k_plus": 0.005555555555555556,
+   "wavelength_plus": 1130.9733552923256,
+   "amplitude": 0.15755716406648057,
+   "phase": 27.810058142605104,
+   "amplitude_bootstrap": 0.00012060460477135437,
+   "phase_bootstrap": 0.025258206233795377,
+   "over_leveque": 0.9711814876038632,
+   "over_laminar": 0.9821167940776953,
+   "laminar_phase": 31.08027870639489
+  },
+  {
+   "kh": 1.5,
+   "k_plus": 0.008333333333333333,
+   "wavelength_plus": 753.9822368615503,
+   "amplitude": 0.1801660246724037,
+   "phase": 28.762080642931462,
+   "amplitude_bootstrap": 0.00012305534044598776,
+   "phase_bootstrap": 0.021193859457369513,
+   "over_leveque": 0.9701481278119815,
+   "over_laminar": 0.977650858463209,
+   "laminar_phase": 30.7802612082144
+  },
+  {
+   "kh": 2.0,
+   "k_plus": 0.011111111111111112,
+   "wavelength_plus": 565.4866776461628,
+   "amplitude": 0.1986947061845521,
+   "phase": 29.227745761734695,
+   "amplitude_bootstrap": 0.0001337489311510759,
+   "phase_bootstrap": 0.015340914296089636,
+   "over_leveque": 0.9720871555594542,
+   "over_laminar": 0.977627984002601,
+   "laminar_phase": 30.588109261268148
+  },
+  {
+   "kh": 2.5,
+   "k_plus": 0.013888888888888888,
+   "wavelength_plus": 452.3893421169302,
+   "amplitude": 0.2145497965790594,
+   "phase": 29.46632695440115,
+   "amplitude_bootstrap": 0.00014387996353452948,
+   "phase_bootstrap": 0.011428997148016151,
+   "over_leveque": 0.9744143649881907,
+   "over_laminar": 0.9785851266701455,
+   "laminar_phase": 30.445455643804433
+  },
+  {
+   "kh": 3.0,
+   "k_plus": 0.016666666666666666,
+   "wavelength_plus": 376.99111843077515,
+   "amplitude": 0.22849743030749475,
+   "phase": 29.587071264448745,
+   "amplitude_bootstrap": 0.00015435492840351617,
+   "phase_bootstrap": 0.00870066055582086,
+   "over_leveque": 0.9765694684371657,
+   "over_laminar": 0.979660788053045,
+   "laminar_phase": 30.32952782354025
+  },
+  {
+   "kh": 3.5,
+   "k_plus": 0.019444444444444445,
+   "wavelength_plus": 323.13524436923586,
+   "amplitude": 0.24100769093636906,
+   "phase": 29.642425200055797,
+   "amplitude_bootstrap": 0.00016327400850335572,
+   "phase_bootstrap": 0.006934603398402572,
+   "over_leveque": 0.978446597343229,
+   "over_laminar": 0.9806182214084704,
+   "laminar_phase": 30.22949043476278
+  },
+  {
+   "kh": 4.0,
+   "k_plus": 0.022222222222222223,
+   "wavelength_plus": 282.7433388230814,
+   "amplitude": 0.25239839807459646,
+   "phase": 29.659248303189223,
+   "amplitude_bootstrap": 0.00017077866789910745,
+   "phase_bootstrap": 0.005471360377482526,
+   "over_leveque": 0.9800814528764397,
+   "over_laminar": 0.9814274292135227,
+   "laminar_phase": 30.13950777154484
+  },
+  {
+   "kh": 4.5,
+   "k_plus": 0.025,
+   "wavelength_plus": 251.32741228718345,
+   "amplitude": 0.26288864968008246,
+   "phase": 29.6520244158374,
+   "amplitude_bootstrap": 0.0001776488617594718,
+   "phase_bootstrap": 0.004352429286516468,
+   "over_leveque": 0.9815141643177174,
+   "over_laminar": 0.9820920571290995,
+   "laminar_phase": 30.056157042442337
+  },
+  {
+   "kh": 5.0,
+   "k_plus": 0.027777777777777776,
+   "wavelength_plus": 226.1946710584651,
+   "amplitude": 0.27264019814266766,
+   "phase": 29.629385790818617,
+   "amplitude_bootstrap": 0.00018483834313232084,
+   "phase_bootstrap": 0.0034490041029062724,
+   "over_leveque": 0.9827931651356618,
+   "over_laminar": 0.9826388052159042,
+   "laminar_phase": 29.977301687148362
+  },
+  {
+   "kh": 5.5,
+   "k_plus": 0.030555555555555555,
+   "wavelength_plus": 205.63151914405918,
+   "amplitude": 0.2817750597379504,
+   "phase": 29.59603337778737,
+   "amplitude_bootstrap": 0.00019160272819948587,
+   "phase_bootstrap": 0.002726745312639167,
+   "over_leveque": 0.9839595101108034,
+   "over_laminar": 0.9830950405969695,
+   "laminar_phase": 29.90154341407932
+  },
+  {
+   "kh": 6.0,
+   "k_plus": 0.03333333333333333,
+   "wavelength_plus": 188.49555921538757,
+   "amplitude": 0.2903849955078415,
+   "phase": 29.555118783827055,
+   "amplitude_bootstrap": 0.00019797819956213214,
+   "phase_bootstrap": 0.0021557556794213895,
+   "over_leveque": 0.9850372687342744,
+   "over_laminar": 0.983475846100988,
+   "laminar_phase": 29.82793266896034
+  }
+ ],
+ "kh2_realizations": [
+  {
+   "label": "R1",
+   "amplitude": 0.19884506870262447,
+   "phase": 29.22567352164884
+  },
+  {
+   "label": "R2",
+   "amplitude": 0.1988072283813927,
+   "phase": 29.232052023644666
+  },
+  {
+   "label": "R3",
+   "amplitude": 0.1988053037721692,
+   "phase": 29.218183452843075
+  },
+  {
+   "label": "R4",
+   "amplitude": 0.19863423903283217,
+   "phase": 29.238372648639924
+  },
+  {
+   "label": "R5",
+   "amplitude": 0.19883390844526794,
+   "phase": 29.204774448201977
+  },
+  {
+   "label": "R6",
+   "amplitude": 0.19878688209063108,
+   "phase": 29.227830927864474
+  },
+  {
+   "label": "R7",
+   "amplitude": 0.198771915653192,
+   "phase": 29.22475344314858
+  }
+ ],
+ "sensitivity": {
+  "grid_coarse": {
+   "grid": [
+    144,
+    162,
+    120
+   ],
+   "amplitude": 0.19874839694654128,
+   "phase": 29.00996116395885,
+   "uniform": 0.02401593162315887
+  },
+  "grid_base": {
+   "grid": [
+    192,
+    216,
+    160
+   ],
+   "amplitude": 0.19881814502662162,
+   "phase": 29.247594255071785,
+   "uniform": 0.024052789284260443
+  },
+  "grid_fine": {
+   "grid": [
+    256,
+    288,
+    192
+   ],
+   "amplitude": 0.19875797020717742,
+   "phase": 29.29289632388282,
+   "uniform": 0.023787946943672214
+  },
+  "timestep_base": {
+   "grid": [
+    192,
+    216,
+    160
+   ],
+   "amplitude": 0.1987087985702984,
+   "phase": 29.238199932145488,
+   "uniform": 0.02399166035923812
+  },
+  "timestep_fine_grid": {
+   "grid": [
+    256,
+    288,
+    192
+   ],
+   "amplitude": 0.19873013665151806,
+   "phase": 29.307506037429665,
+   "uniform": 0.02389384112302504
+  },
+  "timestep_half": {
+   "grid": [
+    192,
+    216,
+    160
+   ],
+   "amplitude": 0.19918464347087006,
+   "phase": 29.209770914528686,
+   "uniform": 0.024048479441917014
+  },
+  "precision_double": {
+   "grid": [
+    192,
+    216,
+    160
+   ],
+   "amplitude": 0.19859916551259424,
+   "phase": 29.244910425220436,
+   "uniform": 0.023918733403361692
+  }
+ },
+ "coupled": {
+  "gate": 0.0002144087641760244,
+  "table": {
+   "wall_k1|REL": {
+    "kh": 0.5,
+    "wall_flux_error": 0.01913455740816357,
+    "wall_flux_amplitude": 0.9833986060631853,
+    "wall_flux_phase": -0.5497228463133901,
+    "temperature": 0.038198184813045225,
+    "flux_x": 0.1704277973747037,
+    "flux_y": 0.20679817241439216,
+    "variance_production": 1.051269208107813
+   },
+   "wall_k1|REL-ONE": {
+    "kh": 0.5,
+    "wall_flux_error": 0.02057869750424423,
+    "wall_flux_amplitude": 0.9828059328907389,
+    "wall_flux_phase": -0.6534857366670955,
+    "temperature": 0.037076592959697584,
+    "flux_x": 0.16406267690446663,
+    "flux_y": 0.21151552678234942,
+    "variance_production": 1.0609276201170694
+   },
+   "wall_k1|ALG": {
+    "kh": 0.5,
+    "wall_flux_error": 0.02779873398010352,
+    "wall_flux_amplitude": 1.0020812093627498,
+    "wall_flux_phase": -1.58668062120913,
+    "temperature": 0.04892355253908344,
+    "flux_x": 0.6686837326169649,
+    "flux_y": 0.26843068045663065,
+    "variance_production": 1.1404817864055732
+   },
+   "wall_k1|EDD": {
+    "kh": 0.5,
+    "wall_flux_error": 0.043677659871919815,
+    "wall_flux_amplitude": 1.0436759523270234,
+    "wall_flux_phase": 0.021660391224806216,
+    "temperature": 0.04549535482138046,
+    "flux_x": 0.9982887202858549,
+    "flux_y": 0.0735985127558011,
+    "variance_production": 0.9898709177712723
+   },
+   "wall_k1|EDD-PRT": {
+    "kh": 0.5,
+    "wall_flux_error": 0.05404024211650126,
+    "wall_flux_amplitude": 1.052397158012427,
+    "wall_flux_phase": -0.7386060015722705,
+    "temperature": 0.04460030127570482,
+    "flux_x": 0.9981802893406981,
+    "flux_y": 0.20083794255229434,
+    "variance_production": 1.0856238699041658
+   },
+   "wall_k1|LAM": {
+    "kh": 0.5,
+    "wall_flux_error": 0.10636599969395663,
+    "wall_flux_amplitude": 0.9918750224031376,
+    "wall_flux_phase": 6.104240525805981,
+    "temperature": 0.1831748544943798,
+    "flux_x": 1.0,
+    "flux_y": 1.0,
+    "variance_production": 0.0
+   },
+   "wall_k2|REL": {
+    "kh": 1.0,
+    "wall_flux_error": 0.00803616427823306,
+    "wall_flux_amplitude": 0.9943491109655727,
+    "wall_flux_phase": 0.3283053889421348,
+    "temperature": 0.036841174412096285,
+    "flux_x": 0.1712574438757604,
+    "flux_y": 0.27930031099604613,
+    "variance_production": 0.9160524657209717
+   },
+   "wall_k2|REL-ONE": {
+    "kh": 1.0,
+    "wall_flux_error": 0.008948819584300629,
+    "wall_flux_amplitude": 0.9931487897178917,
+    "wall_flux_phase": 0.3309842525251284,
+    "temperature": 0.03562941416892807,
+    "flux_x": 0.17031280866614157,
+    "flux_y": 0.2865917352580109,
+    "variance_production": 0.9309422333581657
+   },
+   "wall_k2|ALG": {
+    "kh": 1.0,
+    "wall_flux_error": 0.019405241379758506,
+    "wall_flux_amplitude": 0.9964374770717657,
+    "wall_flux_phase": -1.0949100130791192,
+    "temperature": 0.055618199325038926,
+    "flux_x": 0.9682767855593261,
+    "flux_y": 0.44041113093363576,
+    "variance_production": 1.1646640434340918
+   },
+   "wall_k2|EDD": {
+    "kh": 1.0,
+    "wall_flux_error": 0.04339568680018118,
+    "wall_flux_amplitude": 1.0426486967593618,
+    "wall_flux_phase": -0.4498558942066451,
+    "temperature": 0.04682351833293483,
+    "flux_x": 0.9978770225170718,
+    "flux_y": 0.11444784811353785,
+    "variance_production": 1.0039802461947729
+   },
+   "wall_k2|EDD-PRT": {
+    "kh": 1.0,
+    "wall_flux_error": 0.05022737260401041,
+    "wall_flux_amplitude": 1.0473496063424026,
+    "wall_flux_phase": -0.9381733444232289,
+    "temperature": 0.04516416011079068,
+    "flux_x": 0.9977728253520285,
+    "flux_y": 0.22410957963888894,
+    "variance_production": 1.1122326645165652
+   },
+   "wall_k2|LAM": {
+    "kh": 1.0,
+    "wall_flux_error": 0.060395886166845714,
+    "wall_flux_amplitude": 1.0182088383277255,
+    "wall_flux_phase": 3.270220563789788,
+    "temperature": 0.13105173509684653,
+    "flux_x": 1.0,
+    "flux_y": 1.0,
+    "variance_production": 0.0
+   },
+   "wall_k3|REL": {
+    "kh": 1.5,
+    "wall_flux_error": 0.004611810928893275,
+    "wall_flux_amplitude": 1.000862753172861,
+    "wall_flux_phase": 0.25946069551562007,
+    "temperature": 0.0318220821481297,
+    "flux_x": 0.17709800933468,
+    "flux_y": 0.31937185432102183,
+    "variance_production": 0.8358712883929743
+   },
+   "wall_k3|REL-ONE": {
+    "kh": 1.5,
+    "wall_flux_error": 0.005087055758247403,
+    "wall_flux_amplitude": 1.000200645757831,
+    "wall_flux_phase": 0.291211118605475,
+    "temperature": 0.03085461003390952,
+    "flux_x": 0.17773763701796236,
+    "flux_y": 0.3259036022709579,
+    "variance_production": 0.8482218278381267
+   },
+   "wall_k3|ALG": {
+    "kh": 1.5,
+    "wall_flux_error": 0.019331190358880784,
+    "wall_flux_amplitude": 0.9944751882371327,
+    "wall_flux_phase": -1.0643572647632118,
+    "temperature": 0.05919461046833186,
+    "flux_x": 1.1792131238946715,
+    "flux_y": 0.5607387984748003,
+    "variance_production": 1.2237652126915
+   },
+   "wall_k3|EDD": {
+    "kh": 1.5,
+    "wall_flux_error": 0.0401124256003957,
+    "wall_flux_amplitude": 1.0380922955531036,
+    "wall_flux_phase": -0.706827686533411,
+    "temperature": 0.04520490067120807,
+    "flux_x": 0.9975312565560451,
+    "flux_y": 0.16583220999973322,
+    "variance_production": 1.0316179857053407
+   },
+   "wall_k3|EDD-PRT": {
+    "kh": 1.5,
+    "wall_flux_error": 0.04558535371684608,
+    "wall_flux_amplitude": 1.041323591038646,
+    "wall_flux_phase": -1.0805953256796959,
+    "temperature": 0.04405755784785652,
+    "flux_x": 0.9974126451520939,
+    "flux_y": 0.28011153438931585,
+    "variance_production": 1.149091364632205
+   },
+   "wall_k3|LAM": {
+    "kh": 1.5,
+    "wall_flux_error": 0.04232654259592605,
+    "wall_flux_amplitude": 1.0228600438932995,
+    "wall_flux_phase": 2.018180565282944,
+    "temperature": 0.10559787560667336,
+    "flux_x": 1.0,
+    "flux_y": 1.0,
+    "variance_production": 0.0
+   },
+   "wall_k4|REL": {
+    "kh": 2.0,
+    "wall_flux_error": 0.003389615101051583,
+    "wall_flux_amplitude": 1.0028165988003561,
+    "wall_flux_phase": 0.10789685794785371,
+    "temperature": 0.027207628664730806,
+    "flux_x": 0.18238954031212742,
+    "flux_y": 0.3413881463559835,
+    "variance_production": 0.7924642584097918
+   },
+   "wall_k4|REL-ONE": {
+    "kh": 2.0,
+    "wall_flux_error": 0.003539205491655636,
+    "wall_flux_amplitude": 1.0025174204167118,
+    "wall_flux_phase": 0.1423547400087291,
+    "temperature": 0.02645483580438473,
+    "flux_x": 0.18351814957691734,
+    "flux_y": 0.3466809375098759,
+    "variance_production": 0.8020377112660659
+   },
+   "wall_k4|ALG": {
+    "kh": 2.0,
+    "wall_flux_error": 0.020668201180680443,
+    "wall_flux_amplitude": 0.9924765354004959,
+    "wall_flux_phase": -1.1071477403938792,
+    "temperature": 0.06110641498826426,
+    "flux_x": 1.3401687814448053,
+    "flux_y": 0.6398163575080456,
+    "variance_production": 1.29681913557618
+   },
+   "wall_k4|EDD": {
+    "kh": 2.0,
+    "wall_flux_error": 0.03649762097047437,
+    "wall_flux_amplitude": 1.0335900645693281,
+    "wall_flux_phase": -0.8045202328261408,
+    "temperature": 0.04268745375557808,
+    "flux_x": 0.997179559052682,
+    "flux_y": 0.22120622544723248,
+    "variance_production": 1.0602607657854617
+   },
+   "wall_k4|EDD-PRT": {
+    "kh": 2.0,
+    "wall_flux_error": 0.04108579092475261,
+    "wall_flux_amplitude": 1.0360309020671563,
+    "wall_flux_phase": -1.1114069053893592,
+    "temperature": 0.041877324966387214,
+    "flux_x": 0.9970321080086405,
+    "flux_y": 0.34779097245694074,
+    "variance_production": 1.185470652534898
+   },
+   "wall_k4|LAM": {
+    "kh": 2.0,
+    "wall_flux_error": 0.03317033455694226,
+    "wall_flux_amplitude": 1.0228839766899915,
+    "wall_flux_phase": 1.3603634995334526,
+    "temperature": 0.08967213052438941,
+    "flux_x": 1.0,
+    "flux_y": 1.0,
+    "variance_production": 0.0
+   },
+   "wall_k5|REL": {
+    "kh": 2.5,
+    "wall_flux_error": 0.0030148880594262463,
+    "wall_flux_amplitude": 1.0030125493457993,
+    "wall_flux_phase": -0.0067924167896937695,
+    "temperature": 0.023482607937432853,
+    "flux_x": 0.18581735874915623,
+    "flux_y": 0.3538790493117657,
+    "variance_production": 0.7684116906486977
+   },
+   "wall_k5|REL-ONE": {
+    "kh": 2.5,
+    "wall_flux_error": 0.0029541429299261212,
+    "wall_flux_amplitude": 1.0029231000413086,
+    "wall_flux_phase": 0.024437496044835607,
+    "temperature": 0.02289158204452713,
+    "flux_x": 0.1870889517919161,
+    "flux_y": 0.3581082386109713,
+    "variance_production": 0.7758831632010247
+   },
+   "wall_k5|ALG": {
+    "kh": 2.5,
+    "wall_flux_error": 0.022154168486630453,
+    "wall_flux_amplitude": 0.9906497073465599,
+    "wall_flux_phase": -1.1561833156782595,
+    "temperature": 0.06212878792411196,
+    "flux_x": 1.4682659774809725,
+    "flux_y": 0.6947475246633815,
+    "variance_production": 1.373119569834322
+   },
+   "wall_k5|EDD": {
+    "kh": 2.5,
+    "wall_flux_error": 0.033301750611326106,
+    "wall_flux_amplitude": 1.029946977646771,
+    "wall_flux_phase": -0.8223872957615771,
+    "temperature": 0.04014870105165239,
+    "flux_x": 0.9968092517921371,
+    "flux_y": 0.27664771190914594,
+    "variance_production": 1.084739173185827
+   },
+   "wall_k5|EDD-PRT": {
+    "kh": 2.5,
+    "wall_flux_error": 0.037242895968744326,
+    "wall_flux_amplitude": 1.0318969894336454,
+    "wall_flux_phase": -1.0843911138092337,
+    "temperature": 0.03950953135465515,
+    "flux_x": 0.9966211430448542,
+    "flux_y": 0.4161961098711057,
+    "variance_production": 1.2163571351955338
+   },
+   "wall_k5|LAM": {
+    "kh": 2.5,
+    "wall_flux_error": 0.027880206075763782,
+    "wall_flux_amplitude": 1.0218835058353313,
+    "wall_flux_phase": 0.9791286894032835,
+    "temperature": 0.07865686007023003,
+    "flux_x": 1.0,
+    "flux_y": 1.0,
+    "variance_production": 0.0
+   },
+   "wall_k6|REL": {
+    "kh": 3.0,
+    "wall_flux_error": 0.0029688411894797204,
+    "wall_flux_amplitude": 1.0025982385799244,
+    "wall_flux_phase": -0.08219154792369267,
+    "temperature": 0.0205373174450737,
+    "flux_x": 0.18778324430274138,
+    "flux_y": 0.36096697875795763,
+    "variance_production": 0.7547440139632248
+   },
+   "wall_k6|REL-ONE": {
+    "kh": 3.0,
+    "wall_flux_error": 0.0028037283324795345,
+    "wall_flux_amplitude": 1.0026322765778664,
+    "wall_flux_phase": -0.055241148056193755,
+    "temperature": 0.02006616289194725,
+    "flux_x": 0.18906748816532346,
+    "flux_y": 0.3643869839993965,
+    "variance_production": 0.7606981248758156
+   },
+   "wall_k6|ALG": {
+    "kh": 3.0,
+    "wall_flux_error": 0.02353039251839742,
+    "wall_flux_amplitude": 0.9890860875850266,
+    "wall_flux_phase": -1.2009954246521044,
+    "temperature": 0.06267616389729697,
+    "flux_x": 1.5728217175270676,
+    "flux_y": 0.7359577757316909,
+    "variance_production": 1.447502137496672
+   },
+   "wall_k6|EDD": {
+    "kh": 3.0,
+    "wall_flux_error": 0.03061013981329489,
+    "wall_flux_amplitude": 1.0271184544128102,
+    "wall_flux_phase": -0.8026550861574034,
+    "temperature": 0.037858079797788435,
+    "flux_x": 0.9964220261059424,
+    "flux_y": 0.33061291190585274,
+    "variance_production": 1.103728166353507
+   },
+   "wall_k6|EDD-PRT": {
+    "kh": 3.0,
+    "wall_flux_error": 0.034052606975316944,
+    "wall_flux_amplitude": 1.028735873515244,
+    "wall_flux_phase": -1.0321409127696792,
+    "temperature": 0.03729067857762215,
+    "flux_x": 0.9961843906774489,
+    "flux_y": 0.48235684650602373,
+    "variance_production": 1.2405448143470008
+   },
+   "wall_k6|LAM": {
+    "kh": 3.0,
+    "wall_flux_error": 0.024544671261212986,
+    "wall_flux_amplitude": 1.0207614841739012,
+    "wall_flux_phase": 0.7424565590914964,
+    "temperature": 0.07059397262637525,
+    "flux_x": 1.0,
+    "flux_y": 1.0,
+    "variance_production": 0.0
+   },
+   "wall_k7|REL": {
+    "kh": 3.5,
+    "wall_flux_error": 0.003044595044815409,
+    "wall_flux_amplitude": 1.0020219732722,
+    "wall_flux_phase": -0.13028624649409493,
+    "temperature": 0.01819309211899029,
+    "flux_x": 0.18878295954664032,
+    "flux_y": 0.3648511902800714,
+    "variance_production": 0.7469077609653509
+   },
+   "wall_k7|REL-ONE": {
+    "kh": 3.5,
+    "wall_flux_error": 0.002839334794851071,
+    "wall_flux_amplitude": 1.0021304110852587,
+    "wall_flux_phase": -0.10743045548742534,
+    "temperature": 0.017811133733191865,
+    "flux_x": 0.19002627875048245,
+    "flux_y": 0.3676790716960069,
+    "variance_production": 0.7517655252458295
+   },
+   "wall_k7|ALG": {
+    "kh": 3.5,
+    "wall_flux_error": 0.02475880364460071,
+    "wall_flux_amplitude": 0.9877960228273749,
+    "wall_flux_phase": -1.2418958422393385,
+    "temperature": 0.0629648270023229,
+    "flux_x": 1.659573828171846,
+    "flux_y": 0.7688693773813503,
+    "variance_production": 1.5174273004207195
+   },
+   "wall_k7|EDD": {
+    "kh": 3.5,
+    "wall_flux_error": 0.028384977374139683,
+    "wall_flux_amplitude": 1.0249433410663986,
+    "wall_flux_phase": -0.7667210307537419,
+    "temperature": 0.035872589671286294,
+    "flux_x": 0.9960238046080049,
+    "flux_y": 0.3825264341666487,
+    "variance_production": 1.1173784658440444
+   },
+   "wall_k7|EDD-PRT": {
+    "kh": 3.5,
+    "wall_flux_error": 0.03142960418818423,
+    "wall_flux_amplitude": 1.0263211872613853,
+    "wall_flux_phase": -0.9714228720911,
+    "temperature": 0.035321844718174546,
+    "flux_x": 0.9957305244361168,
+    "flux_y": 0.5454831243592893,
+    "variance_production": 1.2583375953140468
+   },
+   "wall_k7|LAM": {
+    "kh": 3.5,
+    "wall_flux_error": 0.022309385630709198,
+    "wall_flux_amplitude": 1.0197648566673494,
+    "wall_flux_phase": 0.5870652347069811,
+    "temperature": 0.06446033570228683,
+    "flux_x": 1.0,
+    "flux_y": 1.0,
+    "variance_production": 0.0
+   },
+   "wall_k8|REL": {
+    "kh": 4.0,
+    "wall_flux_error": 0.003152640765838,
+    "wall_flux_amplitude": 1.0014328404079014,
+    "wall_flux_phase": -0.16078418742248504,
+    "temperature": 0.016300436371222877,
+    "flux_x": 0.18910627258378118,
+    "flux_y": 0.36667470436914157,
+    "variance_production": 0.7425611343111639
+   },
+   "wall_k8|REL-ONE": {
+    "kh": 4.0,
+    "wall_flux_error": 0.0029374350574511107,
+    "wall_flux_amplitude": 1.0015864394478193,
+    "wall_flux_phase": -0.1415339958775037,
+    "temperature": 0.015986208434984606,
+    "flux_x": 0.19028761005371364,
+    "flux_y": 0.3690491351462576,
+    "variance_production": 0.7466171634108927
+   },
+   "wall_k8|ALG": {
+    "kh": 4.0,
+    "wall_flux_error": 0.025856270537827988,
+    "wall_flux_amplitude": 0.9867332443989602,
+    "wall_flux_phase": -1.2801253676128903,
+    "temperature": 0.06309680845623564,
+    "flux_x": 1.7326815179027968,
+    "flux_y": 0.7961170411793782,
+    "variance_production": 1.581845452229262
+   },
+   "wall_k8|EDD": {
+    "kh": 4.0,
+    "wall_flux_error": 0.026538537984345918,
+    "wall_flux_amplitude": 1.023248388083346,
+    "wall_flux_phase": -0.7249373797495576,
+    "temperature": 0.03418366175029349,
+    "flux_x": 0.9956207702553534,
+    "flux_y": 0.4322771220453857,
+    "variance_production": 1.12645417136877
+   },
+   "wall_k8|EDD-PRT": {
+    "kh": 4.0,
+    "wall_flux_error": 0.029258024749421813,
+    "wall_flux_amplitude": 1.0244457131535893,
+    "wall_flux_phase": -0.9100428673384525,
+    "temperature": 0.03362039659617897,
+    "flux_x": 0.9952680467143313,
+    "flux_y": 0.6055962911561696,
+    "variance_production": 1.2706738110567501
+   },
+   "wall_k8|LAM": {
+    "kh": 4.0,
+    "wall_flux_error": 0.020729403659701256,
+    "wall_flux_amplitude": 1.01892403883735,
+    "wall_flux_phase": 0.4802594683556148,
+    "temperature": 0.059656661405816006,
+    "flux_x": 1.0,
+    "flux_y": 1.0,
+    "variance_production": 0.0
+   },
+   "wall_k9|REL": {
+    "kh": 4.5,
+    "wall_flux_error": 0.003266945033698541,
+    "wall_flux_amplitude": 1.000893595460602,
+    "wall_flux_phase": -0.1799635649983881,
+    "temperature": 0.014759507973119125,
+    "flux_x": 0.1889668777331648,
+    "flux_y": 0.3670608875596648,
+    "variance_production": 0.7403914891767439
+   },
+   "wall_k9|REL-ONE": {
+    "kh": 4.5,
+    "wall_flux_error": 0.0030553935190206646,
+    "wall_flux_amplitude": 1.001074273350095,
+    "wall_flux_phase": -0.16379572001652282,
+    "temperature": 0.01449772011455733,
+    "flux_x": 0.19008215235428064,
+    "flux_y": 0.36908013460378225,
+    "variance_production": 0.7438515380602452
+   },
+   "wall_k9|ALG": {
+    "kh": 4.5,
+    "wall_flux_error": 0.026835812095607724,
+    "wall_flux_amplitude": 0.9858659341580395,
+    "wall_flux_phase": -1.3163982788886321,
+    "temperature": 0.0631501835344026,
+    "flux_x": 1.79498624752624,
+    "flux_y": 0.8188597003717082,
+    "variance_production": 1.6403585586239082
+   },
+   "wall_k9|EDD": {
+    "kh": 4.5,
+    "wall_flux_error": 0.02500388281570581,
+    "wall_flux_amplitude": 1.0219168337348126,
+    "wall_flux_phase": -0.6821368412641281,
+    "temperature": 0.03276082741645304,
+    "flux_x": 0.9952164656878462,
+    "flux_y": 0.47996943293606076,
+    "variance_production": 1.131769204710843
+   },
+   "wall_k9|EDD-PRT": {
+    "kh": 4.5,
+    "wall_flux_error": 0.02745194893917498,
+    "wall_flux_amplitude": 1.022973421339427,
+    "wall_flux_phase": -0.8513078296088564,
+    "temperature": 0.03216839763153543,
+    "flux_x": 0.9948020015081375,
+    "flux_y": 0.663023953218749,
+    "variance_production": 1.2785230341864389
+   },
+   "wall_k9|LAM": {
+    "kh": 4.5,
+    "wall_flux_error": 0.019574332779533486,
+    "wall_flux_amplitude": 1.0182344849863156,
+    "wall_flux_phase": 0.4041326266049364,
+    "temperature": 0.05581801602600858,
+    "flux_x": 1.0,
+    "flux_y": 1.0,
+    "variance_production": 0.0
+   },
+   "wall_k10|REL": {
+    "kh": 5.0,
+    "wall_flux_error": 0.0033796785241256414,
+    "wall_flux_amplitude": 1.0004151341885992,
+    "wall_flux_phase": -0.19213516498086397,
+    "temperature": 0.013479003851831586,
+    "flux_x": 0.18858042017268947,
+    "flux_y": 0.36655188696279317,
+    "variance_production": 0.7395215637169361
+   },
+   "wall_k10|REL-ONE": {
+    "kh": 5.0,
+    "wall_flux_error": 0.003177020353837075,
+    "wall_flux_amplitude": 1.0006114029893751,
+    "wall_flux_phase": -0.1785727880935248,
+    "temperature": 0.013258192380704917,
+    "flux_x": 0.18963317038619795,
+    "flux_y": 0.3682998769617993,
+    "variance_production": 0.7425297802108908
+   },
+   "wall_k10|ALG": {
+    "kh": 5.0,
+    "wall_flux_error": 0.0277200132090921,
+    "wall_flux_amplitude": 0.9851557855281149,
+    "wall_flux_phase": -1.351418040410706,
+    "temperature": 0.06316485412253138,
+    "flux_x": 1.8485429367841364,
+    "flux_y": 0.8380670337371544,
+    "variance_production": 1.6926839933354616
+   },
+   "wall_k10|EDD": {
+    "kh": 5.0,
+    "wall_flux_error": 0.02371939711764243,
+    "wall_flux_amplitude": 1.0208537596803795,
+    "wall_flux_phase": -0.6409002603318807,
+    "temperature": 0.03156144626347526,
+    "flux_x": 0.9948136990445231,
+    "flux_y": 0.5256268291347205,
+    "variance_production": 1.1338981250007616
+   },
+   "wall_k10|EDD-PRT": {
+    "kh": 5.0,
+    "wall_flux_error": 0.025937658476404384,
+    "wall_flux_amplitude": 1.0217976677717298,
+    "wall_flux_phase": -0.7968256566948881,
+    "temperature": 0.030933537139679956,
+    "flux_x": 0.9943362226505136,
+    "flux_y": 0.7178368978749198,
+    "variance_production": 1.2825710227056093
+   },
+   "wall_k10|LAM": {
+    "kh": 5.0,
+    "wall_flux_error": 0.01869972453538042,
+    "wall_flux_amplitude": 1.0176679311787216,
+    "wall_flux_phase": 0.34791589632974856,
+    "temperature": 0.05268762756956636,
+    "flux_x": 1.0,
+    "flux_y": 1.0,
+    "variance_production": 0.0
+   },
+   "wall_k11|REL": {
+    "kh": 5.5,
+    "wall_flux_error": 0.0034825929803872302,
+    "wall_flux_amplitude": 0.9999921347375895,
+    "wall_flux_phase": -0.19953825620528526,
+    "temperature": 0.012402812951376295,
+    "flux_x": 0.18804753762955695,
+    "flux_y": 0.36542964962279145,
+    "variance_production": 0.7394866589769026
+   },
+   "wall_k11|REL-ONE": {
+    "kh": 5.5,
+    "wall_flux_error": 0.0032903923793412425,
+    "wall_flux_amplitude": 1.000196563760434,
+    "wall_flux_phase": -0.18817049055406546,
+    "temperature": 0.012214692834809311,
+    "flux_x": 0.18904516778205918,
+    "flux_y": 0.3669617166404014,
+    "variance_production": 0.7421452950992667
+   },
+   "wall_k11|ALG": {
+    "kh": 5.5,
+    "wall_flux_error": 0.0285205916352179,
+    "wall_flux_amplitude": 0.9845698823143453,
+    "wall_flux_phase": -1.3850663028366896,
+    "temperature": 0.06315108169540222,
+    "flux_x": 1.894931038577107,
+    "flux_y": 0.8545395194973026,
+    "variance_production": 1.7389801793615574
+   },
+   "wall_k11|EDD": {
+    "kh": 5.5,
+    "wall_flux_error": 0.022629934413515483,
+    "wall_flux_amplitude": 1.019988550697642,
+    "wall_flux_phase": -0.6019241018788233,
+    "temperature": 0.030547339733385782,
+    "flux_x": 0.9944149802549165,
+    "flux_y": 0.5693653658343546,
+    "variance_production": 1.1334780205868265
+   },
+   "wall_k11|EDD-PRT": {
+    "kh": 5.5,
+    "wall_flux_error": 0.02465098625613317,
+    "wall_flux_amplitude": 1.0208403056792912,
+    "wall_flux_phase": -0.7466416446965339,
+    "temperature": 0.029882122724928396,
+    "flux_x": 0.9938740237881258,
+    "flux_y": 0.77021644422205,
+    "variance_production": 1.2835658069202946
+   },
+   "wall_k11|LAM": {
+    "kh": 5.5,
+    "wall_flux_error": 0.01801696822539099,
+    "wall_flux_amplitude": 1.017195651188277,
+    "wall_flux_phase": 0.3055100362919491,
+    "temperature": 0.05009356819105626,
+    "flux_x": 1.0,
+    "flux_y": 1.0,
+    "variance_production": 0.0
+   },
+   "wall_k12|REL": {
+    "kh": 6.0,
+    "wall_flux_error": 0.0035767052789661222,
+    "wall_flux_amplitude": 0.9996229950448107,
+    "wall_flux_phase": -0.20382704744053023,
+    "temperature": 0.011488132882032724,
+    "flux_x": 0.18743408644304904,
+    "flux_y": 0.36384943933002967,
+    "variance_production": 0.7399981643290281
+   },
+   "wall_k12|REL-ONE": {
+    "kh": 6.0,
+    "wall_flux_error": 0.0033952499014559163,
+    "wall_flux_amplitude": 0.9998307293847022,
+    "wall_flux_phase": -0.194308118691039,
+    "temperature": 0.01132634929323436,
+    "flux_x": 0.18838543141967337,
+    "flux_y": 0.36520319920858146,
+    "variance_production": 0.7423805118481277
+   },
+   "wall_k12|ALG": {
+    "kh": 6.0,
+    "wall_flux_error": 0.029246892591916644,
+    "wall_flux_amplitude": 0.9840898331391318,
+    "wall_flux_phase": -1.417437020999479,
+    "temperature": 0.06312033199294358,
+    "flux_x": 1.9354135145473095,
+    "flux_y": 0.8687803114986338,
+    "variance_production": 1.7795330259951307
+   },
+   "wall_k12|EDD": {
+    "kh": 6.0,
+    "wall_flux_error": 0.021701574117527694,
+    "wall_flux_amplitude": 1.019277827576186,
+    "wall_flux_phase": -0.5655936371475191,
+    "temperature": 0.029686987444233037,
+    "flux_x": 0.9940219712562747,
+    "flux_y": 0.6113384756243547,
+    "variance_production": 1.1310426367098214
+   },
+   "wall_k12|EDD-PRT": {
+    "kh": 6.0,
+    "wall_flux_error": 0.023551479333886845,
+    "wall_flux_amplitude": 1.0200529050961415,
+    "wall_flux_phase": -0.7006878987119532,
+    "temperature": 0.02898539885999764,
+    "flux_x": 0.9934176478776235,
+    "flux_y": 0.8204105094994257,
+    "variance_production": 1.2821334443951244
+   },
+   "wall_k12|LAM": {
+    "kh": 6.0,
+    "wall_flux_error": 0.01747434960543121,
+    "wall_flux_amplitude": 1.0168017892503638,
+    "wall_flux_phase": 0.27281388513328386,
+    "temperature": 0.04791473768780465,
+    "flux_x": 1.0,
+    "flux_y": 1.0,
+    "variance_production": 0.0
+   }
+  },
+  "sigma_pair": [
+   0.8133569413225618,
+   0.6232104955413228
+  ],
+  "sigma_one": [
+   0.8250341786708566,
+   0.7552651836513852
+  ]
+ },
+ "strip": {
+  "gaussian": {
+   "wall_temperature_representation_error": 0.0001672013364449887,
+   "last_harmonic_effect": 0.001760281580893616,
+   "peak_position_dns_plus": -39.58406743523149,
+   "closures": {
+    "REL": {
+     "error": 0.010500464519674778,
+     "peak": -0.002682416876265914,
+     "peak_shift_plus": 0.0
+    },
+    "REL-ONE": {
+     "error": 0.011336006545854867,
+     "peak": -0.0031633468853645708,
+     "peak_shift_plus": 0.0
+    },
+    "ALG": {
+     "error": 0.02217952344517145,
+     "peak": -0.0025092596461000483,
+     "peak_shift_plus": 1.8849555921539185
+    },
+    "EDD": {
+     "error": 0.04040556727852278,
+     "peak": 0.03623750257886482,
+     "peak_shift_plus": 0.9424777960768793
+    },
+    "EDD-PRT": {
+     "error": 0.04736815954336201,
+     "peak": 0.042758629870367715,
+     "peak_shift_plus": 0.9424777960768793
+    },
+    "LAM": {
+     "error": 0.08594797145118006,
+     "peak": -0.012640932242148684,
+     "peak_shift_plus": -2.827433388230798
+    }
+   }
+  },
+  "raised_cosine": {
+   "wall_temperature_representation_error": 0.01973738565163368,
+   "last_harmonic_effect": 0.013666958261367533,
+   "peak_position_dns_plus": -30.159289474462057,
+   "closures": {
+    "REL": {
+     "error": 0.007785442031502743,
+     "peak": -0.0010491613425430701,
+     "peak_shift_plus": 0.0
+    },
+    "REL-ONE": {
+     "error": 0.008363327822945583,
+     "peak": -0.0013585142668617323,
+     "peak_shift_plus": 0.0
+    },
+    "ALG": {
+     "error": 0.022452948264907954,
+     "peak": -0.005367588459195716,
+     "peak_shift_plus": 1.8849555921537586
+    },
+    "EDD": {
+     "error": 0.036965812554215514,
+     "peak": 0.03301476769878309,
+     "peak_shift_plus": 0.9424777960768793
+    },
+    "EDD-PRT": {
+     "error": 0.04257373673500918,
+     "peak": 0.03784422054965342,
+     "peak_shift_plus": 0.9424777960768793
+    },
+    "LAM": {
+     "error": 0.06327762805856835,
+     "peak": -0.0008674175241599746,
+     "peak_shift_plus": -0.9424777960770392
+    }
+   }
+  }
+ }
+}

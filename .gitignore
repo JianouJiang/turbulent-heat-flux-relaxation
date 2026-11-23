@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data that are not part of this repository (see data/README.md). A reader may stage either
+# location as a directory or as a symbolic link, so the patterns carry no trailing slash.
+reference_data
+data/dns_moments
+
+# Output of the example and of solver test runs
+examples/output
+runs
