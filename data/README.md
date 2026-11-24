@@ -5,7 +5,7 @@ The code reads two kinds of data. Neither is stored in this repository.
 | | where the code looks | how to get it |
 |---|---|---|
 | public DNS statistics of four groups | `reference_data/`, or the directory named by `HEATFLUX_REFERENCE_DATA` | `python3 -I data/fetch_public_data.py` |
-| accumulated moments of the simulations of this study | `data/dns_moments/<run>/`, or the directory named by `HEATFLUX_DNS_MOMENTS` | to be deposited in a versioned archive (below) |
+| accumulated moments of the simulations of this study | `data/dns_moments/<run>/`, or the directory named by `HEATFLUX_DNS_MOMENTS` | `python3 -I data/fetch_dns_moments.py` (release `data-v1` of this repository, below) |
 
 Both locations are ignored by git. They may be directories or symbolic links.
 
@@ -51,9 +51,15 @@ The simulations store no flow fields for analysis. At every sampling time they a
 averages of the products from which the budget of the turbulent heat flux is formed, and it is these sums that
 the analyses read. One run is one directory with two files, `raw_moments.npz` and `result.json`.
 
-The moments of the sixteen runs below, about 1.4 GB, will be deposited in a versioned archive when the article
-is submitted. Until then `results/` holds every derived number, and `src/solver/` can produce moments in the same
-format (REPRODUCING.md).
+The moments of the 21 runs below, 2.2 GB, are the assets of the release `data-v1` of this repository, one tar file
+per run. `python3 -I data/fetch_dns_moments.py` downloads them (all, or the runs named on its command line), checks
+every file against `data/dns_moments_manifest.json` and unpacks them here; `--list` shows the sizes and `--check`
+verifies a copy already in place. A copy will also be deposited with a DOI when the article is submitted.
+`src/solver/` produces moments in the same format (REPRODUCING.md).
+
+The moments are unchanged from the runs. In `result.json` only paths on the authors' machines were replaced: the
+entries that named a restart or terminal state now say which run's state it was (those states, 0.4 to 4.7 GB each,
+are kept by the authors and not distributed), and the keys of `hashes` are file names without directories.
 
 ### Runs
 
@@ -71,6 +77,11 @@ carries the same scalars.
 | `grid_coarse`, `grid_base`, `grid_fine` | the nine pairs restarted from the end of realization 1, fields interpolated to grids `144 x 162 x 120`, `192 x 216 x 160`, `256 x 288 x 192` | `pairs --restart-from --transfer-scalars` | 10 + 30 `h/u_tau`: 300 samples in 6 blocks |
 | `timestep_base`, `timestep_fine_grid`, `timestep_half` | the same restart on the base grid, on the fine grid, and on the base grid with half the time step | as above (`--dt 0.0005` for the last) | as above |
 | `precision_double` | the same restart on the base grid, advanced in double precision | as above with `--precision double` | as above |
+| `variance_budget` | the same restart on the base grid, with the moments of the temperature-variance budget | as above | 300 samples in 6 blocks |
+| `long_waves` | realization 1 continued, 31 scalar fields: the eight profiles at `kh` = 0.25 and 1, m = 1 also at `kh` = 0.0625, 0.125, 0.75, the heated wall at `kh` = 0.0625, 0.125, 0.25, and the volumetric source at `kh` = 0.25, 1, 2 | extended driver (to be added) | 40 + 80 `h/u_tau`: 800 samples in 16 blocks |
+| `wall_twelve_wavenumbers_fine_grid` | `wall_twelve_wavenumbers` on the grid `256 x 288 x 192`, realization 1 continued | extended driver | 15 + 30 `h/u_tau`: 300 samples in 6 blocks |
+| `small_box` | a new realization in a box `2 pi x 2 x pi` (`96 x 216 x 80`): m = 1, m = 6 and the heated wall at `kh` = 0.5 (a wave twice the box length, carried as an envelope), 1 and 2 | extended driver | 60 + 40 + 80 `h/u_tau`: 800 samples in 16 blocks |
+| `re_tau_395` | a new realization at `Re_tau = 395` in a box `2 pi x 2 x pi`, grid `216 x 360 x 180` (stretching 2.0), time step 0.00045: m = 1 at `kh` = 0.5, 1, 2, 4, m = 2 at `kh` = 4, the heated wall at `kh` = 0.5, 1, 2, 4, 9, 13, the volumetric source at `kh` = 2, 4 | extended driver | 25 + 12 + 72 `h/u_tau`: 1600 samples in 32 blocks of 2.25 `h/u_tau`; blocks 1 to 16 are the first 36 `h/u_tau` |
 
 ### `result.json`
 
@@ -92,6 +103,7 @@ periodically along the flow.
 | `wall_ref` | `wall_ref` | uniform member of the heated wall: lower wall at temperature 1, upper wall at 0 |
 | `wall_dev` (`kh = 2`); `wall_dev_k0p5` ...; `wall_k1` ... `wall_k12` (`kh = 0.5 n`) | the same name | modulated member: the lower wall temperature varies as `cos(kx)` |
 | `F1` | `F1_A`, `F1_B` | conventional heating: `F1_A` uniform wall heat flux, `F1_B` uniform volumetric heating |
+| `src_k0p25`, `src_k1`, `src_k2`, `src_k4` | the same name | volumetric source modulated as `cos(kx)`, both walls at zero, mean temperature free (not prescribed) |
 
 `ref` and `dev` are the names in the files and cannot change: read them as "uniform member" and "modulated
 member". Velocities are in `u_tau`, lengths in `h`, times in `h/u_tau`; prescribed profiles and wall temperatures
@@ -126,7 +138,7 @@ arrays with both have shape (3, 3, ny), first index `i`. `theta` is the complex 
 | `scalar_gradient_real_square`, `_imag_square`, `_cross` | the same for the gradient of `theta`, summed over directions |
 | `X_p`, `X_grad_p`, `X_p_theta`, `X_p_grad_theta`, `X_theta_grad_p` | for each part `X` of the pressure: `<p>`, `<d_j p>`, `<p theta>`, `<p d_j theta>`, `<theta d_j p>` |
 | `u_scalar_second_*`, `scalar_thetat_*`, `scalar_source_*` | moments for the budget of the temperature variance; in `realization_7_double`, `wall_twelve_wavenumbers` and the three `grid_` runs only; not used by the analyses |
-| `grad_u_square` | `<(d_j u_i)^2>`, for the dissipation rate of turbulent kinetic energy; written by the solver of this repository, absent from the sixteen runs (the analyses then take that rate from Lee & Moser 2015) |
+| `grad_u_square` | `<(d_j u_i)^2>`, for the dissipation rate of turbulent kinetic energy; present in `long_waves`, `wall_twelve_wavenumbers_fine_grid`, `small_box` and `re_tau_395`; absent from the sixteen earlier runs (the analyses then take that rate from Lee & Moser 2015) |
 
 The parts `X` of the pressure: `v` the free-space (volume) solution of the Poisson equation, `w` its wall
 reflection, `h` the harmonic part set by the wall condition, and the other split of the same field, `r` rapid
@@ -134,3 +146,21 @@ and `s` slow (`r + s = v + w`).
 
 `src/channel_moments.py` turns these moments into the terms of the heat-flux budget (`heat_flux_budget`) and
 documents the conventions.
+
+## Recorded predictions
+
+`recorded_predictions/` (fetched with the runs) holds the predictions written for the modulated cases of
+`long_waves` and `re_tau_395` before those cases were analysed: what each closure gives for both fluxes and the wall
+heat flux, and the intervals each statistic was expected to fall in. They read only the shared velocity statistics,
+the mean temperatures and the uniform members. The files are unchanged, so their SHA-256 digests (in the manifest)
+are the ones recorded at the times below; the comparison with the simulations followed each recording.
+
+| files | run | digests recorded (UTC) |
+|---|---|---|
+| `predictions_sweep180_r1.{npz,json}` | `long_waves` | 24 November 2026, 03:44 |
+| `predictions_re395_r1_planned.{npz,json}` | `re_tau_395`, blocks 1 to 16 | 24 November 2026, 06:28 |
+| `predictions_re395_r1.{npz,json}` | `re_tau_395`, blocks 1 to 32 | 24 November 2026, 21:02 |
+
+The run names inside these files are the working names of the runs (`sweep180_r1` is `long_waves`, `re395_r1` is
+`re_tau_395`).
+

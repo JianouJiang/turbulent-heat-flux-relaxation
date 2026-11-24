@@ -9,7 +9,7 @@
 | the DNS solver and its driver | yes, `src/solver/` | PyTorch |
 | derived records behind every number | yes, `results/` | regenerated from this repository |
 | public DNS statistics of four groups | **no** | third-party data; `data/fetch_public_data.py` downloads and verifies them |
-| accumulated moments of the simulations | **no** (about 1.4 GB) | to be deposited in a versioned archive when the article is submitted |
+| accumulated moments of the simulations | **no** (2.2 GB, 21 runs) | release `data-v1` of this repository: `python3 -I data/fetch_dns_moments.py` |
 
 Everything is run from the repository root. The analyses were run with Python 3.10, NumPy 2.2 and SciPy 1.15;
 the closure, the example, the database readers and the figure script also with NumPy 1.21 and Matplotlib 3.5;
@@ -37,7 +37,12 @@ staged by hand. `data/README.md` lists the databases and the references they ask
 
 ## 3. Moments of the simulations
 
-Place the run directories under `data/dns_moments/` (or point `HEATFLUX_DNS_MOMENTS` at them), named as in
+```bash
+python3 -I data/fetch_dns_moments.py            # all runs, 2.2 GB, each file checked against its SHA-256
+python3 -I data/fetch_dns_moments.py realization_1 # or only the runs a module needs
+```
+
+Or place the run directories under `data/dns_moments/` (or point `HEATFLUX_DNS_MOMENTS` at them), named as in
 `data/README.md`: `realization_1` ... `realization_6`, `realization_7_double`, `wavenumber_sweep`,
 `wall_twelve_wavenumbers`, `grid_coarse`, `grid_base`, `grid_fine`, `timestep_base`, `timestep_fine_grid`,
 `timestep_half`, `precision_double`. Each holds `raw_moments.npz` and `result.json`. The loader refuses a run

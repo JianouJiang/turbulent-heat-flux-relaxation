@@ -137,10 +137,12 @@ use their data:
   788, 614–639.
 - University of Texas at Austin: M. Lee & R. D. Moser (2015), *J. Fluid Mech.* 774, 395–415.
 
-The accumulated DNS moments, about 1.4 GB, will be deposited in a versioned archive when the
-article is submitted; until then `results/` holds every derived number.
+The accumulated DNS moments of all 21 runs, 2.2 GB, are the assets of the release `data-v1` of this
+repository; `python3 -I data/fetch_dns_moments.py` downloads and verifies them (data/README.md). A copy will
+be deposited with a DOI when the article is submitted.
 
-Results at a second Reynolds number will be added.
+The moments at the second Reynolds number (`Re_tau = 395`) and of the long-wave, fine-grid and small-box runs are in
+the same release; the analyses of these runs will be added to `src/` with the article.
 
 ## Citation
 
