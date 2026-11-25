@@ -98,7 +98,7 @@ def thomas_solve(fac, d):
     """Solve the pre-factored systems for RHS d (..., n).
 
     The sweep is sequential in y, so its cost is kernel launches, not flops.
-    Each level is ONE fused addcmul: the forward elimination is
+    Each row is ONE fused addcmul: the forward elimination is
     x_j <- x_j - m_j x_{j-1}, then the whole array is scaled by 1/b'_j in a
     single call, and the back substitution is x_j <- x_j - (c_j/b'_j) x_{j+1}.
     That is 2n launches instead of about 6n.
@@ -495,7 +495,7 @@ class ChannelResponseDNS:
 
         # Low-pass filter to about a 300 wall unit wavelength, then RENORMALISE.
         # Filtering white noise removes almost all of its variance (the retained
-        # band is a per-cent-level fraction of the modes), so a filtered field
+        # band holds about one per cent of the modes), so a filtered field
         # that is not renormalised carries a perturbation an order of magnitude
         # weaker than requested.  That was the first reason the channel
         # relaminarised.

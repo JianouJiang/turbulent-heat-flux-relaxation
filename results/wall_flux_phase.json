@@ -1,0 +1,4880 @@
+{
+ "definition": "Wall heat flux of the periodically heated wall in every run that Figure 8 draws: the DNS value with the block\nresampling of its own run, both solutions without turbulent flux, and the coupled closures, joined on run, grid, kh\nand closure in one sign convention.\n\nDNS wall heat flux (`wall_heat_flux.wall_flux`): H = -alpha dT/dy at the lower wall, complex amplitude of exp(ikx)\nper unit wall-temperature amplitude, from the first cell, q_w = -alpha (T_1 - 1)/(y_1 + 1).\n\nUncertainty of the DNS phase: the equal-duration blocks of the run are resampled with replacement, with the same\nweights for every wave of the run (`channel_moments.block_weights`, generator seed 20261123 as in\n`channel_moments.bootstrap`); for each resample the complex wall flux is recomputed from the block means of the\nwall-adjacent temperature and its phase taken; the half-width is half the 2.5-97.5 percentile span. 200 resamples,\nas in wall_heat_flux.py; the first 60 of the same sequence are also reported (the number of resamples of\nprediction_scores.py). For wall_twelve_wavenumbers the 200-resample values reproduce\ntransfer_function.phase_bootstrap of results/wall_heat_flux.json exactly.\n\nConvention of every comparison below: model over DNS for the amplitude (|H_model|/|H_DNS|) and model minus DNS for\nthe phase (arg H_model/H_DNS, degrees; positive: the model's wall heat flux leads the DNS). The transfer function of\nwall_heat_flux.py stores DNS over the conduction solutions (over_leveque, over_laminar); these are inverted here.\nThe scores of the recorded predictions already store model over DNS (prediction_scores_<run>.json:\ncases.wall_dev_*.wall.<model>). The two conduction solutions: 'SHEAR' the conduction solution in a linear shear\n(Leveque; Lighthill 1950), amplitude alpha (-Ai'(0)/Ai(0)) (k Re_tau/alpha)^(1/3), phase +30 deg; 'LAM' the\nmean-temperature equation with the DNS mean velocity of the same run and no turbulent flux\n(`wall_heat_flux.Coupled.solve` with 'LAM'). Coupled closures: the coupled test of wall_heat_flux.py (production\ngrid, continuation of R1; REL, REL-ONE, ALG, EDD, EDD-PRT) and those of the scores of the recorded predictions\n(REL-CONV, REL-CONST, ALG, EDD-PRT), with the coupled error of the interior streamwise and\nwall-normal flux over 5 <= y+ <= 60.\n\nRuns: wall_twelve_wavenumbers (grid 192 x 216 x 160, continuation of R1, 16 blocks), wall_twelve_wavenumbers_fine_grid\n(grid 256 x 288 x 192, the same continuation, 6 blocks), wavenumber_sweep (continuation of R6), long_waves\n(continuation of R1, long waves), re_tau_395_blocks_1_16 (Re_tau = 395, blocks 1-16), re_tau_395 (Re_tau = 395,\nblocks 1-32, the full 72 h/u_tau), small_box (box of half the size), and the six realizations R1-R6 with R7 (double\nprecision) at kh = 2.\nOutput: results/wall_flux_phase.{json,md}.\n",
+ "runs": {
+  "wall_twelve_wavenumbers": {
+   "Re_tau": 180.0,
+   "description": "production grid, continuation of R1",
+   "blocks": 16,
+   "draws": 200,
+   "first": 60,
+   "seed": 20261123,
+   "grid": [
+    192,
+    216,
+    160
+   ],
+   "lx": 12.566370614359172,
+   "waves": {
+    "wall_k1": {
+     "kh": 0.5,
+     "k_plus": 0.002777777777777778,
+     "wavelength_plus": 2261.946710584651,
+     "dns_phase": 25.60394023858135,
+     "dns_amplitude": 0.1272524314749851,
+     "dns_phase_half_width": 0.0391915069623785,
+     "dns_phase_half_width_first_60": 0.03672386873402189,
+     "dns_amplitude_half_width": 0.00013388547935591633,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0118784306156732,
+       "phase_difference": 4.396059761418639
+      },
+      "LAM": {
+       "amplitude_ratio": 0.9918750224031375,
+       "phase_difference": 6.10424052580598,
+       "wall_heat_flux_amplitude_ratio": 0.9918750224031376,
+       "wall_heat_flux_phase_difference": 6.104240525805981,
+       "interior_error_x": 1.0,
+       "interior_error_y": 1.0,
+       "complex_error": 0.10636599969395663
+      },
+      "REL": {
+       "wall_heat_flux_amplitude_ratio": 0.9833986060631853,
+       "wall_heat_flux_phase_difference": -0.5497228463133901,
+       "interior_error_x": 0.1704277973747037,
+       "interior_error_y": 0.20679817241439216,
+       "complex_error": 0.01913455740816357,
+       "amplitude_ratio": 0.9833986060631853,
+       "phase_difference": -0.5497228463133901
+      },
+      "REL-ONE": {
+       "wall_heat_flux_amplitude_ratio": 0.9828059328907389,
+       "wall_heat_flux_phase_difference": -0.6534857366670955,
+       "interior_error_x": 0.16406267690446663,
+       "interior_error_y": 0.21151552678234942,
+       "complex_error": 0.02057869750424423,
+       "amplitude_ratio": 0.9828059328907389,
+       "phase_difference": -0.6534857366670955
+      },
+      "ALG": {
+       "wall_heat_flux_amplitude_ratio": 1.0020812093627498,
+       "wall_heat_flux_phase_difference": -1.58668062120913,
+       "interior_error_x": 0.6686837326169649,
+       "interior_error_y": 0.26843068045663065,
+       "complex_error": 0.02779873398010352,
+       "amplitude_ratio": 1.0020812093627498,
+       "phase_difference": -1.58668062120913
+      },
+      "EDD": {
+       "wall_heat_flux_amplitude_ratio": 1.0436759523270234,
+       "wall_heat_flux_phase_difference": 0.021660391224806216,
+       "interior_error_x": 0.9982887202858549,
+       "interior_error_y": 0.0735985127558011,
+       "complex_error": 0.043677659871919815,
+       "amplitude_ratio": 1.0436759523270234,
+       "phase_difference": 0.021660391224806216
+      },
+      "EDD-PRT": {
+       "wall_heat_flux_amplitude_ratio": 1.052397158012427,
+       "wall_heat_flux_phase_difference": -0.7386060015722705,
+       "interior_error_x": 0.9981802893406981,
+       "interior_error_y": 0.20083794255229434,
+       "complex_error": 0.05404024211650126,
+       "amplitude_ratio": 1.052397158012427,
+       "phase_difference": -0.7386060015722705
+      }
+     },
+     "wall_heat_flux_check": {
+      "phase_bootstrap": 0.0391915069623785,
+      "laminar_minus_dns": 6.104240525805984,
+      "over_laminar": 1.0081915336240417,
+      "over_leveque": 0.9882610101606318
+     }
+    },
+    "wall_k2": {
+     "kh": 1.0,
+     "k_plus": 0.005555555555555556,
+     "wavelength_plus": 1130.9733552923256,
+     "dns_phase": 27.810058142605104,
+     "dns_amplitude": 0.15755716406648057,
+     "dns_phase_half_width": 0.025258206233790048,
+     "dns_phase_half_width_first_60": 0.023898615090784503,
+     "dns_amplitude_half_width": 0.00012060460477178458,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0296736632277033,
+       "phase_difference": 2.1899418573948948
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0182088383277255,
+       "phase_difference": 3.270220563789788,
+       "wall_heat_flux_amplitude_ratio": 1.0182088383277255,
+       "wall_heat_flux_phase_difference": 3.270220563789788,
+       "interior_error_x": 1.0,
+       "interior_error_y": 1.0,
+       "complex_error": 0.060395886166845714
+      },
+      "REL": {
+       "wall_heat_flux_amplitude_ratio": 0.9943491109655727,
+       "wall_heat_flux_phase_difference": 0.3283053889421348,
+       "interior_error_x": 0.1712574438757604,
+       "interior_error_y": 0.27930031099604613,
+       "complex_error": 0.00803616427823306,
+       "amplitude_ratio": 0.9943491109655727,
+       "phase_difference": 0.3283053889421348
+      },
+      "REL-ONE": {
+       "wall_heat_flux_amplitude_ratio": 0.9931487897178917,
+       "wall_heat_flux_phase_difference": 0.3309842525251284,
+       "interior_error_x": 0.17031280866614157,
+       "interior_error_y": 0.2865917352580109,
+       "complex_error": 0.008948819584300629,
+       "amplitude_ratio": 0.9931487897178917,
+       "phase_difference": 0.3309842525251284
+      },
+      "ALG": {
+       "wall_heat_flux_amplitude_ratio": 0.9964374770717657,
+       "wall_heat_flux_phase_difference": -1.0949100130791192,
+       "interior_error_x": 0.9682767855593261,
+       "interior_error_y": 0.44041113093363576,
+       "complex_error": 0.019405241379758506,
+       "amplitude_ratio": 0.9964374770717657,
+       "phase_difference": -1.0949100130791192
+      },
+      "EDD": {
+       "wall_heat_flux_amplitude_ratio": 1.0426486967593618,
+       "wall_heat_flux_phase_difference": -0.4498558942066451,
+       "interior_error_x": 0.9978770225170718,
+       "interior_error_y": 0.11444784811353785,
+       "complex_error": 0.04339568680018118,
+       "amplitude_ratio": 1.0426486967593618,
+       "phase_difference": -0.4498558942066451
+      },
+      "EDD-PRT": {
+       "wall_heat_flux_amplitude_ratio": 1.0473496063424026,
+       "wall_heat_flux_phase_difference": -0.9381733444232289,
+       "interior_error_x": 0.9977728253520285,
+       "interior_error_y": 0.22410957963888894,
+       "complex_error": 0.05022737260401041,
+       "amplitude_ratio": 1.0473496063424026,
+       "phase_difference": -0.9381733444232289
+      }
+     },
+     "wall_heat_flux_check": {
+      "phase_bootstrap": 0.025258206233795377,
+      "laminar_minus_dns": 3.2702205637897848,
+      "over_laminar": 0.9821167940776953,
+      "over_leveque": 0.9711814876038632
+     }
+    },
+    "wall_k3": {
+     "kh": 1.5,
+     "k_plus": 0.008333333333333333,
+     "wavelength_plus": 753.9822368615503,
+     "dns_phase": 28.762080642931462,
+     "dns_amplitude": 0.1801660246724037,
+     "dns_phase_half_width": 0.021193859457445896,
+     "dns_phase_half_width_first_60": 0.017868340633885538,
+     "dns_amplitude_half_width": 0.00012305534044557143,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0307704270432856,
+       "phase_difference": 1.2379193570685343
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0228600438932998,
+       "phase_difference": 2.0181805652829437,
+       "wall_heat_flux_amplitude_ratio": 1.0228600438932995,
+       "wall_heat_flux_phase_difference": 2.018180565282944,
+       "interior_error_x": 1.0,
+       "interior_error_y": 1.0,
+       "complex_error": 0.04232654259592605
+      },
+      "REL": {
+       "wall_heat_flux_amplitude_ratio": 1.000862753172861,
+       "wall_heat_flux_phase_difference": 0.25946069551562007,
+       "interior_error_x": 0.17709800933468,
+       "interior_error_y": 0.31937185432102183,
+       "complex_error": 0.004611810928893275,
+       "amplitude_ratio": 1.000862753172861,
+       "phase_difference": 0.25946069551562007
+      },
+      "REL-ONE": {
+       "wall_heat_flux_amplitude_ratio": 1.000200645757831,
+       "wall_heat_flux_phase_difference": 0.291211118605475,
+       "interior_error_x": 0.17773763701796236,
+       "interior_error_y": 0.3259036022709579,
+       "complex_error": 0.005087055758247403,
+       "amplitude_ratio": 1.000200645757831,
+       "phase_difference": 0.291211118605475
+      },
+      "ALG": {
+       "wall_heat_flux_amplitude_ratio": 0.9944751882371327,
+       "wall_heat_flux_phase_difference": -1.0643572647632118,
+       "interior_error_x": 1.1792131238946715,
+       "interior_error_y": 0.5607387984748003,
+       "complex_error": 0.019331190358880784,
+       "amplitude_ratio": 0.9944751882371327,
+       "phase_difference": -1.0643572647632118
+      },
+      "EDD": {
+       "wall_heat_flux_amplitude_ratio": 1.0380922955531036,
+       "wall_heat_flux_phase_difference": -0.706827686533411,
+       "interior_error_x": 0.9975312565560451,
+       "interior_error_y": 0.16583220999973322,
+       "complex_error": 0.0401124256003957,
+       "amplitude_ratio": 1.0380922955531036,
+       "phase_difference": -0.706827686533411
+      },
+      "EDD-PRT": {
+       "wall_heat_flux_amplitude_ratio": 1.041323591038646,
+       "wall_heat_flux_phase_difference": -1.0805953256796959,
+       "interior_error_x": 0.9974126451520939,
+       "interior_error_y": 0.28011153438931585,
+       "complex_error": 0.04558535371684608,
+       "amplitude_ratio": 1.041323591038646,
+       "phase_difference": -1.0805953256796959
+      }
+     },
+     "wall_heat_flux_check": {
+      "phase_bootstrap": 0.021193859457369513,
+      "laminar_minus_dns": 2.0181805652829397,
+      "over_laminar": 0.977650858463209,
+      "over_leveque": 0.9701481278119815
+     }
+    },
+    "wall_k4": {
+     "kh": 2.0,
+     "k_plus": 0.011111111111111112,
+     "wavelength_plus": 565.4866776461628,
+     "dns_phase": 29.227745761734695,
+     "dns_amplitude": 0.1986947061845521,
+     "dns_phase_half_width": 0.015340914296089636,
+     "dns_phase_half_width_first_60": 0.013858161865394791,
+     "dns_amplitude_half_width": 0.0001337489311510759,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0287143434422619,
+       "phase_difference": 0.7722542382653024
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0228839766899915,
+       "phase_difference": 1.3603634995334526,
+       "wall_heat_flux_amplitude_ratio": 1.0228839766899915,
+       "wall_heat_flux_phase_difference": 1.3603634995334526,
+       "interior_error_x": 1.0,
+       "interior_error_y": 1.0,
+       "complex_error": 0.03317033455694226
+      },
+      "REL": {
+       "wall_heat_flux_amplitude_ratio": 1.0028165988003561,
+       "wall_heat_flux_phase_difference": 0.10789685794785371,
+       "interior_error_x": 0.18238954031212742,
+       "interior_error_y": 0.3413881463559835,
+       "complex_error": 0.003389615101051583,
+       "amplitude_ratio": 1.0028165988003561,
+       "phase_difference": 0.10789685794785371
+      },
+      "REL-ONE": {
+       "wall_heat_flux_amplitude_ratio": 1.0025174204167118,
+       "wall_heat_flux_phase_difference": 0.1423547400087291,
+       "interior_error_x": 0.18351814957691734,
+       "interior_error_y": 0.3466809375098759,
+       "complex_error": 0.003539205491655636,
+       "amplitude_ratio": 1.0025174204167118,
+       "phase_difference": 0.1423547400087291
+      },
+      "ALG": {
+       "wall_heat_flux_amplitude_ratio": 0.9924765354004959,
+       "wall_heat_flux_phase_difference": -1.1071477403938792,
+       "interior_error_x": 1.3401687814448053,
+       "interior_error_y": 0.6398163575080456,
+       "complex_error": 0.020668201180680443,
+       "amplitude_ratio": 0.9924765354004959,
+       "phase_difference": -1.1071477403938792
+      },
+      "EDD": {
+       "wall_heat_flux_amplitude_ratio": 1.0335900645693281,
+       "wall_heat_flux_phase_difference": -0.8045202328261408,
+       "interior_error_x": 0.997179559052682,
+       "interior_error_y": 0.22120622544723248,
+       "complex_error": 0.03649762097047437,
+       "amplitude_ratio": 1.0335900645693281,
+       "phase_difference": -0.8045202328261408
+      },
+      "EDD-PRT": {
+       "wall_heat_flux_amplitude_ratio": 1.0360309020671563,
+       "wall_heat_flux_phase_difference": -1.1114069053893592,
+       "interior_error_x": 0.9970321080086405,
+       "interior_error_y": 0.34779097245694074,
+       "complex_error": 0.04108579092475261,
+       "amplitude_ratio": 1.0360309020671563,
+       "phase_difference": -1.1114069053893592
+      }
+     },
+     "wall_heat_flux_check": {
+      "phase_bootstrap": 0.015340914296089636,
+      "laminar_minus_dns": 1.3603634995334524,
+      "over_laminar": 0.977627984002601,
+      "over_leveque": 0.9720871555594542
+     }
+    },
+    "wall_k5": {
+     "kh": 2.5,
+     "k_plus": 0.013888888888888888,
+     "wavelength_plus": 452.3893421169302,
+     "dns_phase": 29.46632695440115,
+     "dns_amplitude": 0.2145497965790594,
+     "dns_phase_half_width": 0.011428997148012598,
+     "dns_phase_half_width_first_60": 0.010362312058930456,
+     "dns_amplitude_half_width": 0.0001438799635336413,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0262574485056153,
+       "phase_difference": 0.5336730455988513
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0218835058353313,
+       "phase_difference": 0.9791286894032835,
+       "wall_heat_flux_amplitude_ratio": 1.0218835058353313,
+       "wall_heat_flux_phase_difference": 0.9791286894032835,
+       "interior_error_x": 1.0,
+       "interior_error_y": 1.0,
+       "complex_error": 0.027880206075763782
+      },
+      "REL": {
+       "wall_heat_flux_amplitude_ratio": 1.0030125493457993,
+       "wall_heat_flux_phase_difference": -0.0067924167896937695,
+       "interior_error_x": 0.18581735874915623,
+       "interior_error_y": 0.3538790493117657,
+       "complex_error": 0.0030148880594262463,
+       "amplitude_ratio": 1.0030125493457993,
+       "phase_difference": -0.0067924167896937695
+      },
+      "REL-ONE": {
+       "wall_heat_flux_amplitude_ratio": 1.0029231000413086,
+       "wall_heat_flux_phase_difference": 0.024437496044835607,
+       "interior_error_x": 0.1870889517919161,
+       "interior_error_y": 0.3581082386109713,
+       "complex_error": 0.0029541429299261212,
+       "amplitude_ratio": 1.0029231000413086,
+       "phase_difference": 0.024437496044835607
+      },
+      "ALG": {
+       "wall_heat_flux_amplitude_ratio": 0.9906497073465599,
+       "wall_heat_flux_phase_difference": -1.1561833156782595,
+       "interior_error_x": 1.4682659774809725,
+       "interior_error_y": 0.6947475246633815,
+       "complex_error": 0.022154168486630453,
+       "amplitude_ratio": 0.9906497073465599,
+       "phase_difference": -1.1561833156782595
+      },
+      "EDD": {
+       "wall_heat_flux_amplitude_ratio": 1.029946977646771,
+       "wall_heat_flux_phase_difference": -0.8223872957615771,
+       "interior_error_x": 0.9968092517921371,
+       "interior_error_y": 0.27664771190914594,
+       "complex_error": 0.033301750611326106,
+       "amplitude_ratio": 1.029946977646771,
+       "phase_difference": -0.8223872957615771
+      },
+      "EDD-PRT": {
+       "wall_heat_flux_amplitude_ratio": 1.0318969894336454,
+       "wall_heat_flux_phase_difference": -1.0843911138092337,
+       "interior_error_x": 0.9966211430448542,
+       "interior_error_y": 0.4161961098711057,
+       "complex_error": 0.037242895968744326,
+       "amplitude_ratio": 1.0318969894336454,
+       "phase_difference": -1.0843911138092337
+      }
+     },
+     "wall_heat_flux_check": {
+      "phase_bootstrap": 0.011428997148016151,
+      "laminar_minus_dns": 0.9791286894032822,
+      "over_laminar": 0.9785851266701455,
+      "over_leveque": 0.9744143649881907
+     }
+    },
+    "wall_k6": {
+     "kh": 3.0,
+     "k_plus": 0.016666666666666666,
+     "wavelength_plus": 376.99111843077515,
+     "dns_phase": 29.587071264448745,
+     "dns_amplitude": 0.22849743030749475,
+     "dns_phase_half_width": 0.008700660555758688,
+     "dns_phase_half_width_first_60": 0.007697258114284011,
+     "dns_amplitude_half_width": 0.00015435492840309983,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.02399269311617,
+       "phase_difference": 0.41292873555124404
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0207614841739012,
+       "phase_difference": 0.7424565590914964,
+       "wall_heat_flux_amplitude_ratio": 1.0207614841739012,
+       "wall_heat_flux_phase_difference": 0.7424565590914964,
+       "interior_error_x": 1.0,
+       "interior_error_y": 1.0,
+       "complex_error": 0.024544671261212986
+      },
+      "REL": {
+       "wall_heat_flux_amplitude_ratio": 1.0025982385799244,
+       "wall_heat_flux_phase_difference": -0.08219154792369267,
+       "interior_error_x": 0.18778324430274138,
+       "interior_error_y": 0.36096697875795763,
+       "complex_error": 0.0029688411894797204,
+       "amplitude_ratio": 1.0025982385799244,
+       "phase_difference": -0.08219154792369267
+      },
+      "REL-ONE": {
+       "wall_heat_flux_amplitude_ratio": 1.0026322765778664,
+       "wall_heat_flux_phase_difference": -0.055241148056193755,
+       "interior_error_x": 0.18906748816532346,
+       "interior_error_y": 0.3643869839993965,
+       "complex_error": 0.0028037283324795345,
+       "amplitude_ratio": 1.0026322765778664,
+       "phase_difference": -0.055241148056193755
+      },
+      "ALG": {
+       "wall_heat_flux_amplitude_ratio": 0.9890860875850266,
+       "wall_heat_flux_phase_difference": -1.2009954246521044,
+       "interior_error_x": 1.5728217175270676,
+       "interior_error_y": 0.7359577757316909,
+       "complex_error": 0.02353039251839742,
+       "amplitude_ratio": 0.9890860875850266,
+       "phase_difference": -1.2009954246521044
+      },
+      "EDD": {
+       "wall_heat_flux_amplitude_ratio": 1.0271184544128102,
+       "wall_heat_flux_phase_difference": -0.8026550861574034,
+       "interior_error_x": 0.9964220261059424,
+       "interior_error_y": 0.33061291190585274,
+       "complex_error": 0.03061013981329489,
+       "amplitude_ratio": 1.0271184544128102,
+       "phase_difference": -0.8026550861574034
+      },
+      "EDD-PRT": {
+       "wall_heat_flux_amplitude_ratio": 1.028735873515244,
+       "wall_heat_flux_phase_difference": -1.0321409127696792,
+       "interior_error_x": 0.9961843906774489,
+       "interior_error_y": 0.48235684650602373,
+       "complex_error": 0.034052606975316944,
+       "amplitude_ratio": 1.028735873515244,
+       "phase_difference": -1.0321409127696792
+      }
+     },
+     "wall_heat_flux_check": {
+      "phase_bootstrap": 0.00870066055582086,
+      "laminar_minus_dns": 0.7424565590915044,
+      "over_laminar": 0.979660788053045,
+      "over_leveque": 0.9765694684371657
+     }
+    },
+    "wall_k7": {
+     "kh": 3.5,
+     "k_plus": 0.019444444444444445,
+     "wavelength_plus": 323.13524436923586,
+     "dns_phase": 29.642425200055797,
+     "dns_amplitude": 0.24100769093636906,
+     "dns_phase_half_width": 0.006934603398457639,
+     "dns_phase_half_width_first_60": 0.005940872574113243,
+     "dns_amplitude_half_width": 0.00016327400850331408,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.022028184997827,
+       "phase_difference": 0.35757479994419733
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0197648566673494,
+       "phase_difference": 0.5870652347069811,
+       "wall_heat_flux_amplitude_ratio": 1.0197648566673494,
+       "wall_heat_flux_phase_difference": 0.5870652347069811,
+       "interior_error_x": 1.0,
+       "interior_error_y": 1.0,
+       "complex_error": 0.022309385630709198
+      },
+      "REL": {
+       "wall_heat_flux_amplitude_ratio": 1.0020219732722,
+       "wall_heat_flux_phase_difference": -0.13028624649409493,
+       "interior_error_x": 0.18878295954664032,
+       "interior_error_y": 0.3648511902800714,
+       "complex_error": 0.003044595044815409,
+       "amplitude_ratio": 1.0020219732722,
+       "phase_difference": -0.13028624649409493
+      },
+      "REL-ONE": {
+       "wall_heat_flux_amplitude_ratio": 1.0021304110852587,
+       "wall_heat_flux_phase_difference": -0.10743045548742534,
+       "interior_error_x": 0.19002627875048245,
+       "interior_error_y": 0.3676790716960069,
+       "complex_error": 0.002839334794851071,
+       "amplitude_ratio": 1.0021304110852587,
+       "phase_difference": -0.10743045548742534
+      },
+      "ALG": {
+       "wall_heat_flux_amplitude_ratio": 0.9877960228273749,
+       "wall_heat_flux_phase_difference": -1.2418958422393385,
+       "interior_error_x": 1.659573828171846,
+       "interior_error_y": 0.7688693773813503,
+       "complex_error": 0.02475880364460071,
+       "amplitude_ratio": 0.9877960228273749,
+       "phase_difference": -1.2418958422393385
+      },
+      "EDD": {
+       "wall_heat_flux_amplitude_ratio": 1.0249433410663986,
+       "wall_heat_flux_phase_difference": -0.7667210307537419,
+       "interior_error_x": 0.9960238046080049,
+       "interior_error_y": 0.3825264341666487,
+       "complex_error": 0.028384977374139683,
+       "amplitude_ratio": 1.0249433410663986,
+       "phase_difference": -0.7667210307537419
+      },
+      "EDD-PRT": {
+       "wall_heat_flux_amplitude_ratio": 1.0263211872613853,
+       "wall_heat_flux_phase_difference": -0.9714228720911,
+       "interior_error_x": 0.9957305244361168,
+       "interior_error_y": 0.5454831243592893,
+       "complex_error": 0.03142960418818423,
+       "amplitude_ratio": 1.0263211872613853,
+       "phase_difference": -0.9714228720911
+      }
+     },
+     "wall_heat_flux_check": {
+      "phase_bootstrap": 0.006934603398402572,
+      "laminar_minus_dns": 0.5870652347069836,
+      "over_laminar": 0.9806182214084704,
+      "over_leveque": 0.978446597343229
+     }
+    },
+    "wall_k8": {
+     "kh": 4.0,
+     "k_plus": 0.022222222222222223,
+     "wavelength_plus": 282.7433388230814,
+     "dns_phase": 29.659248303189223,
+     "dns_amplitude": 0.25239839807459646,
+     "dns_phase_half_width": 0.005471360377429235,
+     "dns_phase_half_width_first_60": 0.004690550427632445,
+     "dns_amplitude_half_width": 0.00017077866789866336,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.020323358905631,
+       "phase_difference": 0.34075169681077877
+      },
+      "LAM": {
+       "amplitude_ratio": 1.01892403883735,
+       "phase_difference": 0.4802594683556148,
+       "wall_heat_flux_amplitude_ratio": 1.01892403883735,
+       "wall_heat_flux_phase_difference": 0.4802594683556148,
+       "interior_error_x": 1.0,
+       "interior_error_y": 1.0,
+       "complex_error": 0.020729403659701256
+      },
+      "REL": {
+       "wall_heat_flux_amplitude_ratio": 1.0014328404079014,
+       "wall_heat_flux_phase_difference": -0.16078418742248504,
+       "interior_error_x": 0.18910627258378118,
+       "interior_error_y": 0.36667470436914157,
+       "complex_error": 0.003152640765838,
+       "amplitude_ratio": 1.0014328404079014,
+       "phase_difference": -0.16078418742248504
+      },
+      "REL-ONE": {
+       "wall_heat_flux_amplitude_ratio": 1.0015864394478193,
+       "wall_heat_flux_phase_difference": -0.1415339958775037,
+       "interior_error_x": 0.19028761005371364,
+       "interior_error_y": 0.3690491351462576,
+       "complex_error": 0.0029374350574511107,
+       "amplitude_ratio": 1.0015864394478193,
+       "phase_difference": -0.1415339958775037
+      },
+      "ALG": {
+       "wall_heat_flux_amplitude_ratio": 0.9867332443989602,
+       "wall_heat_flux_phase_difference": -1.2801253676128903,
+       "interior_error_x": 1.7326815179027968,
+       "interior_error_y": 0.7961170411793782,
+       "complex_error": 0.025856270537827988,
+       "amplitude_ratio": 0.9867332443989602,
+       "phase_difference": -1.2801253676128903
+      },
+      "EDD": {
+       "wall_heat_flux_amplitude_ratio": 1.023248388083346,
+       "wall_heat_flux_phase_difference": -0.7249373797495576,
+       "interior_error_x": 0.9956207702553534,
+       "interior_error_y": 0.4322771220453857,
+       "complex_error": 0.026538537984345918,
+       "amplitude_ratio": 1.023248388083346,
+       "phase_difference": -0.7249373797495576
+      },
+      "EDD-PRT": {
+       "wall_heat_flux_amplitude_ratio": 1.0244457131535893,
+       "wall_heat_flux_phase_difference": -0.9100428673384525,
+       "interior_error_x": 0.9952680467143313,
+       "interior_error_y": 0.6055962911561696,
+       "complex_error": 0.029258024749421813,
+       "amplitude_ratio": 1.0244457131535893,
+       "phase_difference": -0.9100428673384525
+      }
+     },
+     "wall_heat_flux_check": {
+      "phase_bootstrap": 0.005471360377482526,
+      "laminar_minus_dns": 0.48025946835561584,
+      "over_laminar": 0.9814274292135227,
+      "over_leveque": 0.9800814528764397
+     }
+    },
+    "wall_k9": {
+     "kh": 4.5,
+     "k_plus": 0.025,
+     "wavelength_plus": 251.32741228718345,
+     "dns_phase": 29.6520244158374,
+     "dns_amplitude": 0.26288864968008246,
+     "dns_phase_half_width": 0.0043524292865679826,
+     "dns_phase_half_width_first_60": 0.003749181629778775,
+     "dns_amplitude_half_width": 0.0001776488617594163,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0188339978721883,
+       "phase_difference": 0.3479755841625961
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0182344849863159,
+       "phase_difference": 0.40413262660493626,
+       "wall_heat_flux_amplitude_ratio": 1.0182344849863156,
+       "wall_heat_flux_phase_difference": 0.4041326266049364,
+       "interior_error_x": 1.0,
+       "interior_error_y": 1.0,
+       "complex_error": 0.019574332779533486
+      },
+      "REL": {
+       "wall_heat_flux_amplitude_ratio": 1.000893595460602,
+       "wall_heat_flux_phase_difference": -0.1799635649983881,
+       "interior_error_x": 0.1889668777331648,
+       "interior_error_y": 0.3670608875596648,
+       "complex_error": 0.003266945033698541,
+       "amplitude_ratio": 1.000893595460602,
+       "phase_difference": -0.1799635649983881
+      },
+      "REL-ONE": {
+       "wall_heat_flux_amplitude_ratio": 1.001074273350095,
+       "wall_heat_flux_phase_difference": -0.16379572001652282,
+       "interior_error_x": 0.19008215235428064,
+       "interior_error_y": 0.36908013460378225,
+       "complex_error": 0.0030553935190206646,
+       "amplitude_ratio": 1.001074273350095,
+       "phase_difference": -0.16379572001652282
+      },
+      "ALG": {
+       "wall_heat_flux_amplitude_ratio": 0.9858659341580395,
+       "wall_heat_flux_phase_difference": -1.3163982788886321,
+       "interior_error_x": 1.79498624752624,
+       "interior_error_y": 0.8188597003717082,
+       "complex_error": 0.026835812095607724,
+       "amplitude_ratio": 0.9858659341580395,
+       "phase_difference": -1.3163982788886321
+      },
+      "EDD": {
+       "wall_heat_flux_amplitude_ratio": 1.0219168337348126,
+       "wall_heat_flux_phase_difference": -0.6821368412641281,
+       "interior_error_x": 0.9952164656878462,
+       "interior_error_y": 0.47996943293606076,
+       "complex_error": 0.02500388281570581,
+       "amplitude_ratio": 1.0219168337348126,
+       "phase_difference": -0.6821368412641281
+      },
+      "EDD-PRT": {
+       "wall_heat_flux_amplitude_ratio": 1.022973421339427,
+       "wall_heat_flux_phase_difference": -0.8513078296088564,
+       "interior_error_x": 0.9948020015081375,
+       "interior_error_y": 0.663023953218749,
+       "complex_error": 0.02745194893917498,
+       "amplitude_ratio": 1.022973421339427,
+       "phase_difference": -0.8513078296088564
+      }
+     },
+     "wall_heat_flux_check": {
+      "phase_bootstrap": 0.004352429286516468,
+      "laminar_minus_dns": 0.40413262660493743,
+      "over_laminar": 0.9820920571290995,
+      "over_leveque": 0.9815141643177174
+     }
+    },
+    "wall_k10": {
+     "kh": 5.0,
+     "k_plus": 0.027777777777777776,
+     "wavelength_plus": 226.1946710584651,
+     "dns_phase": 29.629385790818617,
+     "dns_amplitude": 0.27264019814266766,
+     "dns_phase_half_width": 0.0034490041028565344,
+     "dns_phase_half_width_first_60": 0.00301684300160332,
+     "dns_amplitude_half_width": 0.00018483834313232084,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0175080937421488,
+       "phase_difference": 0.37061420918137616
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0176679311787216,
+       "phase_difference": 0.34791589632974856,
+       "wall_heat_flux_amplitude_ratio": 1.0176679311787216,
+       "wall_heat_flux_phase_difference": 0.34791589632974856,
+       "interior_error_x": 1.0,
+       "interior_error_y": 1.0,
+       "complex_error": 0.01869972453538042
+      },
+      "REL": {
+       "wall_heat_flux_amplitude_ratio": 1.0004151341885992,
+       "wall_heat_flux_phase_difference": -0.19213516498086397,
+       "interior_error_x": 0.18858042017268947,
+       "interior_error_y": 0.36655188696279317,
+       "complex_error": 0.0033796785241256414,
+       "amplitude_ratio": 1.0004151341885992,
+       "phase_difference": -0.19213516498086397
+      },
+      "REL-ONE": {
+       "wall_heat_flux_amplitude_ratio": 1.0006114029893751,
+       "wall_heat_flux_phase_difference": -0.1785727880935248,
+       "interior_error_x": 0.18963317038619795,
+       "interior_error_y": 0.3682998769617993,
+       "complex_error": 0.003177020353837075,
+       "amplitude_ratio": 1.0006114029893751,
+       "phase_difference": -0.1785727880935248
+      },
+      "ALG": {
+       "wall_heat_flux_amplitude_ratio": 0.9851557855281149,
+       "wall_heat_flux_phase_difference": -1.351418040410706,
+       "interior_error_x": 1.8485429367841364,
+       "interior_error_y": 0.8380670337371544,
+       "complex_error": 0.0277200132090921,
+       "amplitude_ratio": 0.9851557855281149,
+       "phase_difference": -1.351418040410706
+      },
+      "EDD": {
+       "wall_heat_flux_amplitude_ratio": 1.0208537596803795,
+       "wall_heat_flux_phase_difference": -0.6409002603318807,
+       "interior_error_x": 0.9948136990445231,
+       "interior_error_y": 0.5256268291347205,
+       "complex_error": 0.02371939711764243,
+       "amplitude_ratio": 1.0208537596803795,
+       "phase_difference": -0.6409002603318807
+      },
+      "EDD-PRT": {
+       "wall_heat_flux_amplitude_ratio": 1.0217976677717298,
+       "wall_heat_flux_phase_difference": -0.7968256566948881,
+       "interior_error_x": 0.9943362226505136,
+       "interior_error_y": 0.7178368978749198,
+       "complex_error": 0.025937658476404384,
+       "amplitude_ratio": 1.0217976677717298,
+       "phase_difference": -0.7968256566948881
+      }
+     },
+     "wall_heat_flux_check": {
+      "phase_bootstrap": 0.0034490041029062724,
+      "laminar_minus_dns": 0.34791589632974507,
+      "over_laminar": 0.9826388052159042,
+      "over_leveque": 0.9827931651356618
+     }
+    },
+    "wall_k11": {
+     "kh": 5.5,
+     "k_plus": 0.030555555555555555,
+     "wavelength_plus": 205.63151914405918,
+     "dns_phase": 29.59603337778737,
+     "dns_amplitude": 0.2817750597379504,
+     "dns_phase_half_width": 0.0027267453125965346,
+     "dns_phase_half_width_first_60": 0.0024925760981950873,
+     "dns_amplitude_half_width": 0.00019160272819948587,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.016301981661207,
+       "phase_difference": 0.4039666222126216
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0171956511882767,
+       "phase_difference": 0.3055100362919491,
+       "wall_heat_flux_amplitude_ratio": 1.017195651188277,
+       "wall_heat_flux_phase_difference": 0.3055100362919491,
+       "interior_error_x": 1.0,
+       "interior_error_y": 1.0,
+       "complex_error": 0.01801696822539099
+      },
+      "REL": {
+       "wall_heat_flux_amplitude_ratio": 0.9999921347375895,
+       "wall_heat_flux_phase_difference": -0.19953825620528526,
+       "interior_error_x": 0.18804753762955695,
+       "interior_error_y": 0.36542964962279145,
+       "complex_error": 0.0034825929803872302,
+       "amplitude_ratio": 0.9999921347375895,
+       "phase_difference": -0.19953825620528526
+      },
+      "REL-ONE": {
+       "wall_heat_flux_amplitude_ratio": 1.000196563760434,
+       "wall_heat_flux_phase_difference": -0.18817049055406546,
+       "interior_error_x": 0.18904516778205918,
+       "interior_error_y": 0.3669617166404014,
+       "complex_error": 0.0032903923793412425,
+       "amplitude_ratio": 1.000196563760434,
+       "phase_difference": -0.18817049055406546
+      },
+      "ALG": {
+       "wall_heat_flux_amplitude_ratio": 0.9845698823143453,
+       "wall_heat_flux_phase_difference": -1.3850663028366896,
+       "interior_error_x": 1.894931038577107,
+       "interior_error_y": 0.8545395194973026,
+       "complex_error": 0.0285205916352179,
+       "amplitude_ratio": 0.9845698823143453,
+       "phase_difference": -1.3850663028366896
+      },
+      "EDD": {
+       "wall_heat_flux_amplitude_ratio": 1.019988550697642,
+       "wall_heat_flux_phase_difference": -0.6019241018788233,
+       "interior_error_x": 0.9944149802549165,
+       "interior_error_y": 0.5693653658343546,
+       "complex_error": 0.022629934413515483,
+       "amplitude_ratio": 1.019988550697642,
+       "phase_difference": -0.6019241018788233
+      },
+      "EDD-PRT": {
+       "wall_heat_flux_amplitude_ratio": 1.0208403056792912,
+       "wall_heat_flux_phase_difference": -0.7466416446965339,
+       "interior_error_x": 0.9938740237881258,
+       "interior_error_y": 0.77021644422205,
+       "complex_error": 0.02465098625613317,
+       "amplitude_ratio": 1.0208403056792912,
+       "phase_difference": -0.7466416446965339
+      }
+     },
+     "wall_heat_flux_check": {
+      "phase_bootstrap": 0.002726745312639167,
+      "laminar_minus_dns": 0.30551003629194895,
+      "over_laminar": 0.9830950405969695,
+      "over_leveque": 0.9839595101108034
+     }
+    },
+    "wall_k12": {
+     "kh": 6.0,
+     "k_plus": 0.03333333333333333,
+     "wavelength_plus": 188.49555921538757,
+     "dns_phase": 29.555118783827055,
+     "dns_amplitude": 0.2903849955078415,
+     "dns_phase_half_width": 0.002155755679423166,
+     "dns_phase_half_width_first_60": 0.0020980331213209524,
+     "dns_amplitude_half_width": 0.00019797819956213214,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0151900153838362,
+       "phase_difference": 0.44488121617293824
+      },
+      "LAM": {
+       "amplitude_ratio": 1.016801789250364,
+       "phase_difference": 0.27281388513328386,
+       "wall_heat_flux_amplitude_ratio": 1.0168017892503638,
+       "wall_heat_flux_phase_difference": 0.27281388513328386,
+       "interior_error_x": 1.0,
+       "interior_error_y": 1.0,
+       "complex_error": 0.01747434960543121
+      },
+      "REL": {
+       "wall_heat_flux_amplitude_ratio": 0.9996229950448107,
+       "wall_heat_flux_phase_difference": -0.20382704744053023,
+       "interior_error_x": 0.18743408644304904,
+       "interior_error_y": 0.36384943933002967,
+       "complex_error": 0.0035767052789661222,
+       "amplitude_ratio": 0.9996229950448107,
+       "phase_difference": -0.20382704744053023
+      },
+      "REL-ONE": {
+       "wall_heat_flux_amplitude_ratio": 0.9998307293847022,
+       "wall_heat_flux_phase_difference": -0.194308118691039,
+       "interior_error_x": 0.18838543141967337,
+       "interior_error_y": 0.36520319920858146,
+       "complex_error": 0.0033952499014559163,
+       "amplitude_ratio": 0.9998307293847022,
+       "phase_difference": -0.194308118691039
+      },
+      "ALG": {
+       "wall_heat_flux_amplitude_ratio": 0.9840898331391318,
+       "wall_heat_flux_phase_difference": -1.417437020999479,
+       "interior_error_x": 1.9354135145473095,
+       "interior_error_y": 0.8687803114986338,
+       "complex_error": 0.029246892591916644,
+       "amplitude_ratio": 0.9840898331391318,
+       "phase_difference": -1.417437020999479
+      },
+      "EDD": {
+       "wall_heat_flux_amplitude_ratio": 1.019277827576186,
+       "wall_heat_flux_phase_difference": -0.5655936371475191,
+       "interior_error_x": 0.9940219712562747,
+       "interior_error_y": 0.6113384756243547,
+       "complex_error": 0.021701574117527694,
+       "amplitude_ratio": 1.019277827576186,
+       "phase_difference": -0.5655936371475191
+      },
+      "EDD-PRT": {
+       "wall_heat_flux_amplitude_ratio": 1.0200529050961415,
+       "wall_heat_flux_phase_difference": -0.7006878987119532,
+       "interior_error_x": 0.9934176478776235,
+       "interior_error_y": 0.8204105094994257,
+       "complex_error": 0.023551479333886845,
+       "amplitude_ratio": 1.0200529050961415,
+       "phase_difference": -0.7006878987119532
+      }
+     },
+     "wall_heat_flux_check": {
+      "phase_bootstrap": 0.0021557556794213895,
+      "laminar_minus_dns": 0.2728138851332851,
+      "over_laminar": 0.983475846100988,
+      "over_leveque": 0.9850372687342744
+     }
+    }
+   }
+  },
+  "wall_twelve_wavenumbers_fine_grid": {
+   "Re_tau": 180.0,
+   "description": "refined grid, continuation of R1",
+   "blocks": 6,
+   "draws": 200,
+   "first": 60,
+   "seed": 20261123,
+   "grid": [
+    256,
+    288,
+    192
+   ],
+   "lx": 12.566370614359172,
+   "waves": {
+    "wall_k1": {
+     "kh": 0.5,
+     "k_plus": 0.002777777777777778,
+     "wavelength_plus": 2261.946710584651,
+     "dns_phase": 25.802067788504417,
+     "dns_amplitude": 0.1267569888292505,
+     "dns_phase_half_width": 0.10245185908476984,
+     "dns_phase_half_width_first_60": 0.10805812786978031,
+     "dns_amplitude_half_width": 0.0003407640910968318,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0158334608783541,
+       "phase_difference": 4.197932211495577
+      },
+      "LAM": {
+       "amplitude_ratio": 0.9953699026660574,
+       "phase_difference": 5.83970678659143
+      }
+     }
+    },
+    "wall_k2": {
+     "kh": 1.0,
+     "k_plus": 0.005555555555555556,
+     "wavelength_plus": 1130.9733552923256,
+     "dns_phase": 27.966479767180125,
+     "dns_amplitude": 0.15721301852592848,
+     "dns_phase_half_width": 0.052492909330458914,
+     "dns_phase_half_width_first_60": 0.057480535746821104,
+     "dns_amplitude_half_width": 0.00036206141062003483,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0319276597653073,
+       "phase_difference": 2.033520232819872
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0195860717923857,
+       "phase_difference": 3.0640675525529404
+      }
+     }
+    },
+    "wall_k3": {
+     "kh": 1.5,
+     "k_plus": 0.008333333333333333,
+     "wavelength_plus": 753.9822368615503,
+     "dns_phase": 28.883468580299024,
+     "dns_amplitude": 0.17991970743950483,
+     "dns_phase_half_width": 0.03829018482753277,
+     "dns_phase_half_width_first_60": 0.042217075277983795,
+     "dns_amplitude_half_width": 0.0004304930055702011,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.032181592740232,
+       "phase_difference": 1.1165314197009777
+      },
+      "LAM": {
+       "amplitude_ratio": 1.023215218434167,
+       "phase_difference": 1.8563184919168918
+      }
+     }
+    },
+    "wall_k4": {
+     "kh": 2.0,
+     "k_plus": 0.011111111111111112,
+     "wavelength_plus": 565.4866776461628,
+     "dns_phase": 29.317273405836456,
+     "dns_amplitude": 0.1984986865941995,
+     "dns_phase_half_width": 0.02674195679841951,
+     "dns_phase_half_width_first_60": 0.02831367261530815,
+     "dns_amplitude_half_width": 0.00045977644312664157,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0297302099331251,
+       "phase_difference": 0.6827265941635438
+      },
+      "LAM": {
+       "amplitude_ratio": 1.022746529899918,
+       "phase_difference": 1.2362948412305805
+      }
+     }
+    },
+    "wall_k5": {
+     "kh": 2.5,
+     "k_plus": 0.013888888888888888,
+     "wavelength_plus": 452.3893421169302,
+     "dns_phase": 29.53051532893523,
+     "dns_amplitude": 0.21437232950272103,
+     "dns_phase_half_width": 0.01761765198226506,
+     "dns_phase_half_width_first_60": 0.01879243843750089,
+     "dns_amplitude_half_width": 0.0004889949137834582,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0271070306759413,
+       "phase_difference": 0.4694846710647624
+      },
+      "LAM": {
+       "amplitude_ratio": 1.021519969520151,
+       "phase_difference": 0.8845151914097436
+      }
+     }
+    },
+    "wall_k6": {
+     "kh": 3.0,
+     "k_plus": 0.016666666666666666,
+     "wavelength_plus": 376.99111843077515,
+     "dns_phase": 29.63276481500552,
+     "dns_amplitude": 0.22831575296665552,
+     "dns_phase_half_width": 0.012681587710099862,
+     "dns_phase_half_width_first_60": 0.013047901582742938,
+     "dns_amplitude_half_width": 0.0005220842128688813,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.024807513237458,
+       "phase_difference": 0.36723518499447977
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0203234881910797,
+       "phase_difference": 0.6693370652781717
+      }
+     }
+    },
+    "wall_k7": {
+     "kh": 3.5,
+     "k_plus": 0.019444444444444445,
+     "wavelength_plus": 323.13524436923586,
+     "dns_phase": 29.674722441238522,
+     "dns_amplitude": 0.24081204082949847,
+     "dns_phase_half_width": 0.008861067529595701,
+     "dns_phase_half_width_first_60": 0.009338410198461489,
+     "dns_amplitude_half_width": 0.0005544672153850322,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0228585418310268,
+       "phase_difference": 0.32527755876146924
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0193147856104594,
+       "phase_difference": 0.529600261083279
+      }
+     }
+    },
+    "wall_k8": {
+     "kh": 4.0,
+     "k_plus": 0.022222222222222223,
+     "wavelength_plus": 282.7433388230814,
+     "dns_phase": 29.681853865653206,
+     "dns_amplitude": 0.2521836863477577,
+     "dns_phase_half_width": 0.006649519221584299,
+     "dns_phase_half_width_first_60": 0.006662249107042939,
+     "dns_amplitude_half_width": 0.0005844576166178783,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0211920724750825,
+       "phase_difference": 0.3181461343467944
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0184924889453963,
+       "phase_difference": 0.43422516213700757
+      }
+     }
+    },
+    "wall_k9": {
+     "kh": 4.5,
+     "k_plus": 0.025,
+     "wavelength_plus": 251.32741228718345,
+     "dns_phase": 29.667914115034723,
+     "dns_amplitude": 0.26265212910749003,
+     "dns_phase_half_width": 0.005160983069480096,
+     "dns_phase_half_width_first_60": 0.005102105400368373,
+     "dns_amplitude_half_width": 0.0006119715931243164,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0197514669266834,
+       "phase_difference": 0.3320858849652783
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0178371302746618,
+       "phase_difference": 0.3661741125422754
+      }
+     }
+    },
+    "wall_k10": {
+     "kh": 5.0,
+     "k_plus": 0.027777777777777776,
+     "wavelength_plus": 226.1946710584651,
+     "dns_phase": 29.639945926869707,
+     "dns_amplitude": 0.2723841751721252,
+     "dns_phase_half_width": 0.004137626519320037,
+     "dns_phase_half_width_first_60": 0.003992036121422515,
+     "dns_amplitude_half_width": 0.0006372379971446296,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.01846448353442,
+       "phase_difference": 0.3600540731302827
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0172987070950739,
+       "phase_difference": 0.3163611292034062
+      }
+     }
+    },
+    "wall_k11": {
+     "kh": 5.5,
+     "k_plus": 0.030555555555555555,
+     "wavelength_plus": 205.63151914405918,
+     "dns_phase": 29.602755157971878,
+     "dns_amplitude": 0.2814984136023366,
+     "dns_phase_half_width": 0.0033046054132217506,
+     "dns_phase_half_width_first_60": 0.003251091071176049,
+     "dns_amplitude_half_width": 0.0006603603193764407,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.017300765321283,
+       "phase_difference": 0.3972448420281145
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0168607873759334,
+       "phase_difference": 0.2786467760695514
+      }
+     }
+    },
+    "wall_k12": {
+     "kh": 6.0,
+     "k_plus": 0.03333333333333333,
+     "wavelength_plus": 188.49555921538757,
+     "dns_phase": 29.55863789260779,
+     "dns_amplitude": 0.2900906356068611,
+     "dns_phase_half_width": 0.0028338660683893124,
+     "dns_phase_half_width_first_60": 0.002807863477789496,
+     "dns_amplitude_half_width": 0.0006815694134972572,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0162201459558886,
+       "phase_difference": 0.44136210739220816
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0164923324008086,
+       "phase_difference": 0.24983179749394643
+      }
+     }
+    }
+   }
+  },
+  "wavenumber_sweep": {
+   "Re_tau": 180.0,
+   "description": "production grid, continuation of R6",
+   "blocks": 16,
+   "draws": 200,
+   "first": 60,
+   "seed": 20261123,
+   "grid": [
+    192,
+    216,
+    160
+   ],
+   "lx": 12.566370614359172,
+   "waves": {
+    "wall_dev_k0p5": {
+     "kh": 0.5,
+     "k_plus": 0.002777777777777778,
+     "wavelength_plus": 2261.946710584651,
+     "dns_phase": 25.58875998972333,
+     "dns_amplitude": 0.12733675651552886,
+     "dns_phase_half_width": 0.04649569934075792,
+     "dns_phase_half_width_first_60": 0.0472586489796214,
+     "dns_amplitude_half_width": 0.00018956611438683546,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0112083437372108,
+       "phase_difference": 4.411240010276667
+      },
+      "LAM": {
+       "amplitude_ratio": 0.9917429683834893,
+       "phase_difference": 6.120564496782394
+      }
+     }
+    },
+    "wall_dev_k1": {
+     "kh": 1.0,
+     "k_plus": 0.005555555555555556,
+     "wavelength_plus": 1130.9733552923256,
+     "dns_phase": 27.799783285556586,
+     "dns_amplitude": 0.15766546550248417,
+     "dns_phase_half_width": 0.035648387631983525,
+     "dns_phase_half_width_first_60": 0.037759352155916304,
+     "dns_amplitude_half_width": 0.00016225635555716655,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0289663736764545,
+       "phase_difference": 2.200216714443414
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0180566645118945,
+       "phase_difference": 3.2816947628839492
+      }
+     }
+    },
+    "wall_dev_k2": {
+     "kh": 2.0,
+     "k_plus": 0.011111111111111112,
+     "wavelength_plus": 565.4866776461628,
+     "dns_phase": 29.219468037971005,
+     "dns_amplitude": 0.19881429595570488,
+     "dns_phase_half_width": 0.020619169334866072,
+     "dns_phase_half_width_first_60": 0.020482946485799403,
+     "dns_amplitude_half_width": 0.00017559832179638024,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0280955563861174,
+       "phase_difference": 0.780531962028994
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0228280368809297,
+       "phase_difference": 1.3698015216411243
+      }
+     }
+    },
+    "wall_dev_k4": {
+     "kh": 4.0,
+     "k_plus": 0.022222222222222223,
+     "wavelength_plus": 282.7433388230814,
+     "dns_phase": 29.656244503864805,
+     "dns_amplitude": 0.2525370590631906,
+     "dns_phase_half_width": 0.005989026482252413,
+     "dns_phase_half_width_first_60": 0.005639124928251249,
+     "dns_amplitude_half_width": 0.0002393982354384483,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.019763128077901,
+       "phase_difference": 0.343755496135195
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0189279811058152,
+       "phase_difference": 0.48435076370932295
+      }
+     }
+    }
+   }
+  },
+  "long_waves": {
+   "Re_tau": 180.0,
+   "description": "production grid, continuation of R1, long waves",
+   "blocks": 16,
+   "draws": 200,
+   "first": 60,
+   "seed": 20261123,
+   "grid": [
+    192,
+    216,
+    160
+   ],
+   "lx": 12.566370614359172,
+   "waves": {
+    "wall_dev_k0p0625": {
+     "kh": 0.0625,
+     "k_plus": 0.00034722222222222224,
+     "wavelength_plus": 18095.57368467721,
+     "dns_phase": 17.976843746851944,
+     "dns_amplitude": 0.07845542901883389,
+     "dns_phase_half_width": 0.05729166866912294,
+     "dns_phase_half_width_first_60": 0.05384249689631737,
+     "dns_amplitude_half_width": 0.00017006907045323538,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 0.8206187402405608,
+       "phase_difference": 12.023156253148054,
+       "scores_amplitude_ratio": 0.8206187402405609,
+       "scores_phase_difference": 12.023156253148056
+      },
+      "LAM": {
+       "amplitude_ratio": 0.7546422927157679,
+       "phase_difference": 16.608731572488153,
+       "scores_amplitude_ratio": 0.7546422927157678,
+       "scores_phase_difference": 16.608731572488153,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 1.057651636869337,
+       "scores_phase_difference": -1.4366380627719026,
+       "amplitude_ratio": 1.057651636869337,
+       "phase_difference": -1.4366380627719026,
+       "interior_error_x": 0.12025381542715892,
+       "interior_error_y": 0.10754517537176221
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 1.019248685281479,
+       "scores_phase_difference": -0.5143415926573259,
+       "amplitude_ratio": 1.019248685281479,
+       "phase_difference": -0.5143415926573259,
+       "interior_error_x": 0.1028567472613458,
+       "interior_error_y": 0.04045956147714657
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 1.0701014550281716,
+       "scores_phase_difference": -0.9754513361937311,
+       "amplitude_ratio": 1.0701014550281716,
+       "phase_difference": -0.9754513361937311,
+       "interior_error_x": 0.1917179232959535,
+       "interior_error_y": 0.11512592416546913
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.076352139369746,
+       "scores_phase_difference": -0.2563047598647488,
+       "amplitude_ratio": 1.076352139369746,
+       "phase_difference": -0.2563047598647488,
+       "interior_error_x": 0.9990040676867177,
+       "interior_error_y": 0.13826721302028488
+      }
+     }
+    },
+    "wall_dev_k0p125": {
+     "kh": 0.125,
+     "k_plus": 0.0006944444444444445,
+     "wavelength_plus": 9047.786842338604,
+     "dns_phase": 20.161789963109,
+     "dns_amplitude": 0.08965648608030191,
+     "dns_phase_half_width": 0.05359801353952065,
+     "dns_phase_half_width_first_60": 0.05433568700364688,
+     "dns_amplitude_half_width": 0.0001628345775990525,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 0.9047447060706563,
+       "phase_difference": 9.838210036890993,
+       "scores_amplitude_ratio": 0.9047447060706563,
+       "scores_phase_difference": 9.838210036890999
+      },
+      "LAM": {
+       "amplitude_ratio": 0.8571868840392712,
+       "phase_difference": 13.325296707326975,
+       "scores_amplitude_ratio": 0.8571868840392712,
+       "scores_phase_difference": 13.325296707326975,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 1.0299187079367063,
+       "scores_phase_difference": -2.4293083250910503,
+       "amplitude_ratio": 1.0299187079367063,
+       "phase_difference": -2.4293083250910503,
+       "interior_error_x": 0.13562509431524458,
+       "interior_error_y": 0.1197139612895681
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 1.0068266239678616,
+       "scores_phase_difference": -0.7230723358518363,
+       "amplitude_ratio": 1.0068266239678616,
+       "phase_difference": -0.7230723358518363,
+       "interior_error_x": 0.11202838900474056,
+       "interior_error_y": 0.06239167191412403
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 1.049085330236643,
+       "scores_phase_difference": -2.073451977179768,
+       "amplitude_ratio": 1.049085330236643,
+       "phase_difference": -2.073451977179768,
+       "interior_error_x": 0.2765586346671059,
+       "interior_error_y": 0.1306102191360906
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.0669716482856075,
+       "scores_phase_difference": -0.7702042148921001,
+       "amplitude_ratio": 1.0669716482856075,
+       "phase_difference": -0.7702042148921001,
+       "interior_error_x": 0.9987392353275725,
+       "interior_error_y": 0.1636578439349463
+      }
+     }
+    },
+    "wall_dev_k0p25": {
+     "kh": 0.25,
+     "k_plus": 0.001388888888888889,
+     "wavelength_plus": 4523.893421169302,
+     "dns_phase": 22.86942965225772,
+     "dns_amplitude": 0.10540704033561009,
+     "dns_phase_half_width": 0.047356950552694954,
+     "dns_phase_half_width_first_60": 0.045507618154694285,
+     "dns_amplitude_half_width": 0.0001654626910952417,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 0.969575151561491,
+       "phase_difference": 7.13057034774228,
+       "scores_amplitude_ratio": 0.969575151561491,
+       "scores_phase_difference": 7.130570347742282
+      },
+      "LAM": {
+       "amplitude_ratio": 0.9382368514813674,
+       "phase_difference": 9.647187196616713,
+       "scores_amplitude_ratio": 0.9382368514813675,
+       "scores_phase_difference": 9.647187196616713,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 0.9962942134746297,
+       "scores_phase_difference": -2.0407205401584787,
+       "amplitude_ratio": 0.9962942134746297,
+       "phase_difference": -2.0407205401584787,
+       "interior_error_x": 0.14829806444801077,
+       "interior_error_y": 0.14352142420338027
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 0.9989413232087758,
+       "scores_phase_difference": -0.22913012518248108,
+       "amplitude_ratio": 0.9989413232087758,
+       "phase_difference": -0.22913012518248108,
+       "interior_error_x": 0.11588449521600193,
+       "interior_error_y": 0.11248444299934734
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 1.0207398492976698,
+       "scores_phase_difference": -2.1915795931539432,
+       "amplitude_ratio": 1.0207398492976698,
+       "phase_difference": -2.1915795931539432,
+       "interior_error_x": 0.4189695196293782,
+       "interior_error_y": 0.16535963303139212
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.0571483561118984,
+       "scores_phase_difference": -0.7616445270775967,
+       "amplitude_ratio": 1.0571483561118984,
+       "phase_difference": -0.7616445270775967,
+       "interior_error_x": 0.998461139049297,
+       "interior_error_y": 0.1854257138282769
+      }
+     }
+    }
+   }
+  },
+  "re_tau_395_blocks_1_16": {
+   "Re_tau": 395.0,
+   "description": "Re_tau = 395, blocks 1-16",
+   "blocks": 16,
+   "draws": 200,
+   "first": 60,
+   "seed": 20261123,
+   "grid": [
+    216,
+    360,
+    180
+   ],
+   "lx": 6.283185307179586,
+   "waves": {
+    "wall_dev_k0p5": {
+     "kh": 0.5,
+     "k_plus": 0.0012658227848101266,
+     "wavelength_plus": 4963.716392671873,
+     "dns_phase": 21.59808191080687,
+     "dns_amplitude": 0.10445530625843372,
+     "dns_phase_half_width": 0.04460947819472949,
+     "dns_phase_half_width_first_60": 0.034406510118060396,
+     "dns_amplitude_half_width": 0.000219507986404327,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 0.948612968552999,
+       "phase_difference": 8.401918089193128,
+       "scores_amplitude_ratio": 0.948612968552999,
+       "scores_phase_difference": 8.401918089193131
+      },
+      "LAM": {
+       "amplitude_ratio": 0.9133900117959992,
+       "phase_difference": 11.163785007289619,
+       "scores_amplitude_ratio": 0.913390011795999,
+       "scores_phase_difference": 11.163785007289619,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 1.008823225070704,
+       "scores_phase_difference": -2.2722629700465613,
+       "amplitude_ratio": 1.008823225070704,
+       "phase_difference": -2.2722629700465613,
+       "interior_error_x": 0.16145269500150092,
+       "interior_error_y": 0.1384853393100196
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 0.9997294675412224,
+       "scores_phase_difference": -0.378453278913651,
+       "amplitude_ratio": 0.9997294675412224,
+       "phase_difference": -0.378453278913651,
+       "interior_error_x": 0.15458542726623234,
+       "interior_error_y": 0.09259939471618617
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 1.0313293515471238,
+       "scores_phase_difference": -2.3100253807162336,
+       "amplitude_ratio": 1.0313293515471238,
+       "phase_difference": -2.3100253807162336,
+       "interior_error_x": 0.4226659035166862,
+       "interior_error_y": 0.1611251938132092
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.06129711458838,
+       "scores_phase_difference": -0.8593129448137142,
+       "amplitude_ratio": 1.06129711458838,
+       "phase_difference": -0.8593129448137142,
+       "interior_error_x": 0.9983712784269458,
+       "interior_error_y": 0.18073283495727083
+      }
+     }
+    },
+    "wall_dev_k1": {
+     "kh": 1.0,
+     "k_plus": 0.002531645569620253,
+     "wavelength_plus": 2481.8581963359366,
+     "dns_phase": 24.461755280443978,
+     "dns_amplitude": 0.12522436139627394,
+     "dns_phase_half_width": 0.03985264107278397,
+     "dns_phase_half_width_first_60": 0.034656111354752994,
+     "dns_amplitude_half_width": 0.000254752615183991,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 0.9969515907058398,
+       "phase_difference": 5.53824471955602,
+       "scores_amplitude_ratio": 0.9969515907058398,
+       "scores_phase_difference": 5.5382447195560225
+      },
+      "LAM": {
+       "amplitude_ratio": 0.9752655177339683,
+       "phase_difference": 7.4487518131883625,
+       "scores_amplitude_ratio": 0.9752655177339684,
+       "scores_phase_difference": 7.4487518131883625,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 0.9860465894478685,
+       "scores_phase_difference": -1.128047076321767,
+       "amplitude_ratio": 0.9860465894478685,
+       "phase_difference": -1.128047076321767,
+       "interior_error_x": 0.17475706625553053,
+       "interior_error_y": 0.18699711746922462
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 0.9999411267574877,
+       "scores_phase_difference": 0.1685991297986486,
+       "amplitude_ratio": 0.9999411267574877,
+       "phase_difference": 0.1685991297986486,
+       "interior_error_x": 0.15046941920764598,
+       "interior_error_y": 0.16879090391113563
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 1.0073535668148994,
+       "scores_phase_difference": -1.908597431984459,
+       "amplitude_ratio": 1.0073535668148994,
+       "phase_difference": -1.908597431984459,
+       "interior_error_x": 0.6295836429274283,
+       "interior_error_y": 0.23603237962442805
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.0544944470210007,
+       "scores_phase_difference": -0.7258470302761466,
+       "amplitude_ratio": 1.0544944470210007,
+       "phase_difference": -0.7258470302761466,
+       "interior_error_x": 0.9979611750850377,
+       "interior_error_y": 0.19846503377473088
+      }
+     }
+    },
+    "wall_dev_k2": {
+     "kh": 2.0,
+     "k_plus": 0.005063291139240506,
+     "wavelength_plus": 1240.9290981679683,
+     "dns_phase": 26.874617657424743,
+     "dns_amplitude": 0.15367758565269043,
+     "dns_phase_half_width": 0.036226538354451776,
+     "dns_phase_half_width_first_60": 0.030152793561436297,
+     "dns_amplitude_half_width": 0.0003184202306223821,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.023518505433331,
+       "phase_difference": 3.1253823425752465,
+       "scores_amplitude_ratio": 1.023518505433331,
+       "scores_phase_difference": 3.125382342575257
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0113790842573198,
+       "phase_difference": 4.353984879254312,
+       "scores_amplitude_ratio": 1.0113790842573198,
+       "scores_phase_difference": 4.353984879254312,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 0.9895323508762686,
+       "scores_phase_difference": 0.13197812042308857,
+       "amplitude_ratio": 0.9895323508762686,
+       "phase_difference": 0.13197812042308857,
+       "interior_error_x": 0.1766363311086302,
+       "interior_error_y": 0.2669090991868535
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 1.0073856593615413,
+       "scores_phase_difference": 0.3115497966086993,
+       "amplitude_ratio": 1.0073856593615413,
+       "phase_difference": 0.3115497966086993,
+       "interior_error_x": 0.15208265500485188,
+       "interior_error_y": 0.265265250569026
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 0.997339544734855,
+       "scores_phase_difference": -1.2887372083879685,
+       "amplitude_ratio": 0.997339544734855,
+       "phase_difference": -1.2887372083879685,
+       "interior_error_x": 0.9041501614118432,
+       "interior_error_y": 0.3783567959290957
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.0511749646259767,
+       "scores_phase_difference": -0.7976484172793381,
+       "amplitude_ratio": 1.0511749646259767,
+       "phase_difference": -0.7976484172793381,
+       "interior_error_x": 0.9974386376667113,
+       "interior_error_y": 0.20371336363059703
+      }
+     }
+    },
+    "wall_dev_k4": {
+     "kh": 4.0,
+     "k_plus": 0.010126582278481013,
+     "wavelength_plus": 620.4645490839841,
+     "dns_phase": 28.6599385206312,
+     "dns_amplitude": 0.1924411708021773,
+     "dns_phase_half_width": 0.02519214351447907,
+     "dns_phase_half_width_first_60": 0.02125097205473736,
+     "dns_amplitude_half_width": 0.0003794252515519625,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0297968749398645,
+       "phase_difference": 1.340061479368795,
+       "scores_amplitude_ratio": 1.0297968749398645,
+       "scores_phase_difference": 1.3400614793687993
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0239405434140847,
+       "phase_difference": 2.0320490395724686,
+       "scores_amplitude_ratio": 1.0239405434140847,
+       "scores_phase_difference": 2.032049039572468,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 1.0012496099180321,
+       "scores_phase_difference": 0.20956664658485585,
+       "amplitude_ratio": 1.0012496099180321,
+       "phase_difference": 0.20956664658485585,
+       "interior_error_x": 0.18243593305618214,
+       "interior_error_y": 0.342783442141808
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 1.0107086612964304,
+       "scores_phase_difference": 0.016797234240640713,
+       "amplitude_ratio": 1.0107086612964304,
+       "phase_difference": 0.016797234240640713,
+       "interior_error_x": 0.1768072680912553,
+       "interior_error_y": 0.33911396006541705
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 0.9936456718670262,
+       "scores_phase_difference": -1.1936572175665054,
+       "amplitude_ratio": 0.9936456718670262,
+       "phase_difference": -1.1936572175665054,
+       "interior_error_x": 1.2487067556672342,
+       "interior_error_y": 0.5649245006079056
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.0426906909323508,
+       "scores_phase_difference": -1.0583085270172818,
+       "amplitude_ratio": 1.0426906909323508,
+       "phase_difference": -1.0583085270172818,
+       "interior_error_x": 0.9966582284781809,
+       "interior_error_y": 0.2640103359851312
+      }
+     }
+    },
+    "wall_dev_k9": {
+     "kh": 9.0,
+     "k_plus": 0.02278481012658228,
+     "wavelength_plus": 275.76202181510405,
+     "dns_phase": 29.494849924528772,
+     "dns_amplitude": 0.25415744044243865,
+     "dns_phase_half_width": 0.008712100043897664,
+     "dns_phase_half_width_first_60": 0.006594559169140979,
+     "dns_amplitude_half_width": 0.0004931374313205672,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.021741196792402,
+       "phase_difference": 0.5051500754712183,
+       "scores_amplitude_ratio": 1.0217411967924017,
+       "scores_phase_difference": 0.5051500754712279
+      },
+      "LAM": {
+       "amplitude_ratio": 1.021271065947244,
+       "phase_difference": 0.6436820080559725,
+       "scores_amplitude_ratio": 1.0212710659472441,
+       "scores_phase_difference": 0.6436820080559725,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 1.001706624321114,
+       "scores_phase_difference": -0.16542003764113278,
+       "amplitude_ratio": 1.001706624321114,
+       "phase_difference": -0.16542003764113278,
+       "interior_error_x": 0.1882623775918353,
+       "interior_error_y": 0.3781697299508197
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 1.0071456102681564,
+       "scores_phase_difference": -0.1663484386923803,
+       "amplitude_ratio": 1.0071456102681564,
+       "phase_difference": -0.1663484386923803,
+       "interior_error_x": 0.2102884825635428,
+       "interior_error_y": 0.3713842836118162
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 0.9866565083892429,
+       "scores_phase_difference": -1.44700716461992,
+       "amplitude_ratio": 0.9866565083892429,
+       "phase_difference": -1.44700716461992,
+       "interior_error_x": 1.6986627174368067,
+       "interior_error_y": 0.7540020319230281
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.028389914877306,
+       "scores_phase_difference": -0.9633475723979644,
+       "amplitude_ratio": 1.028389914877306,
+       "phase_difference": -0.9633475723979644,
+       "interior_error_x": 0.9946247707821231,
+       "interior_error_y": 0.5012741031870619
+      }
+     }
+    },
+    "wall_dev_k13": {
+     "kh": 13.0,
+     "k_plus": 0.03291139240506329,
+     "wavelength_plus": 190.91216894891818,
+     "dns_phase": 29.46191207819559,
+     "dns_amplitude": 0.2886708511938738,
+     "dns_phase_half_width": 0.004407824457199894,
+     "dns_phase_half_width_first_60": 0.00306581980310483,
+     "dns_amplitude_half_width": 0.0005579611376732574,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0168910247978644,
+       "phase_difference": 0.5380879218044067,
+       "scores_amplitude_ratio": 1.0168910247978644,
+       "scores_phase_difference": 0.5380879218044115
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0191510371012846,
+       "phase_difference": 0.3850577858644104,
+       "scores_amplitude_ratio": 1.0191510371012846,
+       "scores_phase_difference": 0.38505778586441036,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 0.9998807108710301,
+       "scores_phase_difference": -0.22681806785724867,
+       "amplitude_ratio": 0.9998807108710301,
+       "phase_difference": -0.22681806785724867,
+       "interior_error_x": 0.18596089601522053,
+       "interior_error_y": 0.37510139081556004
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 1.0056342859564689,
+       "scores_phase_difference": -0.14180030982868036,
+       "amplitude_ratio": 1.0056342859564689,
+       "phase_difference": -0.14180030982868036,
+       "interior_error_x": 0.21890465003446238,
+       "interior_error_y": 0.369764613727409
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 0.9838664370879168,
+       "scores_phase_difference": -1.5971077486736271,
+       "amplitude_ratio": 0.9838664370879168,
+       "phase_difference": -1.5971077486736271,
+       "interior_error_x": 1.8815077570425824,
+       "interior_error_y": 0.8230071312403633
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.0236403544023056,
+       "scores_phase_difference": -0.7866837491396189,
+       "amplitude_ratio": 1.0236403544023056,
+       "phase_difference": -0.7866837491396189,
+       "interior_error_x": 0.9928988305128101,
+       "interior_error_y": 0.6727964626683159
+      }
+     }
+    }
+   }
+  },
+  "re_tau_395": {
+   "Re_tau": 395.0,
+   "description": "Re_tau = 395, blocks 1-32 (the full 72 h/u_tau sample)",
+   "blocks": 32,
+   "draws": 200,
+   "first": 60,
+   "seed": 20261123,
+   "grid": [
+    216,
+    360,
+    180
+   ],
+   "lx": 6.283185307179586,
+   "waves": {
+    "wall_dev_k0p5": {
+     "kh": 0.5,
+     "k_plus": 0.0012658227848101266,
+     "wavelength_plus": 4963.716392671873,
+     "dns_phase": 21.605319289349232,
+     "dns_amplitude": 0.10443158020192657,
+     "dns_phase_half_width": 0.037382026342752894,
+     "dns_phase_half_width_first_60": 0.04049692939816296,
+     "dns_amplitude_half_width": 0.00016856678661834185,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 0.9488284861660793,
+       "phase_difference": 8.394680710650764,
+       "scores_amplitude_ratio": 0.9488284861660791,
+       "scores_phase_difference": 8.394680710650768
+      },
+      "LAM": {
+       "amplitude_ratio": 0.9137780655044354,
+       "phase_difference": 11.154893601870953,
+       "scores_amplitude_ratio": 0.9137780655044353,
+       "scores_phase_difference": 11.154893601870953,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 1.007587738665387,
+       "scores_phase_difference": -2.253506113298373,
+       "amplitude_ratio": 1.007587738665387,
+       "phase_difference": -2.253506113298373,
+       "interior_error_x": 0.1714795060260917,
+       "interior_error_y": 0.1360381911454281
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 0.9998382120286003,
+       "scores_phase_difference": -0.3919469219904537,
+       "amplitude_ratio": 0.9998382120286003,
+       "phase_difference": -0.3919469219904537,
+       "interior_error_x": 0.15528186519514253,
+       "interior_error_y": 0.09244847951285506
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 1.0301518371750158,
+       "scores_phase_difference": -2.3120146488429207,
+       "amplitude_ratio": 1.0301518371750158,
+       "phase_difference": -2.3120146488429207,
+       "interior_error_x": 0.43123209769434523,
+       "interior_error_y": 0.15901601735775003
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.061586093140353,
+       "scores_phase_difference": -0.8736347236932358,
+       "amplitude_ratio": 1.061586093140353,
+       "phase_difference": -0.8736347236932358,
+       "interior_error_x": 0.9983756344617984,
+       "interior_error_y": 0.18273657616822833
+      }
+     }
+    },
+    "wall_dev_k1": {
+     "kh": 1.0,
+     "k_plus": 0.002531645569620253,
+     "wavelength_plus": 2481.8581963359366,
+     "dns_phase": 24.473881048655638,
+     "dns_amplitude": 0.12520959205068802,
+     "dns_phase_half_width": 0.03082105837432003,
+     "dns_phase_half_width_first_60": 0.033972292899081324,
+     "dns_amplitude_half_width": 0.0001825513906063836,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 0.9970691881066014,
+       "phase_difference": 5.526118951344359,
+       "scores_amplitude_ratio": 0.9970691881066014,
+       "scores_phase_difference": 5.526118951344362
+      },
+      "LAM": {
+       "amplitude_ratio": 0.9755553930622163,
+       "phase_difference": 7.435314507731918,
+       "scores_amplitude_ratio": 0.9755553930622162,
+       "scores_phase_difference": 7.435314507731916,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 0.9856406754510595,
+       "scores_phase_difference": -1.0821054502563077,
+       "amplitude_ratio": 0.9856406754510595,
+       "phase_difference": -1.0821054502563077,
+       "interior_error_x": 0.18230084780351694,
+       "interior_error_y": 0.18245472821889994
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 0.9999822665186284,
+       "scores_phase_difference": 0.1618659689016595,
+       "amplitude_ratio": 0.9999822665186284,
+       "phase_difference": 0.1618659689016595,
+       "interior_error_x": 0.150850794827659,
+       "interior_error_y": 0.16846614018198874
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 1.006636931264315,
+       "scores_phase_difference": -1.8849621986683165,
+       "amplitude_ratio": 1.006636931264315,
+       "phase_difference": -1.8849621986683165,
+       "interior_error_x": 0.6375159071160263,
+       "interior_error_y": 0.23744563854985512
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.0546297885742306,
+       "scores_phase_difference": -0.7373256203750765,
+       "amplitude_ratio": 1.0546297885742306,
+       "phase_difference": -0.7373256203750765,
+       "interior_error_x": 0.9979671265999207,
+       "interior_error_y": 0.2009344081638339
+      }
+     }
+    },
+    "wall_dev_k2": {
+     "kh": 2.0,
+     "k_plus": 0.005063291139240506,
+     "wavelength_plus": 1240.9290981679683,
+     "dns_phase": 26.883510856357287,
+     "dns_amplitude": 0.1536836835311768,
+     "dns_phase_half_width": 0.025282597860208256,
+     "dns_phase_half_width_first_60": 0.02918024903084948,
+     "dns_amplitude_half_width": 0.00020185376159442825,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0234778941509142,
+       "phase_difference": 3.116489143642708,
+       "scores_amplitude_ratio": 1.0234778941509144,
+       "scores_phase_difference": 3.1164891436427133
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0115117694523073,
+       "phase_difference": 4.344369494995697,
+       "scores_amplitude_ratio": 1.0115117694523075,
+       "scores_phase_difference": 4.344369494995697,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 0.9897059807067287,
+       "scores_phase_difference": 0.15344990693200522,
+       "amplitude_ratio": 0.9897059807067287,
+       "phase_difference": 0.15344990693200522,
+       "interior_error_x": 0.18119476993408407,
+       "interior_error_y": 0.2609699655698238
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 1.0074253004405447,
+       "scores_phase_difference": 0.3089743761013977,
+       "amplitude_ratio": 1.0074253004405447,
+       "phase_difference": 0.3089743761013977,
+       "interior_error_x": 0.1520637765489994,
+       "interior_error_y": 0.26506013589011795
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 0.9970840479261304,
+       "scores_phase_difference": -1.2705090857422563,
+       "amplitude_ratio": 0.9970840479261304,
+       "phase_difference": -1.2705090857422563,
+       "interior_error_x": 0.9118724864775564,
+       "interior_error_y": 0.38543405530217156
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.0512402120339273,
+       "scores_phase_difference": -0.8015577375585804,
+       "amplitude_ratio": 1.0512402120339273,
+       "phase_difference": -0.8015577375585804,
+       "interior_error_x": 0.9974476035502049,
+       "interior_error_y": 0.2060775997274705
+      }
+     }
+    },
+    "wall_dev_k4": {
+     "kh": 4.0,
+     "k_plus": 0.010126582278481013,
+     "wavelength_plus": 620.4645490839841,
+     "dns_phase": 28.66443147656026,
+     "dns_amplitude": 0.19245745883049772,
+     "dns_phase_half_width": 0.017169852816490305,
+     "dns_phase_half_width_first_60": 0.017686387400159376,
+     "dns_amplitude_half_width": 0.0002410438465838688,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0297097213384128,
+       "phase_difference": 1.3355685234397325,
+       "scores_amplitude_ratio": 1.0297097213384128,
+       "scores_phase_difference": 1.3355685234397399
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0240268337502014,
+       "phase_difference": 2.0272475676496495,
+       "scores_amplitude_ratio": 1.0240268337502012,
+       "scores_phase_difference": 2.0272475676496495,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 1.0013135886728026,
+       "scores_phase_difference": 0.20871483174559816,
+       "amplitude_ratio": 1.0013135886728026,
+       "phase_difference": 0.20871483174559816,
+       "interior_error_x": 0.18421875994618206,
+       "interior_error_y": 0.3370577001697169
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 1.0107385471004429,
+       "scores_phase_difference": 0.014332889822656946,
+       "amplitude_ratio": 1.0107385471004429,
+       "phase_difference": 0.014332889822656946,
+       "interior_error_x": 0.17650479356973559,
+       "interior_error_y": 0.3385786389592515
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 0.9935188979169702,
+       "scores_phase_difference": -1.19585759729946,
+       "amplitude_ratio": 0.9935188979169702,
+       "phase_difference": -1.19585759729946,
+       "interior_error_x": 1.2576867573837365,
+       "interior_error_y": 0.574214668828307
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.0427828430057762,
+       "scores_phase_difference": -1.059845039762551,
+       "amplitude_ratio": 1.0427828430057762,
+       "phase_difference": -1.059845039762551,
+       "interior_error_x": 0.9966695462891945,
+       "interior_error_y": 0.26613694973780916
+      }
+     }
+    },
+    "wall_dev_k9": {
+     "kh": 9.0,
+     "k_plus": 0.02278481012658228,
+     "wavelength_plus": 275.76202181510405,
+     "dns_phase": 29.497151321257814,
+     "dns_amplitude": 0.25418235219269897,
+     "dns_phase_half_width": 0.005403038404303118,
+     "dns_phase_half_width_first_60": 0.005372929085204703,
+     "dns_amplitude_half_width": 0.00030858945342882027,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.021641058599071,
+       "phase_difference": 0.5028486787421796,
+       "scores_amplitude_ratio": 1.021641058599071,
+       "scores_phase_difference": 0.5028486787421862
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0213428621641103,
+       "phase_difference": 0.641340567980936,
+       "scores_amplitude_ratio": 1.02134286216411,
+       "scores_phase_difference": 0.641340567980936,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 1.0016260962121646,
+       "scores_phase_difference": -0.16737966230392595,
+       "amplitude_ratio": 1.0016260962121646,
+       "phase_difference": -0.16737966230392595,
+       "interior_error_x": 0.1881257646684417,
+       "interior_error_y": 0.37476535646403974
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 1.0071531305262864,
+       "scores_phase_difference": -0.16778934217180008,
+       "amplitude_ratio": 1.0071531305262864,
+       "phase_difference": -0.16778934217180008,
+       "interior_error_x": 0.2100782635541858,
+       "interior_error_y": 0.37049864669542015
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 0.9864304179139286,
+       "scores_phase_difference": -1.4651282849158302,
+       "amplitude_ratio": 0.9864304179139286,
+       "phase_difference": -1.4651282849158302,
+       "interior_error_x": 1.7090013857746358,
+       "interior_error_y": 0.7608156729892189
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.0284671928092783,
+       "scores_phase_difference": -0.9649233099957676,
+       "amplitude_ratio": 1.0284671928092783,
+       "phase_difference": -0.9649233099957676,
+       "interior_error_x": 0.994636018828611,
+       "interior_error_y": 0.5042151851272526
+      }
+     }
+    },
+    "wall_dev_k13": {
+     "kh": 13.0,
+     "k_plus": 0.03291139240506329,
+     "wavelength_plus": 190.91216894891818,
+     "dns_phase": 29.463107569706274,
+     "dns_amplitude": 0.2887001289897333,
+     "dns_phase_half_width": 0.0026738592786426096,
+     "dns_phase_half_width_first_60": 0.0025924432526007735,
+     "dns_amplitude_half_width": 0.0003472432045727447,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0167878993578465,
+       "phase_difference": 0.5368924302937186,
+       "scores_amplitude_ratio": 1.0167878993578463,
+       "scores_phase_difference": 0.5368924302937259
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0192186071394194,
+       "phase_difference": 0.3839263282225081,
+       "scores_amplitude_ratio": 1.0192186071394194,
+       "scores_phase_difference": 0.3839263282225081,
+       "interior_error_x": 1.0
+      },
+      "REL-CONV": {
+       "scores_amplitude_ratio": 0.9997849011962401,
+       "scores_phase_difference": -0.22752443520294016,
+       "amplitude_ratio": 0.9997849011962401,
+       "phase_difference": -0.22752443520294016,
+       "interior_error_x": 0.1853585746625541,
+       "interior_error_y": 0.3727777429856373
+      },
+      "REL-CONST": {
+       "scores_amplitude_ratio": 1.0056387780721607,
+       "scores_phase_difference": -0.14231944474229302,
+       "amplitude_ratio": 1.0056387780721607,
+       "phase_difference": -0.14231944474229302,
+       "interior_error_x": 0.21872910844379323,
+       "interior_error_y": 0.36896261278635345
+      },
+      "ALG": {
+       "scores_amplitude_ratio": 0.9836180045391975,
+       "scores_phase_difference": -1.6188703843334973,
+       "amplitude_ratio": 0.9836180045391975,
+       "phase_difference": -1.6188703843334973,
+       "interior_error_x": 1.8915341072891139,
+       "interior_error_y": 0.8287359319698013
+      },
+      "EDD-PRT": {
+       "scores_amplitude_ratio": 1.0237096395194971,
+       "scores_phase_difference": -0.7873629736636939,
+       "amplitude_ratio": 1.0237096395194971,
+       "phase_difference": -0.7873629736636939,
+       "interior_error_x": 0.9929138089539661,
+       "interior_error_y": 0.6761328689029195
+      }
+     }
+    }
+   }
+  },
+  "small_box": {
+   "Re_tau": 180.0,
+   "description": "box of half the production size",
+   "blocks": 16,
+   "draws": 200,
+   "first": 60,
+   "seed": 20261123,
+   "grid": [
+    96,
+    216,
+    80
+   ],
+   "lx": 6.283185307179586,
+   "waves": {
+    "wall_dev_k0p5": {
+     "kh": 0.5,
+     "k_plus": 0.002777777777777778,
+     "wavelength_plus": 2261.946710584651,
+     "dns_phase": 25.62121987918046,
+     "dns_amplitude": 0.12715647173680333,
+     "dns_phase_half_width": 0.10917068231236016,
+     "dns_phase_half_width_first_60": 0.09632165691644268,
+     "dns_amplitude_half_width": 0.00038148156761109997,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0126420534808518,
+       "phase_difference": 4.378780120819531
+      },
+      "LAM": {
+       "amplitude_ratio": 0.9937685535850309,
+       "phase_difference": 6.064978453659984
+      }
+     }
+    },
+    "wall_dev_k1": {
+     "kh": 1.0,
+     "k_plus": 0.005555555555555556,
+     "wavelength_plus": 1130.9733552923256,
+     "dns_phase": 27.860869971015994,
+     "dns_amplitude": 0.1575175119743971,
+     "dns_phase_half_width": 0.08023738010411208,
+     "dns_phase_half_width_first_60": 0.07054656007773374,
+     "dns_amplitude_half_width": 0.0003322576714011316,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0299328643438106,
+       "phase_difference": 2.139130028983997
+      },
+      "LAM": {
+       "amplitude_ratio": 1.0194613374836132,
+       "phase_difference": 3.2012523426888726
+      }
+     }
+    },
+    "wall_dev_k2": {
+     "kh": 2.0,
+     "k_plus": 0.011111111111111112,
+     "wavelength_plus": 565.4866776461628,
+     "dns_phase": 29.269623629764173,
+     "dns_amplitude": 0.1987947896251466,
+     "dns_phase_half_width": 0.035568218418685404,
+     "dns_phase_half_width_first_60": 0.02956261500091273,
+     "dns_amplitude_half_width": 0.00035773885548240347,
+     "models": {
+      "SHEAR": {
+       "amplitude_ratio": 1.0281964361516598,
+       "phase_difference": 0.7303763702358201
+      },
+      "LAM": {
+       "amplitude_ratio": 1.02323758755718,
+       "phase_difference": 1.3051665323318318
+      }
+     }
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 2261.946710584651,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0118784306156732,
+   "phase_difference": 4.396059761418639,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.0391915069623785
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 2261.946710584651,
+   "model": "LAM",
+   "amplitude_ratio": 0.9918750224031375,
+   "phase_difference": 6.10424052580598,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.0391915069623785
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 2261.946710584651,
+   "model": "REL",
+   "amplitude_ratio": 0.9833986060631853,
+   "phase_difference": -0.5497228463133901,
+   "interior_error_x": 0.1704277973747037,
+   "dns_phase_half_width": 0.0391915069623785
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 2261.946710584651,
+   "model": "REL-ONE",
+   "amplitude_ratio": 0.9828059328907389,
+   "phase_difference": -0.6534857366670955,
+   "interior_error_x": 0.16406267690446663,
+   "dns_phase_half_width": 0.0391915069623785
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 2261.946710584651,
+   "model": "ALG",
+   "amplitude_ratio": 1.0020812093627498,
+   "phase_difference": -1.58668062120913,
+   "interior_error_x": 0.6686837326169649,
+   "dns_phase_half_width": 0.0391915069623785
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 2261.946710584651,
+   "model": "EDD",
+   "amplitude_ratio": 1.0436759523270234,
+   "phase_difference": 0.021660391224806216,
+   "interior_error_x": 0.9982887202858549,
+   "dns_phase_half_width": 0.0391915069623785
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 2261.946710584651,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.052397158012427,
+   "phase_difference": -0.7386060015722705,
+   "interior_error_x": 0.9981802893406981,
+   "dns_phase_half_width": 0.0391915069623785
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 1130.9733552923256,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0296736632277033,
+   "phase_difference": 2.1899418573948948,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.025258206233790048
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 1130.9733552923256,
+   "model": "LAM",
+   "amplitude_ratio": 1.0182088383277255,
+   "phase_difference": 3.270220563789788,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.025258206233790048
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 1130.9733552923256,
+   "model": "REL",
+   "amplitude_ratio": 0.9943491109655727,
+   "phase_difference": 0.3283053889421348,
+   "interior_error_x": 0.1712574438757604,
+   "dns_phase_half_width": 0.025258206233790048
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 1130.9733552923256,
+   "model": "REL-ONE",
+   "amplitude_ratio": 0.9931487897178917,
+   "phase_difference": 0.3309842525251284,
+   "interior_error_x": 0.17031280866614157,
+   "dns_phase_half_width": 0.025258206233790048
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 1130.9733552923256,
+   "model": "ALG",
+   "amplitude_ratio": 0.9964374770717657,
+   "phase_difference": -1.0949100130791192,
+   "interior_error_x": 0.9682767855593261,
+   "dns_phase_half_width": 0.025258206233790048
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 1130.9733552923256,
+   "model": "EDD",
+   "amplitude_ratio": 1.0426486967593618,
+   "phase_difference": -0.4498558942066451,
+   "interior_error_x": 0.9978770225170718,
+   "dns_phase_half_width": 0.025258206233790048
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 1130.9733552923256,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0473496063424026,
+   "phase_difference": -0.9381733444232289,
+   "interior_error_x": 0.9977728253520285,
+   "dns_phase_half_width": 0.025258206233790048
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.5,
+   "wavelength_plus": 753.9822368615503,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0307704270432856,
+   "phase_difference": 1.2379193570685343,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.021193859457445896
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.5,
+   "wavelength_plus": 753.9822368615503,
+   "model": "LAM",
+   "amplitude_ratio": 1.0228600438932998,
+   "phase_difference": 2.0181805652829437,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.021193859457445896
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.5,
+   "wavelength_plus": 753.9822368615503,
+   "model": "REL",
+   "amplitude_ratio": 1.000862753172861,
+   "phase_difference": 0.25946069551562007,
+   "interior_error_x": 0.17709800933468,
+   "dns_phase_half_width": 0.021193859457445896
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.5,
+   "wavelength_plus": 753.9822368615503,
+   "model": "REL-ONE",
+   "amplitude_ratio": 1.000200645757831,
+   "phase_difference": 0.291211118605475,
+   "interior_error_x": 0.17773763701796236,
+   "dns_phase_half_width": 0.021193859457445896
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.5,
+   "wavelength_plus": 753.9822368615503,
+   "model": "ALG",
+   "amplitude_ratio": 0.9944751882371327,
+   "phase_difference": -1.0643572647632118,
+   "interior_error_x": 1.1792131238946715,
+   "dns_phase_half_width": 0.021193859457445896
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.5,
+   "wavelength_plus": 753.9822368615503,
+   "model": "EDD",
+   "amplitude_ratio": 1.0380922955531036,
+   "phase_difference": -0.706827686533411,
+   "interior_error_x": 0.9975312565560451,
+   "dns_phase_half_width": 0.021193859457445896
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.5,
+   "wavelength_plus": 753.9822368615503,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.041323591038646,
+   "phase_difference": -1.0805953256796959,
+   "interior_error_x": 0.9974126451520939,
+   "dns_phase_half_width": 0.021193859457445896
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 565.4866776461628,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0287143434422619,
+   "phase_difference": 0.7722542382653024,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.015340914296089636
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 565.4866776461628,
+   "model": "LAM",
+   "amplitude_ratio": 1.0228839766899915,
+   "phase_difference": 1.3603634995334526,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.015340914296089636
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 565.4866776461628,
+   "model": "REL",
+   "amplitude_ratio": 1.0028165988003561,
+   "phase_difference": 0.10789685794785371,
+   "interior_error_x": 0.18238954031212742,
+   "dns_phase_half_width": 0.015340914296089636
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 565.4866776461628,
+   "model": "REL-ONE",
+   "amplitude_ratio": 1.0025174204167118,
+   "phase_difference": 0.1423547400087291,
+   "interior_error_x": 0.18351814957691734,
+   "dns_phase_half_width": 0.015340914296089636
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 565.4866776461628,
+   "model": "ALG",
+   "amplitude_ratio": 0.9924765354004959,
+   "phase_difference": -1.1071477403938792,
+   "interior_error_x": 1.3401687814448053,
+   "dns_phase_half_width": 0.015340914296089636
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 565.4866776461628,
+   "model": "EDD",
+   "amplitude_ratio": 1.0335900645693281,
+   "phase_difference": -0.8045202328261408,
+   "interior_error_x": 0.997179559052682,
+   "dns_phase_half_width": 0.015340914296089636
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 565.4866776461628,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0360309020671563,
+   "phase_difference": -1.1114069053893592,
+   "interior_error_x": 0.9970321080086405,
+   "dns_phase_half_width": 0.015340914296089636
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.5,
+   "wavelength_plus": 452.3893421169302,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0262574485056153,
+   "phase_difference": 0.5336730455988513,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.011428997148012598
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.5,
+   "wavelength_plus": 452.3893421169302,
+   "model": "LAM",
+   "amplitude_ratio": 1.0218835058353313,
+   "phase_difference": 0.9791286894032835,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.011428997148012598
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.5,
+   "wavelength_plus": 452.3893421169302,
+   "model": "REL",
+   "amplitude_ratio": 1.0030125493457993,
+   "phase_difference": -0.0067924167896937695,
+   "interior_error_x": 0.18581735874915623,
+   "dns_phase_half_width": 0.011428997148012598
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.5,
+   "wavelength_plus": 452.3893421169302,
+   "model": "REL-ONE",
+   "amplitude_ratio": 1.0029231000413086,
+   "phase_difference": 0.024437496044835607,
+   "interior_error_x": 0.1870889517919161,
+   "dns_phase_half_width": 0.011428997148012598
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.5,
+   "wavelength_plus": 452.3893421169302,
+   "model": "ALG",
+   "amplitude_ratio": 0.9906497073465599,
+   "phase_difference": -1.1561833156782595,
+   "interior_error_x": 1.4682659774809725,
+   "dns_phase_half_width": 0.011428997148012598
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.5,
+   "wavelength_plus": 452.3893421169302,
+   "model": "EDD",
+   "amplitude_ratio": 1.029946977646771,
+   "phase_difference": -0.8223872957615771,
+   "interior_error_x": 0.9968092517921371,
+   "dns_phase_half_width": 0.011428997148012598
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.5,
+   "wavelength_plus": 452.3893421169302,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0318969894336454,
+   "phase_difference": -1.0843911138092337,
+   "interior_error_x": 0.9966211430448542,
+   "dns_phase_half_width": 0.011428997148012598
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 3.0,
+   "wavelength_plus": 376.99111843077515,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.02399269311617,
+   "phase_difference": 0.41292873555124404,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.008700660555758688
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 3.0,
+   "wavelength_plus": 376.99111843077515,
+   "model": "LAM",
+   "amplitude_ratio": 1.0207614841739012,
+   "phase_difference": 0.7424565590914964,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.008700660555758688
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 3.0,
+   "wavelength_plus": 376.99111843077515,
+   "model": "REL",
+   "amplitude_ratio": 1.0025982385799244,
+   "phase_difference": -0.08219154792369267,
+   "interior_error_x": 0.18778324430274138,
+   "dns_phase_half_width": 0.008700660555758688
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 3.0,
+   "wavelength_plus": 376.99111843077515,
+   "model": "REL-ONE",
+   "amplitude_ratio": 1.0026322765778664,
+   "phase_difference": -0.055241148056193755,
+   "interior_error_x": 0.18906748816532346,
+   "dns_phase_half_width": 0.008700660555758688
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 3.0,
+   "wavelength_plus": 376.99111843077515,
+   "model": "ALG",
+   "amplitude_ratio": 0.9890860875850266,
+   "phase_difference": -1.2009954246521044,
+   "interior_error_x": 1.5728217175270676,
+   "dns_phase_half_width": 0.008700660555758688
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 3.0,
+   "wavelength_plus": 376.99111843077515,
+   "model": "EDD",
+   "amplitude_ratio": 1.0271184544128102,
+   "phase_difference": -0.8026550861574034,
+   "interior_error_x": 0.9964220261059424,
+   "dns_phase_half_width": 0.008700660555758688
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 3.0,
+   "wavelength_plus": 376.99111843077515,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.028735873515244,
+   "phase_difference": -1.0321409127696792,
+   "interior_error_x": 0.9961843906774489,
+   "dns_phase_half_width": 0.008700660555758688
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 3.5,
+   "wavelength_plus": 323.13524436923586,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.022028184997827,
+   "phase_difference": 0.35757479994419733,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.006934603398457639
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 3.5,
+   "wavelength_plus": 323.13524436923586,
+   "model": "LAM",
+   "amplitude_ratio": 1.0197648566673494,
+   "phase_difference": 0.5870652347069811,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.006934603398457639
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 3.5,
+   "wavelength_plus": 323.13524436923586,
+   "model": "REL",
+   "amplitude_ratio": 1.0020219732722,
+   "phase_difference": -0.13028624649409493,
+   "interior_error_x": 0.18878295954664032,
+   "dns_phase_half_width": 0.006934603398457639
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 3.5,
+   "wavelength_plus": 323.13524436923586,
+   "model": "REL-ONE",
+   "amplitude_ratio": 1.0021304110852587,
+   "phase_difference": -0.10743045548742534,
+   "interior_error_x": 0.19002627875048245,
+   "dns_phase_half_width": 0.006934603398457639
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 3.5,
+   "wavelength_plus": 323.13524436923586,
+   "model": "ALG",
+   "amplitude_ratio": 0.9877960228273749,
+   "phase_difference": -1.2418958422393385,
+   "interior_error_x": 1.659573828171846,
+   "dns_phase_half_width": 0.006934603398457639
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 3.5,
+   "wavelength_plus": 323.13524436923586,
+   "model": "EDD",
+   "amplitude_ratio": 1.0249433410663986,
+   "phase_difference": -0.7667210307537419,
+   "interior_error_x": 0.9960238046080049,
+   "dns_phase_half_width": 0.006934603398457639
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 3.5,
+   "wavelength_plus": 323.13524436923586,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0263211872613853,
+   "phase_difference": -0.9714228720911,
+   "interior_error_x": 0.9957305244361168,
+   "dns_phase_half_width": 0.006934603398457639
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 282.7433388230814,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.020323358905631,
+   "phase_difference": 0.34075169681077877,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.005471360377429235
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 282.7433388230814,
+   "model": "LAM",
+   "amplitude_ratio": 1.01892403883735,
+   "phase_difference": 0.4802594683556148,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.005471360377429235
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 282.7433388230814,
+   "model": "REL",
+   "amplitude_ratio": 1.0014328404079014,
+   "phase_difference": -0.16078418742248504,
+   "interior_error_x": 0.18910627258378118,
+   "dns_phase_half_width": 0.005471360377429235
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 282.7433388230814,
+   "model": "REL-ONE",
+   "amplitude_ratio": 1.0015864394478193,
+   "phase_difference": -0.1415339958775037,
+   "interior_error_x": 0.19028761005371364,
+   "dns_phase_half_width": 0.005471360377429235
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 282.7433388230814,
+   "model": "ALG",
+   "amplitude_ratio": 0.9867332443989602,
+   "phase_difference": -1.2801253676128903,
+   "interior_error_x": 1.7326815179027968,
+   "dns_phase_half_width": 0.005471360377429235
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 282.7433388230814,
+   "model": "EDD",
+   "amplitude_ratio": 1.023248388083346,
+   "phase_difference": -0.7249373797495576,
+   "interior_error_x": 0.9956207702553534,
+   "dns_phase_half_width": 0.005471360377429235
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 282.7433388230814,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0244457131535893,
+   "phase_difference": -0.9100428673384525,
+   "interior_error_x": 0.9952680467143313,
+   "dns_phase_half_width": 0.005471360377429235
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.5,
+   "wavelength_plus": 251.32741228718345,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0188339978721883,
+   "phase_difference": 0.3479755841625961,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.0043524292865679826
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.5,
+   "wavelength_plus": 251.32741228718345,
+   "model": "LAM",
+   "amplitude_ratio": 1.0182344849863159,
+   "phase_difference": 0.40413262660493626,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.0043524292865679826
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.5,
+   "wavelength_plus": 251.32741228718345,
+   "model": "REL",
+   "amplitude_ratio": 1.000893595460602,
+   "phase_difference": -0.1799635649983881,
+   "interior_error_x": 0.1889668777331648,
+   "dns_phase_half_width": 0.0043524292865679826
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.5,
+   "wavelength_plus": 251.32741228718345,
+   "model": "REL-ONE",
+   "amplitude_ratio": 1.001074273350095,
+   "phase_difference": -0.16379572001652282,
+   "interior_error_x": 0.19008215235428064,
+   "dns_phase_half_width": 0.0043524292865679826
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.5,
+   "wavelength_plus": 251.32741228718345,
+   "model": "ALG",
+   "amplitude_ratio": 0.9858659341580395,
+   "phase_difference": -1.3163982788886321,
+   "interior_error_x": 1.79498624752624,
+   "dns_phase_half_width": 0.0043524292865679826
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.5,
+   "wavelength_plus": 251.32741228718345,
+   "model": "EDD",
+   "amplitude_ratio": 1.0219168337348126,
+   "phase_difference": -0.6821368412641281,
+   "interior_error_x": 0.9952164656878462,
+   "dns_phase_half_width": 0.0043524292865679826
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.5,
+   "wavelength_plus": 251.32741228718345,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.022973421339427,
+   "phase_difference": -0.8513078296088564,
+   "interior_error_x": 0.9948020015081375,
+   "dns_phase_half_width": 0.0043524292865679826
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 5.0,
+   "wavelength_plus": 226.1946710584651,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0175080937421488,
+   "phase_difference": 0.37061420918137616,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.0034490041028565344
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 5.0,
+   "wavelength_plus": 226.1946710584651,
+   "model": "LAM",
+   "amplitude_ratio": 1.0176679311787216,
+   "phase_difference": 0.34791589632974856,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.0034490041028565344
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 5.0,
+   "wavelength_plus": 226.1946710584651,
+   "model": "REL",
+   "amplitude_ratio": 1.0004151341885992,
+   "phase_difference": -0.19213516498086397,
+   "interior_error_x": 0.18858042017268947,
+   "dns_phase_half_width": 0.0034490041028565344
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 5.0,
+   "wavelength_plus": 226.1946710584651,
+   "model": "REL-ONE",
+   "amplitude_ratio": 1.0006114029893751,
+   "phase_difference": -0.1785727880935248,
+   "interior_error_x": 0.18963317038619795,
+   "dns_phase_half_width": 0.0034490041028565344
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 5.0,
+   "wavelength_plus": 226.1946710584651,
+   "model": "ALG",
+   "amplitude_ratio": 0.9851557855281149,
+   "phase_difference": -1.351418040410706,
+   "interior_error_x": 1.8485429367841364,
+   "dns_phase_half_width": 0.0034490041028565344
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 5.0,
+   "wavelength_plus": 226.1946710584651,
+   "model": "EDD",
+   "amplitude_ratio": 1.0208537596803795,
+   "phase_difference": -0.6409002603318807,
+   "interior_error_x": 0.9948136990445231,
+   "dns_phase_half_width": 0.0034490041028565344
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 5.0,
+   "wavelength_plus": 226.1946710584651,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0217976677717298,
+   "phase_difference": -0.7968256566948881,
+   "interior_error_x": 0.9943362226505136,
+   "dns_phase_half_width": 0.0034490041028565344
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 5.5,
+   "wavelength_plus": 205.63151914405918,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.016301981661207,
+   "phase_difference": 0.4039666222126216,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.0027267453125965346
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 5.5,
+   "wavelength_plus": 205.63151914405918,
+   "model": "LAM",
+   "amplitude_ratio": 1.0171956511882767,
+   "phase_difference": 0.3055100362919491,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.0027267453125965346
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 5.5,
+   "wavelength_plus": 205.63151914405918,
+   "model": "REL",
+   "amplitude_ratio": 0.9999921347375895,
+   "phase_difference": -0.19953825620528526,
+   "interior_error_x": 0.18804753762955695,
+   "dns_phase_half_width": 0.0027267453125965346
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 5.5,
+   "wavelength_plus": 205.63151914405918,
+   "model": "REL-ONE",
+   "amplitude_ratio": 1.000196563760434,
+   "phase_difference": -0.18817049055406546,
+   "interior_error_x": 0.18904516778205918,
+   "dns_phase_half_width": 0.0027267453125965346
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 5.5,
+   "wavelength_plus": 205.63151914405918,
+   "model": "ALG",
+   "amplitude_ratio": 0.9845698823143453,
+   "phase_difference": -1.3850663028366896,
+   "interior_error_x": 1.894931038577107,
+   "dns_phase_half_width": 0.0027267453125965346
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 5.5,
+   "wavelength_plus": 205.63151914405918,
+   "model": "EDD",
+   "amplitude_ratio": 1.019988550697642,
+   "phase_difference": -0.6019241018788233,
+   "interior_error_x": 0.9944149802549165,
+   "dns_phase_half_width": 0.0027267453125965346
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 5.5,
+   "wavelength_plus": 205.63151914405918,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0208403056792912,
+   "phase_difference": -0.7466416446965339,
+   "interior_error_x": 0.9938740237881258,
+   "dns_phase_half_width": 0.0027267453125965346
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 6.0,
+   "wavelength_plus": 188.49555921538757,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0151900153838362,
+   "phase_difference": 0.44488121617293824,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.002155755679423166
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 6.0,
+   "wavelength_plus": 188.49555921538757,
+   "model": "LAM",
+   "amplitude_ratio": 1.016801789250364,
+   "phase_difference": 0.27281388513328386,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.002155755679423166
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 6.0,
+   "wavelength_plus": 188.49555921538757,
+   "model": "REL",
+   "amplitude_ratio": 0.9996229950448107,
+   "phase_difference": -0.20382704744053023,
+   "interior_error_x": 0.18743408644304904,
+   "dns_phase_half_width": 0.002155755679423166
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 6.0,
+   "wavelength_plus": 188.49555921538757,
+   "model": "REL-ONE",
+   "amplitude_ratio": 0.9998307293847022,
+   "phase_difference": -0.194308118691039,
+   "interior_error_x": 0.18838543141967337,
+   "dns_phase_half_width": 0.002155755679423166
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 6.0,
+   "wavelength_plus": 188.49555921538757,
+   "model": "ALG",
+   "amplitude_ratio": 0.9840898331391318,
+   "phase_difference": -1.417437020999479,
+   "interior_error_x": 1.9354135145473095,
+   "dns_phase_half_width": 0.002155755679423166
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 6.0,
+   "wavelength_plus": 188.49555921538757,
+   "model": "EDD",
+   "amplitude_ratio": 1.019277827576186,
+   "phase_difference": -0.5655936371475191,
+   "interior_error_x": 0.9940219712562747,
+   "dns_phase_half_width": 0.002155755679423166
+  },
+  {
+   "run": "wall_twelve_wavenumbers",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 6.0,
+   "wavelength_plus": 188.49555921538757,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0200529050961415,
+   "phase_difference": -0.7006878987119532,
+   "interior_error_x": 0.9934176478776235,
+   "dns_phase_half_width": 0.002155755679423166
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 0.5,
+   "wavelength_plus": 2261.946710584651,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0158334608783541,
+   "phase_difference": 4.197932211495577,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.10245185908476984
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 0.5,
+   "wavelength_plus": 2261.946710584651,
+   "model": "LAM",
+   "amplitude_ratio": 0.9953699026660574,
+   "phase_difference": 5.83970678659143,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.10245185908476984
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 1.0,
+   "wavelength_plus": 1130.9733552923256,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0319276597653073,
+   "phase_difference": 2.033520232819872,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.052492909330458914
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 1.0,
+   "wavelength_plus": 1130.9733552923256,
+   "model": "LAM",
+   "amplitude_ratio": 1.0195860717923857,
+   "phase_difference": 3.0640675525529404,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.052492909330458914
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 1.5,
+   "wavelength_plus": 753.9822368615503,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.032181592740232,
+   "phase_difference": 1.1165314197009777,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.03829018482753277
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 1.5,
+   "wavelength_plus": 753.9822368615503,
+   "model": "LAM",
+   "amplitude_ratio": 1.023215218434167,
+   "phase_difference": 1.8563184919168918,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.03829018482753277
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 2.0,
+   "wavelength_plus": 565.4866776461628,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0297302099331251,
+   "phase_difference": 0.6827265941635438,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.02674195679841951
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 2.0,
+   "wavelength_plus": 565.4866776461628,
+   "model": "LAM",
+   "amplitude_ratio": 1.022746529899918,
+   "phase_difference": 1.2362948412305805,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.02674195679841951
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 2.5,
+   "wavelength_plus": 452.3893421169302,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0271070306759413,
+   "phase_difference": 0.4694846710647624,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.01761765198226506
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 2.5,
+   "wavelength_plus": 452.3893421169302,
+   "model": "LAM",
+   "amplitude_ratio": 1.021519969520151,
+   "phase_difference": 0.8845151914097436,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.01761765198226506
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 3.0,
+   "wavelength_plus": 376.99111843077515,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.024807513237458,
+   "phase_difference": 0.36723518499447977,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.012681587710099862
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 3.0,
+   "wavelength_plus": 376.99111843077515,
+   "model": "LAM",
+   "amplitude_ratio": 1.0203234881910797,
+   "phase_difference": 0.6693370652781717,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.012681587710099862
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 3.5,
+   "wavelength_plus": 323.13524436923586,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0228585418310268,
+   "phase_difference": 0.32527755876146924,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.008861067529595701
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 3.5,
+   "wavelength_plus": 323.13524436923586,
+   "model": "LAM",
+   "amplitude_ratio": 1.0193147856104594,
+   "phase_difference": 0.529600261083279,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.008861067529595701
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 4.0,
+   "wavelength_plus": 282.7433388230814,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0211920724750825,
+   "phase_difference": 0.3181461343467944,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.006649519221584299
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 4.0,
+   "wavelength_plus": 282.7433388230814,
+   "model": "LAM",
+   "amplitude_ratio": 1.0184924889453963,
+   "phase_difference": 0.43422516213700757,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.006649519221584299
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 4.5,
+   "wavelength_plus": 251.32741228718345,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0197514669266834,
+   "phase_difference": 0.3320858849652783,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.005160983069480096
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 4.5,
+   "wavelength_plus": 251.32741228718345,
+   "model": "LAM",
+   "amplitude_ratio": 1.0178371302746618,
+   "phase_difference": 0.3661741125422754,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.005160983069480096
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 5.0,
+   "wavelength_plus": 226.1946710584651,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.01846448353442,
+   "phase_difference": 0.3600540731302827,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.004137626519320037
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 5.0,
+   "wavelength_plus": 226.1946710584651,
+   "model": "LAM",
+   "amplitude_ratio": 1.0172987070950739,
+   "phase_difference": 0.3163611292034062,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.004137626519320037
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 5.5,
+   "wavelength_plus": 205.63151914405918,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.017300765321283,
+   "phase_difference": 0.3972448420281145,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.0033046054132217506
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 5.5,
+   "wavelength_plus": 205.63151914405918,
+   "model": "LAM",
+   "amplitude_ratio": 1.0168607873759334,
+   "phase_difference": 0.2786467760695514,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.0033046054132217506
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 6.0,
+   "wavelength_plus": 188.49555921538757,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0162201459558886,
+   "phase_difference": 0.44136210739220816,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.0028338660683893124
+  },
+  {
+   "run": "wall_twelve_wavenumbers_fine_grid",
+   "Re_tau": 180.0,
+   "grid": "refined",
+   "kh": 6.0,
+   "wavelength_plus": 188.49555921538757,
+   "model": "LAM",
+   "amplitude_ratio": 1.0164923324008086,
+   "phase_difference": 0.24983179749394643,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.0028338660683893124
+  },
+  {
+   "run": "wavenumber_sweep",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 2261.946710584651,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0112083437372108,
+   "phase_difference": 4.411240010276667,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.04649569934075792
+  },
+  {
+   "run": "wavenumber_sweep",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 2261.946710584651,
+   "model": "LAM",
+   "amplitude_ratio": 0.9917429683834893,
+   "phase_difference": 6.120564496782394,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.04649569934075792
+  },
+  {
+   "run": "wavenumber_sweep",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 1130.9733552923256,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0289663736764545,
+   "phase_difference": 2.200216714443414,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.035648387631983525
+  },
+  {
+   "run": "wavenumber_sweep",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 1130.9733552923256,
+   "model": "LAM",
+   "amplitude_ratio": 1.0180566645118945,
+   "phase_difference": 3.2816947628839492,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.035648387631983525
+  },
+  {
+   "run": "wavenumber_sweep",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 565.4866776461628,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0280955563861174,
+   "phase_difference": 0.780531962028994,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.020619169334866072
+  },
+  {
+   "run": "wavenumber_sweep",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 565.4866776461628,
+   "model": "LAM",
+   "amplitude_ratio": 1.0228280368809297,
+   "phase_difference": 1.3698015216411243,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.020619169334866072
+  },
+  {
+   "run": "wavenumber_sweep",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 282.7433388230814,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.019763128077901,
+   "phase_difference": 0.343755496135195,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.005989026482252413
+  },
+  {
+   "run": "wavenumber_sweep",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 282.7433388230814,
+   "model": "LAM",
+   "amplitude_ratio": 1.0189279811058152,
+   "phase_difference": 0.48435076370932295,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.005989026482252413
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.0625,
+   "wavelength_plus": 18095.57368467721,
+   "model": "SHEAR",
+   "amplitude_ratio": 0.8206187402405608,
+   "phase_difference": 12.023156253148054,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.05729166866912294
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.0625,
+   "wavelength_plus": 18095.57368467721,
+   "model": "LAM",
+   "amplitude_ratio": 0.7546422927157679,
+   "phase_difference": 16.608731572488153,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.05729166866912294
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.0625,
+   "wavelength_plus": 18095.57368467721,
+   "model": "REL-CONV",
+   "amplitude_ratio": 1.057651636869337,
+   "phase_difference": -1.4366380627719026,
+   "interior_error_x": 0.12025381542715892,
+   "dns_phase_half_width": 0.05729166866912294
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.0625,
+   "wavelength_plus": 18095.57368467721,
+   "model": "REL-CONST",
+   "amplitude_ratio": 1.019248685281479,
+   "phase_difference": -0.5143415926573259,
+   "interior_error_x": 0.1028567472613458,
+   "dns_phase_half_width": 0.05729166866912294
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.0625,
+   "wavelength_plus": 18095.57368467721,
+   "model": "ALG",
+   "amplitude_ratio": 1.0701014550281716,
+   "phase_difference": -0.9754513361937311,
+   "interior_error_x": 0.1917179232959535,
+   "dns_phase_half_width": 0.05729166866912294
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.0625,
+   "wavelength_plus": 18095.57368467721,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.076352139369746,
+   "phase_difference": -0.2563047598647488,
+   "interior_error_x": 0.9990040676867177,
+   "dns_phase_half_width": 0.05729166866912294
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.125,
+   "wavelength_plus": 9047.786842338604,
+   "model": "SHEAR",
+   "amplitude_ratio": 0.9047447060706563,
+   "phase_difference": 9.838210036890993,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.05359801353952065
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.125,
+   "wavelength_plus": 9047.786842338604,
+   "model": "LAM",
+   "amplitude_ratio": 0.8571868840392712,
+   "phase_difference": 13.325296707326975,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.05359801353952065
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.125,
+   "wavelength_plus": 9047.786842338604,
+   "model": "REL-CONV",
+   "amplitude_ratio": 1.0299187079367063,
+   "phase_difference": -2.4293083250910503,
+   "interior_error_x": 0.13562509431524458,
+   "dns_phase_half_width": 0.05359801353952065
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.125,
+   "wavelength_plus": 9047.786842338604,
+   "model": "REL-CONST",
+   "amplitude_ratio": 1.0068266239678616,
+   "phase_difference": -0.7230723358518363,
+   "interior_error_x": 0.11202838900474056,
+   "dns_phase_half_width": 0.05359801353952065
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.125,
+   "wavelength_plus": 9047.786842338604,
+   "model": "ALG",
+   "amplitude_ratio": 1.049085330236643,
+   "phase_difference": -2.073451977179768,
+   "interior_error_x": 0.2765586346671059,
+   "dns_phase_half_width": 0.05359801353952065
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.125,
+   "wavelength_plus": 9047.786842338604,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0669716482856075,
+   "phase_difference": -0.7702042148921001,
+   "interior_error_x": 0.9987392353275725,
+   "dns_phase_half_width": 0.05359801353952065
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.25,
+   "wavelength_plus": 4523.893421169302,
+   "model": "SHEAR",
+   "amplitude_ratio": 0.969575151561491,
+   "phase_difference": 7.13057034774228,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.047356950552694954
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.25,
+   "wavelength_plus": 4523.893421169302,
+   "model": "LAM",
+   "amplitude_ratio": 0.9382368514813674,
+   "phase_difference": 9.647187196616713,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.047356950552694954
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.25,
+   "wavelength_plus": 4523.893421169302,
+   "model": "REL-CONV",
+   "amplitude_ratio": 0.9962942134746297,
+   "phase_difference": -2.0407205401584787,
+   "interior_error_x": 0.14829806444801077,
+   "dns_phase_half_width": 0.047356950552694954
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.25,
+   "wavelength_plus": 4523.893421169302,
+   "model": "REL-CONST",
+   "amplitude_ratio": 0.9989413232087758,
+   "phase_difference": -0.22913012518248108,
+   "interior_error_x": 0.11588449521600193,
+   "dns_phase_half_width": 0.047356950552694954
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.25,
+   "wavelength_plus": 4523.893421169302,
+   "model": "ALG",
+   "amplitude_ratio": 1.0207398492976698,
+   "phase_difference": -2.1915795931539432,
+   "interior_error_x": 0.4189695196293782,
+   "dns_phase_half_width": 0.047356950552694954
+  },
+  {
+   "run": "long_waves",
+   "Re_tau": 180.0,
+   "grid": "production",
+   "kh": 0.25,
+   "wavelength_plus": 4523.893421169302,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0571483561118984,
+   "phase_difference": -0.7616445270775967,
+   "interior_error_x": 0.998461139049297,
+   "dns_phase_half_width": 0.047356950552694954
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 4963.716392671873,
+   "model": "SHEAR",
+   "amplitude_ratio": 0.948612968552999,
+   "phase_difference": 8.401918089193128,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.04460947819472949
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 4963.716392671873,
+   "model": "LAM",
+   "amplitude_ratio": 0.9133900117959992,
+   "phase_difference": 11.163785007289619,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.04460947819472949
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 4963.716392671873,
+   "model": "REL-CONV",
+   "amplitude_ratio": 1.008823225070704,
+   "phase_difference": -2.2722629700465613,
+   "interior_error_x": 0.16145269500150092,
+   "dns_phase_half_width": 0.04460947819472949
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 4963.716392671873,
+   "model": "REL-CONST",
+   "amplitude_ratio": 0.9997294675412224,
+   "phase_difference": -0.378453278913651,
+   "interior_error_x": 0.15458542726623234,
+   "dns_phase_half_width": 0.04460947819472949
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 4963.716392671873,
+   "model": "ALG",
+   "amplitude_ratio": 1.0313293515471238,
+   "phase_difference": -2.3100253807162336,
+   "interior_error_x": 0.4226659035166862,
+   "dns_phase_half_width": 0.04460947819472949
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 4963.716392671873,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.06129711458838,
+   "phase_difference": -0.8593129448137142,
+   "interior_error_x": 0.9983712784269458,
+   "dns_phase_half_width": 0.04460947819472949
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 2481.8581963359366,
+   "model": "SHEAR",
+   "amplitude_ratio": 0.9969515907058398,
+   "phase_difference": 5.53824471955602,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.03985264107278397
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 2481.8581963359366,
+   "model": "LAM",
+   "amplitude_ratio": 0.9752655177339683,
+   "phase_difference": 7.4487518131883625,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.03985264107278397
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 2481.8581963359366,
+   "model": "REL-CONV",
+   "amplitude_ratio": 0.9860465894478685,
+   "phase_difference": -1.128047076321767,
+   "interior_error_x": 0.17475706625553053,
+   "dns_phase_half_width": 0.03985264107278397
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 2481.8581963359366,
+   "model": "REL-CONST",
+   "amplitude_ratio": 0.9999411267574877,
+   "phase_difference": 0.1685991297986486,
+   "interior_error_x": 0.15046941920764598,
+   "dns_phase_half_width": 0.03985264107278397
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 2481.8581963359366,
+   "model": "ALG",
+   "amplitude_ratio": 1.0073535668148994,
+   "phase_difference": -1.908597431984459,
+   "interior_error_x": 0.6295836429274283,
+   "dns_phase_half_width": 0.03985264107278397
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 2481.8581963359366,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0544944470210007,
+   "phase_difference": -0.7258470302761466,
+   "interior_error_x": 0.9979611750850377,
+   "dns_phase_half_width": 0.03985264107278397
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 1240.9290981679683,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.023518505433331,
+   "phase_difference": 3.1253823425752465,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.036226538354451776
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 1240.9290981679683,
+   "model": "LAM",
+   "amplitude_ratio": 1.0113790842573198,
+   "phase_difference": 4.353984879254312,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.036226538354451776
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 1240.9290981679683,
+   "model": "REL-CONV",
+   "amplitude_ratio": 0.9895323508762686,
+   "phase_difference": 0.13197812042308857,
+   "interior_error_x": 0.1766363311086302,
+   "dns_phase_half_width": 0.036226538354451776
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 1240.9290981679683,
+   "model": "REL-CONST",
+   "amplitude_ratio": 1.0073856593615413,
+   "phase_difference": 0.3115497966086993,
+   "interior_error_x": 0.15208265500485188,
+   "dns_phase_half_width": 0.036226538354451776
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 1240.9290981679683,
+   "model": "ALG",
+   "amplitude_ratio": 0.997339544734855,
+   "phase_difference": -1.2887372083879685,
+   "interior_error_x": 0.9041501614118432,
+   "dns_phase_half_width": 0.036226538354451776
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 1240.9290981679683,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0511749646259767,
+   "phase_difference": -0.7976484172793381,
+   "interior_error_x": 0.9974386376667113,
+   "dns_phase_half_width": 0.036226538354451776
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 620.4645490839841,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0297968749398645,
+   "phase_difference": 1.340061479368795,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.02519214351447907
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 620.4645490839841,
+   "model": "LAM",
+   "amplitude_ratio": 1.0239405434140847,
+   "phase_difference": 2.0320490395724686,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.02519214351447907
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 620.4645490839841,
+   "model": "REL-CONV",
+   "amplitude_ratio": 1.0012496099180321,
+   "phase_difference": 0.20956664658485585,
+   "interior_error_x": 0.18243593305618214,
+   "dns_phase_half_width": 0.02519214351447907
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 620.4645490839841,
+   "model": "REL-CONST",
+   "amplitude_ratio": 1.0107086612964304,
+   "phase_difference": 0.016797234240640713,
+   "interior_error_x": 0.1768072680912553,
+   "dns_phase_half_width": 0.02519214351447907
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 620.4645490839841,
+   "model": "ALG",
+   "amplitude_ratio": 0.9936456718670262,
+   "phase_difference": -1.1936572175665054,
+   "interior_error_x": 1.2487067556672342,
+   "dns_phase_half_width": 0.02519214351447907
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 620.4645490839841,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0426906909323508,
+   "phase_difference": -1.0583085270172818,
+   "interior_error_x": 0.9966582284781809,
+   "dns_phase_half_width": 0.02519214351447907
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 9.0,
+   "wavelength_plus": 275.76202181510405,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.021741196792402,
+   "phase_difference": 0.5051500754712183,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.008712100043897664
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 9.0,
+   "wavelength_plus": 275.76202181510405,
+   "model": "LAM",
+   "amplitude_ratio": 1.021271065947244,
+   "phase_difference": 0.6436820080559725,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.008712100043897664
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 9.0,
+   "wavelength_plus": 275.76202181510405,
+   "model": "REL-CONV",
+   "amplitude_ratio": 1.001706624321114,
+   "phase_difference": -0.16542003764113278,
+   "interior_error_x": 0.1882623775918353,
+   "dns_phase_half_width": 0.008712100043897664
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 9.0,
+   "wavelength_plus": 275.76202181510405,
+   "model": "REL-CONST",
+   "amplitude_ratio": 1.0071456102681564,
+   "phase_difference": -0.1663484386923803,
+   "interior_error_x": 0.2102884825635428,
+   "dns_phase_half_width": 0.008712100043897664
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 9.0,
+   "wavelength_plus": 275.76202181510405,
+   "model": "ALG",
+   "amplitude_ratio": 0.9866565083892429,
+   "phase_difference": -1.44700716461992,
+   "interior_error_x": 1.6986627174368067,
+   "dns_phase_half_width": 0.008712100043897664
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 9.0,
+   "wavelength_plus": 275.76202181510405,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.028389914877306,
+   "phase_difference": -0.9633475723979644,
+   "interior_error_x": 0.9946247707821231,
+   "dns_phase_half_width": 0.008712100043897664
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 13.0,
+   "wavelength_plus": 190.91216894891818,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0168910247978644,
+   "phase_difference": 0.5380879218044067,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.004407824457199894
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 13.0,
+   "wavelength_plus": 190.91216894891818,
+   "model": "LAM",
+   "amplitude_ratio": 1.0191510371012846,
+   "phase_difference": 0.3850577858644104,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.004407824457199894
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 13.0,
+   "wavelength_plus": 190.91216894891818,
+   "model": "REL-CONV",
+   "amplitude_ratio": 0.9998807108710301,
+   "phase_difference": -0.22681806785724867,
+   "interior_error_x": 0.18596089601522053,
+   "dns_phase_half_width": 0.004407824457199894
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 13.0,
+   "wavelength_plus": 190.91216894891818,
+   "model": "REL-CONST",
+   "amplitude_ratio": 1.0056342859564689,
+   "phase_difference": -0.14180030982868036,
+   "interior_error_x": 0.21890465003446238,
+   "dns_phase_half_width": 0.004407824457199894
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 13.0,
+   "wavelength_plus": 190.91216894891818,
+   "model": "ALG",
+   "amplitude_ratio": 0.9838664370879168,
+   "phase_difference": -1.5971077486736271,
+   "interior_error_x": 1.8815077570425824,
+   "dns_phase_half_width": 0.004407824457199894
+  },
+  {
+   "run": "re_tau_395_blocks_1_16",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 13.0,
+   "wavelength_plus": 190.91216894891818,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0236403544023056,
+   "phase_difference": -0.7866837491396189,
+   "interior_error_x": 0.9928988305128101,
+   "dns_phase_half_width": 0.004407824457199894
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 4963.716392671873,
+   "model": "SHEAR",
+   "amplitude_ratio": 0.9488284861660793,
+   "phase_difference": 8.394680710650764,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.037382026342752894
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 4963.716392671873,
+   "model": "LAM",
+   "amplitude_ratio": 0.9137780655044354,
+   "phase_difference": 11.154893601870953,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.037382026342752894
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 4963.716392671873,
+   "model": "REL-CONV",
+   "amplitude_ratio": 1.007587738665387,
+   "phase_difference": -2.253506113298373,
+   "interior_error_x": 0.1714795060260917,
+   "dns_phase_half_width": 0.037382026342752894
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 4963.716392671873,
+   "model": "REL-CONST",
+   "amplitude_ratio": 0.9998382120286003,
+   "phase_difference": -0.3919469219904537,
+   "interior_error_x": 0.15528186519514253,
+   "dns_phase_half_width": 0.037382026342752894
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 4963.716392671873,
+   "model": "ALG",
+   "amplitude_ratio": 1.0301518371750158,
+   "phase_difference": -2.3120146488429207,
+   "interior_error_x": 0.43123209769434523,
+   "dns_phase_half_width": 0.037382026342752894
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 0.5,
+   "wavelength_plus": 4963.716392671873,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.061586093140353,
+   "phase_difference": -0.8736347236932358,
+   "interior_error_x": 0.9983756344617984,
+   "dns_phase_half_width": 0.037382026342752894
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 2481.8581963359366,
+   "model": "SHEAR",
+   "amplitude_ratio": 0.9970691881066014,
+   "phase_difference": 5.526118951344359,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.03082105837432003
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 2481.8581963359366,
+   "model": "LAM",
+   "amplitude_ratio": 0.9755553930622163,
+   "phase_difference": 7.435314507731918,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.03082105837432003
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 2481.8581963359366,
+   "model": "REL-CONV",
+   "amplitude_ratio": 0.9856406754510595,
+   "phase_difference": -1.0821054502563077,
+   "interior_error_x": 0.18230084780351694,
+   "dns_phase_half_width": 0.03082105837432003
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 2481.8581963359366,
+   "model": "REL-CONST",
+   "amplitude_ratio": 0.9999822665186284,
+   "phase_difference": 0.1618659689016595,
+   "interior_error_x": 0.150850794827659,
+   "dns_phase_half_width": 0.03082105837432003
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 2481.8581963359366,
+   "model": "ALG",
+   "amplitude_ratio": 1.006636931264315,
+   "phase_difference": -1.8849621986683165,
+   "interior_error_x": 0.6375159071160263,
+   "dns_phase_half_width": 0.03082105837432003
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 1.0,
+   "wavelength_plus": 2481.8581963359366,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0546297885742306,
+   "phase_difference": -0.7373256203750765,
+   "interior_error_x": 0.9979671265999207,
+   "dns_phase_half_width": 0.03082105837432003
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 1240.9290981679683,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0234778941509142,
+   "phase_difference": 3.116489143642708,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.025282597860208256
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 1240.9290981679683,
+   "model": "LAM",
+   "amplitude_ratio": 1.0115117694523073,
+   "phase_difference": 4.344369494995697,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.025282597860208256
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 1240.9290981679683,
+   "model": "REL-CONV",
+   "amplitude_ratio": 0.9897059807067287,
+   "phase_difference": 0.15344990693200522,
+   "interior_error_x": 0.18119476993408407,
+   "dns_phase_half_width": 0.025282597860208256
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 1240.9290981679683,
+   "model": "REL-CONST",
+   "amplitude_ratio": 1.0074253004405447,
+   "phase_difference": 0.3089743761013977,
+   "interior_error_x": 0.1520637765489994,
+   "dns_phase_half_width": 0.025282597860208256
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 1240.9290981679683,
+   "model": "ALG",
+   "amplitude_ratio": 0.9970840479261304,
+   "phase_difference": -1.2705090857422563,
+   "interior_error_x": 0.9118724864775564,
+   "dns_phase_half_width": 0.025282597860208256
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 2.0,
+   "wavelength_plus": 1240.9290981679683,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0512402120339273,
+   "phase_difference": -0.8015577375585804,
+   "interior_error_x": 0.9974476035502049,
+   "dns_phase_half_width": 0.025282597860208256
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 620.4645490839841,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0297097213384128,
+   "phase_difference": 1.3355685234397325,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.017169852816490305
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 620.4645490839841,
+   "model": "LAM",
+   "amplitude_ratio": 1.0240268337502014,
+   "phase_difference": 2.0272475676496495,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.017169852816490305
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 620.4645490839841,
+   "model": "REL-CONV",
+   "amplitude_ratio": 1.0013135886728026,
+   "phase_difference": 0.20871483174559816,
+   "interior_error_x": 0.18421875994618206,
+   "dns_phase_half_width": 0.017169852816490305
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 620.4645490839841,
+   "model": "REL-CONST",
+   "amplitude_ratio": 1.0107385471004429,
+   "phase_difference": 0.014332889822656946,
+   "interior_error_x": 0.17650479356973559,
+   "dns_phase_half_width": 0.017169852816490305
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 620.4645490839841,
+   "model": "ALG",
+   "amplitude_ratio": 0.9935188979169702,
+   "phase_difference": -1.19585759729946,
+   "interior_error_x": 1.2576867573837365,
+   "dns_phase_half_width": 0.017169852816490305
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 4.0,
+   "wavelength_plus": 620.4645490839841,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0427828430057762,
+   "phase_difference": -1.059845039762551,
+   "interior_error_x": 0.9966695462891945,
+   "dns_phase_half_width": 0.017169852816490305
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 9.0,
+   "wavelength_plus": 275.76202181510405,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.021641058599071,
+   "phase_difference": 0.5028486787421796,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.005403038404303118
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 9.0,
+   "wavelength_plus": 275.76202181510405,
+   "model": "LAM",
+   "amplitude_ratio": 1.0213428621641103,
+   "phase_difference": 0.641340567980936,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.005403038404303118
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 9.0,
+   "wavelength_plus": 275.76202181510405,
+   "model": "REL-CONV",
+   "amplitude_ratio": 1.0016260962121646,
+   "phase_difference": -0.16737966230392595,
+   "interior_error_x": 0.1881257646684417,
+   "dns_phase_half_width": 0.005403038404303118
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 9.0,
+   "wavelength_plus": 275.76202181510405,
+   "model": "REL-CONST",
+   "amplitude_ratio": 1.0071531305262864,
+   "phase_difference": -0.16778934217180008,
+   "interior_error_x": 0.2100782635541858,
+   "dns_phase_half_width": 0.005403038404303118
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 9.0,
+   "wavelength_plus": 275.76202181510405,
+   "model": "ALG",
+   "amplitude_ratio": 0.9864304179139286,
+   "phase_difference": -1.4651282849158302,
+   "interior_error_x": 1.7090013857746358,
+   "dns_phase_half_width": 0.005403038404303118
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 9.0,
+   "wavelength_plus": 275.76202181510405,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0284671928092783,
+   "phase_difference": -0.9649233099957676,
+   "interior_error_x": 0.994636018828611,
+   "dns_phase_half_width": 0.005403038404303118
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 13.0,
+   "wavelength_plus": 190.91216894891818,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0167878993578465,
+   "phase_difference": 0.5368924302937186,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.0026738592786426096
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 13.0,
+   "wavelength_plus": 190.91216894891818,
+   "model": "LAM",
+   "amplitude_ratio": 1.0192186071394194,
+   "phase_difference": 0.3839263282225081,
+   "interior_error_x": 1.0,
+   "dns_phase_half_width": 0.0026738592786426096
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 13.0,
+   "wavelength_plus": 190.91216894891818,
+   "model": "REL-CONV",
+   "amplitude_ratio": 0.9997849011962401,
+   "phase_difference": -0.22752443520294016,
+   "interior_error_x": 0.1853585746625541,
+   "dns_phase_half_width": 0.0026738592786426096
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 13.0,
+   "wavelength_plus": 190.91216894891818,
+   "model": "REL-CONST",
+   "amplitude_ratio": 1.0056387780721607,
+   "phase_difference": -0.14231944474229302,
+   "interior_error_x": 0.21872910844379323,
+   "dns_phase_half_width": 0.0026738592786426096
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 13.0,
+   "wavelength_plus": 190.91216894891818,
+   "model": "ALG",
+   "amplitude_ratio": 0.9836180045391975,
+   "phase_difference": -1.6188703843334973,
+   "interior_error_x": 1.8915341072891139,
+   "dns_phase_half_width": 0.0026738592786426096
+  },
+  {
+   "run": "re_tau_395",
+   "Re_tau": 395.0,
+   "grid": "production",
+   "kh": 13.0,
+   "wavelength_plus": 190.91216894891818,
+   "model": "EDD-PRT",
+   "amplitude_ratio": 1.0237096395194971,
+   "phase_difference": -0.7873629736636939,
+   "interior_error_x": 0.9929138089539661,
+   "dns_phase_half_width": 0.0026738592786426096
+  },
+  {
+   "run": "small_box",
+   "Re_tau": 180.0,
+   "grid": "half box",
+   "kh": 0.5,
+   "wavelength_plus": 2261.946710584651,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0126420534808518,
+   "phase_difference": 4.378780120819531,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.10917068231236016
+  },
+  {
+   "run": "small_box",
+   "Re_tau": 180.0,
+   "grid": "half box",
+   "kh": 0.5,
+   "wavelength_plus": 2261.946710584651,
+   "model": "LAM",
+   "amplitude_ratio": 0.9937685535850309,
+   "phase_difference": 6.064978453659984,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.10917068231236016
+  },
+  {
+   "run": "small_box",
+   "Re_tau": 180.0,
+   "grid": "half box",
+   "kh": 1.0,
+   "wavelength_plus": 1130.9733552923256,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0299328643438106,
+   "phase_difference": 2.139130028983997,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.08023738010411208
+  },
+  {
+   "run": "small_box",
+   "Re_tau": 180.0,
+   "grid": "half box",
+   "kh": 1.0,
+   "wavelength_plus": 1130.9733552923256,
+   "model": "LAM",
+   "amplitude_ratio": 1.0194613374836132,
+   "phase_difference": 3.2012523426888726,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.08023738010411208
+  },
+  {
+   "run": "small_box",
+   "Re_tau": 180.0,
+   "grid": "half box",
+   "kh": 2.0,
+   "wavelength_plus": 565.4866776461628,
+   "model": "SHEAR",
+   "amplitude_ratio": 1.0281964361516598,
+   "phase_difference": 0.7303763702358201,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.035568218418685404
+  },
+  {
+   "run": "small_box",
+   "Re_tau": 180.0,
+   "grid": "half box",
+   "kh": 2.0,
+   "wavelength_plus": 565.4866776461628,
+   "model": "LAM",
+   "amplitude_ratio": 1.02323758755718,
+   "phase_difference": 1.3051665323318318,
+   "interior_error_x": null,
+   "dns_phase_half_width": 0.035568218418685404
+  }
+ ],
+ "kh2": {
+  "realization_phases": [
+   {
+    "label": "R1",
+    "amplitude": 0.19884506870262447,
+    "phase": 29.22567352164884
+   },
+   {
+    "label": "R2",
+    "amplitude": 0.1988072283813927,
+    "phase": 29.232052023644666
+   },
+   {
+    "label": "R3",
+    "amplitude": 0.1988053037721692,
+    "phase": 29.218183452843075
+   },
+   {
+    "label": "R4",
+    "amplitude": 0.19863423903283217,
+    "phase": 29.238372648639924
+   },
+   {
+    "label": "R5",
+    "amplitude": 0.19883390844526794,
+    "phase": 29.204774448201977
+   },
+   {
+    "label": "R6",
+    "amplitude": 0.19878688209063108,
+    "phase": 29.227830927864474
+   },
+   {
+    "label": "R7",
+    "amplitude": 0.198771915653192,
+    "phase": 29.22475344314858
+   }
+  ],
+  "range_R1_R6": 0.0335982004379467,
+  "min_R1_R6": 29.204774448201977,
+  "max_R1_R6": 29.238372648639924,
+  "fine_minus_base": 0.08952764410176224,
+  "fine_minus_base_recomputed": 0.08952764410176073,
+  "half_box_phase": 29.269623629764173,
+  "half_box_minus_production_size_box": 0.05015559179316753,
+  "half_box_minus_max_R1_R6": 0.03125098112424851,
+  "half_box_phase_half_width": 0.035568218418685404
+ },
+ "paired": {
+  "re180_kh2": {
+   "LAM": 1.3603634995334526,
+   "REL": 0.10789685794785371,
+   "ALG": -1.1071477403938792,
+   "dns_half_width": 0.015340914296089636
+  },
+  "re180_kh6": {
+   "LAM": 0.27281388513328386,
+   "REL": -0.20382704744053023,
+   "ALG": -1.417437020999479
+  },
+  "re395_kh13": {
+   "LAM": 0.3850577858644104,
+   "REL_CONST": -0.14180030982868036
+  },
+  "re395_long_kh13": {
+   "LAM": 0.3839263282225081,
+   "REL_CONST": -0.14231944474229302,
+   "dns_half_width": 0.0026738592786426096
+  }
+ }
+}

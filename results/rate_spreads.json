@@ -1,0 +1,162 @@
+{
+ "definition": "Spread between the nine budget databases of the two removal rates on their local scales and in wall units, at one\nheight, against y+ and against y/h (Figure 3(h)).\n\nkasagi_database.py stores the spread profiles of the streamwise rate on three scales against y+ (spread__uu,\nspread__k, spread__wall): at each height of a fixed grid, max/min - 1 over the databases whose half height exceeds it,\nwhen at least three do. This module applies the same rule, unchanged, to the profiles that kasagi_database.npz stores\nfor every database (c_x, c_x_on_k, rate_x_wall_units_1e3, c_y, rate_y_wall_units_1e3 against y and y_over_h), and\n  * checks that it reproduces the three streamwise spread profiles of kasagi_database.npz (largest difference written;\n    it must be below 1e-12: the stored c_x comes from the terms of stress_budget_similarity.py and the spread from the\n    scalings of rate_laws_and_prediction.py, equal to round-off);\n  * adds the wall-normal rate on its local scale <vv>/nu_t (c_y = r_y nu_t/<vv>) and in wall units;\n  * adds the same five spreads against y/h, on a grid of y/h from 0.002 to 0.45 with the same rule (a database enters\n    at y/h below one half).\nThe maximum of each spread over 5 <= y+ <= 30 (inner grid) is written beside the layer spreads of kasagi_database.json\n(spreads, obtained with `rate_laws_and_prediction.spread_of`; the two need not agree to the last digit because the\nheights differ). The heights of the inner grid inside 5 <= y+ <= 30 are written too (plotted_heights_5_30): Figure\n3(h) draws the spreads on them, and its caption quotes the maxima over them (max_over_5_30_inner_grid), not the values\nof kasagi_database.json on its own 25 heights.\n\nAlso written, the support of every range that Figure 3 states (fig03_supports): the extrema of the plotted profiles\nover each database's own grid points (y+ below half its Re_tau, as Figure 3 draws them), with the database and height\nof each extremum, beside the same statistic at the reporting heights (tables of kasagi_database.json and\nstress_budget_similarity.json):\n  * c_x and the measured rate over the rate from the <uu> budget, 5 <= y+ <= 30: on the grid points of the nine, and\n    at the five heights of kasagi_database.json:summary (the values of Table II);\n  * the variation across the layer (max/min - 1 over databases and heights) of c_x on <uu>/eps and of c_x k/<uu>, the\n    coefficient on eps/k: on the grid points of the nine, at the five heights for the nine (each profile interpolated\n    linearly in y+), and at the five heights for the eight of rate_laws_and_prediction.json:rate_laws.tables;\n  * the wall-normal rate over the removal rate of -<uv> (ratio_y), 10 <= y+ <= 60 and 100 <= y+ <= 150: on the grid\n    points of the nine, and at the reporting heights of stress_budget_similarity.json (10, 15, 20, 30, 40, 60;\n    100, 150) for its eight databases.\n\nOutputs: results/rate_spreads.{json,npz}.\n",
+ "names": [
+  "K180",
+  "K395",
+  "K640",
+  "H500",
+  "H1000",
+  "H2000",
+  "H5000",
+  "present",
+  "Kasagi150"
+ ],
+ "scales": {
+  "uu": "streamwise rate on <uu>/eps",
+  "k": "streamwise rate on k/eps",
+  "wall": "streamwise rate in wall units",
+  "vv_nut": "wall-normal rate on <vv>/nu_t",
+  "wall_y": "wall-normal rate in wall units"
+ },
+ "reproduces_kasagi_spread_profiles_largest_difference": {
+  "uu": 4.440892098500626e-16,
+  "k": 0.0,
+  "wall": 0.0
+ },
+ "max_over_5_30_inner_grid": {
+  "uu": 0.0867558954050629,
+  "k": 0.17522893109357196,
+  "wall": 0.34783164351700235,
+  "vv_nut": 0.2689417134423535,
+  "wall_y": 0.5579449904700013
+ },
+ "plotted_heights_5_30": [
+  5.203199712846816,
+  5.629044382352443,
+  6.089741391294247,
+  6.588143154299337,
+  7.127335535724071,
+  7.7106569558441365,
+  8.341719060749618,
+  9.024429083923064,
+  9.76301403795274,
+  10.56204688616453,
+  11.426474856214677,
+  12.361650070947466,
+  13.373362686169504,
+  14.467876740513741,
+  15.651968939358314,
+  16.932970612931705,
+  18.318813108388632,
+  19.818076896902525,
+  21.440044699822217,
+  23.194758962824498,
+  25.093084033914746,
+  27.146773430252143,
+  29.368542610283274
+ ],
+ "kasagi_layer_spread_5_30": {
+  "uu": 0.0865137205100277,
+  "k": 0.17510913373884063,
+  "wall": 0.35631321695304097,
+  "vv_nut": 0.2820366566182986,
+  "wall_y": 0.5576228906211984
+ },
+ "max_over_y_over_h_0p05_0p3_outer_grid": {
+  "uu": 0.4626537496675842,
+  "k": 1.1576697747301776,
+  "wall": 28.408012700794753,
+  "vv_nut": 1.3834147579316531,
+  "wall_y": 25.22865323512484
+ },
+ "fig03_supports": {
+  "reporting_heights_streamwise": [
+   5,
+   10,
+   15,
+   20,
+   30
+  ],
+  "reporting_heights_wall_normal": [
+   10,
+   15,
+   20,
+   30,
+   40,
+   60
+  ],
+  "reporting_heights_wall_normal_outer": [
+   100,
+   150
+  ],
+  "c_x_5_30_grid": {
+   "min": 2.141490132740246,
+   "min_at": {
+    "database": "Kasagi150",
+    "y_plus": 12.7033
+   },
+   "max": 2.4072507974520505,
+   "max_at": {
+    "database": "K180",
+    "y_plus": 29.8974
+   }
+  },
+  "c_x_5_30_reporting_heights_nine": [
+   2.144197627860503,
+   2.4081686154579103
+  ],
+  "measured_over_expression_5_30_grid": {
+   "min": 0.9177194780750965,
+   "min_at": {
+    "database": "Kasagi150",
+    "y_plus": 16.9484
+   },
+   "max": 1.038786192895096,
+   "max_at": {
+    "database": "K180",
+    "y_plus": 5.184
+   }
+  },
+  "measured_over_expression_5_30_reporting_heights_nine": [
+   0.9181305439765809,
+   1.03948893537768
+  ],
+  "c_x_variation_5_30_grid_nine": 0.12410081216285485,
+  "c_x_variation_5_30_reporting_heights_nine": 0.12310944857298423,
+  "c_x_on_k_variation_5_30_grid_nine": 0.4295967380365522,
+  "c_x_on_k_variation_5_30_reporting_heights_nine": 0.44042540684689335,
+  "c_x_on_k_variation_5_30_reporting_heights_eight_rate_laws": 0.3769530795106386,
+  "ratio_y_10_60_grid": {
+   "min": 0.883188774865852,
+   "min_at": {
+    "database": "H500",
+    "y_plus": 15.15852939
+   },
+   "max": 1.1690828165319316,
+   "max_at": {
+    "database": "K180",
+    "y_plus": 43.9042
+   }
+  },
+  "ratio_y_10_60_reporting_heights_eight": [
+   0.8834123482575393,
+   1.159061405957213
+  ],
+  "ratio_y_100_150_grid": {
+   "min": 0.7491893583380338,
+   "min_at": {
+    "database": "K395",
+    "y_plus": 148.713
+   },
+   "max": 0.9354678652620777,
+   "max_at": {
+    "database": "H1000",
+    "y_plus": 100.18633518
+   }
+  },
+  "ratio_y_100_150_reporting_heights_eight": [
+   0.7470723696182757,
+   0.9357081158847204
+  ]
+ }
+}

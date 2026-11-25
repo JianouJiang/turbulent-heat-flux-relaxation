@@ -1,0 +1,29 @@
+{
+ "definition": "Numbers of presentation that the text prints and that no analysis module writes, each checked against its user.\n\nWrites results/text_constants.json (read by src/numbers/numbers_text.py):\n\ndimensional_example\n    An illustration of the sampled heating wavelengths in air: friction velocity u_tau = 0.3 m/s and kinematic\n    viscosity nu = 1.5e-5 m^2/s (air near 20 C), so that one wall unit nu/u_tau is 0.05 mm. The wavelengths\n    lambda+ = 2 pi Re_tau / kh of every sampled modulated case are read from the scores of the long-wave run and of\n    the run at Re_tau = 395 (prediction_scores_long_waves.json, prediction_scores_re_tau_395.json) and from\n    conventional_rate.json (wall_twelve_wavenumbers, wavenumber_sweep and the six realizations at kh = 2); their\n    extremes are converted to millimetres and metres. The two inputs are the only typed values of this file; they\n    are an example, not data.\n\nconventions\n    removal_phase_threshold_deg = 90: a part of the removal whose phase lies within +-90 deg of minus the flux has a\n        positive real rate and removes flux (cos 90 deg = 0, asserted).\n    wall_flux_band = 0.03: the descriptive band of Fig. 8(a); asserted to be the band drawn by\n        src/figures/fig08_wall_heat_flux.py (axhspan(0.97, 1.03)) and the tolerance of numbers_fig08.amp_exceed.\n    half_width_percent = 95: the DNS phase half-width is half the 2.5-97.5 percentile span of the block bootstrap;\n        asserted against the definition stored in wall_flux_phase.json.\n\nUsage (from the repository root):  python3 src/text_constants.py\n",
+ "dimensional_example": {
+  "u_tau_m_per_s": 0.3,
+  "nu_m2_per_s": 1.5e-05,
+  "wall_unit_mm": 0.05,
+  "lambda_plus_min": 188.4955592153876,
+  "lambda_plus_min_case": "conventional_rate:wall_twelve_wavenumbers:wall_k12",
+  "lambda_plus_max": 18095.57368467721,
+  "lambda_plus_max_case": "prediction_scores_long_waves:wall_dev_k0p0625",
+  "lambda_min_mm": 9.424777960769381,
+  "lambda_max_m": 0.9047786842338604,
+  "n_cases": 63
+ },
+ "conventions": {
+  "removal_phase_threshold_deg": 90.0,
+  "wall_flux_band": 0.03,
+  "half_width_percentiles": [
+   2.5,
+   97.5
+  ],
+  "half_width_percent": 95.0,
+  "checked_against": [
+   "src/figures/fig08_wall_heat_flux.py",
+   "src/numbers/numbers_fig08.py",
+   "results/wall_flux_phase.json:definition"
+  ]
+ }
+}

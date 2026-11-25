@@ -1,0 +1,1090 @@
+{
+ "definition": "The recorded statements of the comparisons with recorded predictions, each clause scored as worded on all its rows.\n\n    python3 src/prediction_statements.py      ->  results/prediction_statements_<run>.{json,md} and a summary on stdout\n\nRuns: long_waves (Re_tau = 180), re_tau_395_blocks_1_16 (Re_tau = 395, the first 36 h/u_tau, the first comparison)\nand re_tau_395 (the same realization averaged over 72 h/u_tau). Read-only on its inputs: the recorded predictions\ndata/dns_moments/recorded_predictions/predictions_<run>.json (the statements, their endpoints and the scores of the\nuniform members), whose SHA-256 digests are checked against data/dns_moments_manifest.json and against the digests\nstored in the score file; results/prediction_scores_<run>.json (the case rows and the checks of prediction_scores.py);\nand, for the first two runs, data/first_scoring/prediction_scores_<run>.first_scoring.json, the checks written by\nthe earlier version of the scorer with which these two comparisons were first scored (its case rows are those of\nthe present scorer; its checks accepted either relaxation closure as the one with the smallest error, added 0.03 to\nboth ends of the closure-error interval and left the volumetric source out of that interval).\n\nEvery check of prediction_scores.py is restated as the predicate of the clause it scores, evaluated on every\neligible row at full precision (no allowance the wording does not give); the tally is the count of predicates that\nhold. For the closure-error interval the volumetric source is an eligible case with its uniform partner F1_B. Three\nreadings of that clause are reported: all eligible rows (the literal outcome, which prediction_scores.py gives), the\nrows the first scoring used (the source left out) with the exact endpoints, and the first scoring's own check (0.03\nadded to both ends). Entries that the score files mark \"not recorded, for information\" are listed and never counted.\nThe case rows of the first scoring and of the score file are compared to round-off (relative 1e-9).\n\nAlso importable: evaluate(results_directory) returns the per-run dictionaries.\n",
+ "run": "long_waves",
+ "recorded_digests": {
+  "predictions_long_waves.json": "896145807459b615d2ad8307bb65b5f86f76dfce977f5676253f43b16de600ef",
+  "predictions_long_waves.npz": "d2f5b6c9054c0356ab78ba4b9b72dad3a54c0289f3b084fa3ccb14eaa4366f32"
+ },
+ "hashes_ok": true,
+ "same_rows_as_first_scoring": true,
+ "archived_met": 7,
+ "archived_n": 11,
+ "first_met": 7,
+ "first_n": 11,
+ "information": [
+  {
+   "statement": "not recorded, for information: one of the two relaxation closures has the smallest error at kh >= 0.25",
+   "n": 42,
+   "outside": {
+    "src_k1|y": "EDD-PRT"
+   }
+  }
+ ],
+ "literal_agrees_with_corrected_scorer": true,
+ "checks": [
+  {
+   "key": "rate_prescribed_pooled",
+   "clause": "every prescribed-profile case lies between the ratio of its own uniform member and 1.13, within 0.03",
+   "predicate": "every prescribed case inside the pooled envelope [0.798056, 1.16] of the wording",
+   "n": 19,
+   "misses": [],
+   "held": true,
+   "archived": true,
+   "archived_interval": [
+    0.7980557897270835,
+    1.15
+   ]
+  },
+  {
+   "key": "rate_prescribed_per_case",
+   "clause": "every prescribed-profile case lies between the ratio of its own uniform member and 1.13, within 0.03",
+   "predicate": "each prescribed case inside [min(own uniform, 1.13) - 0.03, max(own uniform, 1.13) + 0.03]",
+   "n": 19,
+   "misses": [],
+   "held": true,
+   "archived": true
+  },
+  {
+   "key": "rate_heated_wall",
+   "clause": "heated wall, wavelengths longer than those tested: between its uniform member and the largest value found at kh = 0.5-2.5, within 0.03",
+   "predicate": "inside [0.953012, 1.16]",
+   "n": 3,
+   "misses": [],
+   "held": true,
+   "archived": true
+  },
+  {
+   "key": "rate_source",
+   "clause": "free-mean volumetric source: as the prescribed profiles at the same wavenumber (0.99-1.13), within 0.03",
+   "predicate": "inside [0.96, 1.16]",
+   "n": 3,
+   "misses": [],
+   "held": true,
+   "archived": true
+  },
+  {
+   "key": "rebuilt_kh_ge_1",
+   "clause": "interval_kh_1_and_above (recorded endpoints)",
+   "predicate": "inside [0.02, 0.18]",
+   "n": 10,
+   "misses": [],
+   "held": true,
+   "archived": true
+  },
+  {
+   "key": "rebuilt_kh_lt_1",
+   "clause": "interval_below_kh_1 (recorded endpoints)",
+   "predicate": "inside [0.03, 0.3]",
+   "n": 15,
+   "misses": [],
+   "held": true,
+   "archived": true
+  },
+  {
+   "key": "wall_flux_rel_conv",
+   "clause": "the coupled relaxation closure (REL-CONV) gives the wall heat flux within 5% in amplitude and 3 degrees in phase at every wavenumber",
+   "predicate": "|amplitude ratio - 1| <= 0.05 and |phase| <= 3.0 deg at every wavenumber",
+   "n": 3,
+   "misses": [
+    [
+     "wall_dev_k0p0625",
+     "wall",
+     1.057651636869337,
+     -1.4366380627719026
+    ]
+   ],
+   "held": false,
+   "archived": false
+  },
+  {
+   "key": "wall_flux_lam_departs",
+   "clause": "the solution with no turbulent flux (LAM) departs from the DNS as the wave lengthens, where the thermal layer reaches the turbulent region",
+   "predicate": "|LAM amplitude ratio - 1| does not fall as the wave lengthens",
+   "n": 3,
+   "misses": [],
+   "held": true,
+   "archived": true
+  },
+  {
+   "key": "closures_smallest_of_five",
+   "clause": "for both fluxes the relaxation closure with advection (REL-CONV) has the smallest error of the five at every modulated case with kh >= 0.25",
+   "predicate": "REL-CONV has the smallest error of the five, both components, every modulated case with kh >= 0.25",
+   "n": 42,
+   "misses": [
+    [
+     "dev1_k0p25",
+     "x",
+     "REL-CONST",
+     0.2788911907843911,
+     0.20273877536663942
+    ],
+    [
+     "dev1_k0p25",
+     "y",
+     "REL-CONST",
+     0.2120712308287127,
+     0.12532837865621269
+    ],
+    [
+     "dev1_k0p75",
+     "x",
+     "REL-CONST",
+     0.2627571930018375,
+     0.1885973703962521
+    ],
+    [
+     "dev1_k0p75",
+     "y",
+     "REL-CONST",
+     0.2595964987011613,
+     0.2044682792093688
+    ],
+    [
+     "dev1_k1",
+     "x",
+     "REL-CONST",
+     0.22927510665132814,
+     0.1701479124454256
+    ],
+    [
+     "dev1_k1",
+     "y",
+     "REL-CONST",
+     0.26431670655787703,
+     0.2179680191654596
+    ],
+    [
+     "dev2_k0p25",
+     "x",
+     "REL-CONST",
+     0.1904111748686242,
+     0.10191998188702979
+    ],
+    [
+     "dev2_k0p25",
+     "y",
+     "REL-CONST",
+     0.19511817301826995,
+     0.10112553216077705
+    ],
+    [
+     "dev2_k1",
+     "x",
+     "REL-CONST",
+     0.19833665258169905,
+     0.14276047448549953
+    ],
+    [
+     "dev2_k1",
+     "y",
+     "REL-CONST",
+     0.2688014534230315,
+     0.22333156674710428
+    ],
+    [
+     "dev3_k0p25",
+     "x",
+     "REL-CONST",
+     0.1501145444212405,
+     0.11929202629131477
+    ],
+    [
+     "dev3_k0p25",
+     "y",
+     "REL-CONST",
+     0.36486253989835465,
+     0.31116677803492004
+    ],
+    [
+     "dev3_k1",
+     "x",
+     "REL-CONST",
+     0.1653827648204447,
+     0.12456697697330174
+    ],
+    [
+     "dev3_k1",
+     "y",
+     "REL-CONST",
+     0.33561961006349195,
+     0.29062035314209567
+    ],
+    [
+     "dev4_k0p25",
+     "y",
+     "REL-CONST",
+     0.4711771264091444,
+     0.4640410672301514
+    ],
+    [
+     "dev4_k1",
+     "x",
+     "REL-CONST",
+     0.1622874729971414,
+     0.1506188496200552
+    ],
+    [
+     "dev4_k1",
+     "y",
+     "REL-CONST",
+     0.44046953528103416,
+     0.4110411219818449
+    ],
+    [
+     "dev5_k0p25",
+     "x",
+     "REL-CONST",
+     0.3023799437829342,
+     0.29885159128790617
+    ],
+    [
+     "dev5_k0p25",
+     "y",
+     "REL-CONST",
+     0.3008536243697345,
+     0.25106777173743694
+    ],
+    [
+     "dev5_k1",
+     "y",
+     "REL-CONST",
+     0.3220640673182151,
+     0.2907036091578607
+    ],
+    [
+     "dev6_k0p25",
+     "x",
+     "REL-CONST",
+     0.27661052551519477,
+     0.21403760775488737
+    ],
+    [
+     "dev6_k0p25",
+     "y",
+     "REL-CONST",
+     0.29645479504111766,
+     0.19786912515655242
+    ],
+    [
+     "dev6_k1",
+     "x",
+     "REL-CONST",
+     0.2324538554984817,
+     0.21442605355201633
+    ],
+    [
+     "dev6_k1",
+     "y",
+     "REL-CONST",
+     0.3079953433755414,
+     0.24059455070982028
+    ],
+    [
+     "dev7_k0p25",
+     "x",
+     "REL-CONST",
+     0.268119093253536,
+     0.19119671741545782
+    ],
+    [
+     "dev7_k0p25",
+     "y",
+     "REL-CONST",
+     0.33145468469365036,
+     0.2266752110613961
+    ],
+    [
+     "dev7_k1",
+     "x",
+     "REL-CONST",
+     0.2749190272848336,
+     0.22854662799650388
+    ],
+    [
+     "dev7_k1",
+     "y",
+     "REL-CONST",
+     0.35441871053290747,
+     0.269414507262249
+    ],
+    [
+     "dev8_k0p25",
+     "x",
+     "REL-CONST",
+     0.2657815498460089,
+     0.2014875788478585
+    ],
+    [
+     "dev8_k0p25",
+     "y",
+     "REL-CONST",
+     0.35890913152127657,
+     0.26746782833452737
+    ],
+    [
+     "dev8_k1",
+     "x",
+     "REL-CONST",
+     0.3191531476606365,
+     0.26271876864099847
+    ],
+    [
+     "dev8_k1",
+     "y",
+     "REL-CONST",
+     0.4005425105680503,
+     0.3156850224665152
+    ],
+    [
+     "src_k0p25",
+     "x",
+     "REL-CONST",
+     0.1206817509175237,
+     0.06178267265335409
+    ],
+    [
+     "src_k0p25",
+     "y",
+     "REL-CONST",
+     0.19929354766387103,
+     0.13980300722440228
+    ],
+    [
+     "src_k1",
+     "x",
+     "REL-CONST",
+     0.1265535195729264,
+     0.09591259540037345
+    ],
+    [
+     "src_k1",
+     "y",
+     "EDD-PRT",
+     0.24253971753863118,
+     0.21871616659256474
+    ],
+    [
+     "src_k2",
+     "x",
+     "REL-CONST",
+     0.1329133889604358,
+     0.11604782170204216
+    ],
+    [
+     "wall_dev_k0p25",
+     "x",
+     "REL-CONST",
+     0.14577146669906188,
+     0.08601623377131369
+    ],
+    [
+     "wall_dev_k0p25",
+     "y",
+     "REL-CONST",
+     0.15327665074675928,
+     0.13072943734612183
+    ]
+   ],
+   "held": false,
+   "archived": false,
+   "first_scoring": false,
+   "first_statement": "relaxation with advection has the smallest error of the five closures at kh >= 0.25 (either set of rates)"
+  },
+  {
+   "key": "closures_alg_factor_two",
+   "clause": "without advection (ALG) the error exceeds that of REL-CONV by a factor of two or more for kh >= 1",
+   "predicate": "ALG error / REL-CONV error >= 2, both components, every case with kh >= 1",
+   "n": 20,
+   "misses": [
+    [
+     "dev3_k1",
+     "y",
+     0.9591595864827346
+    ],
+    [
+     "dev7_k1",
+     "y",
+     1.9251238340262609
+    ],
+    [
+     "dev8_k1",
+     "y",
+     1.5187179518486673
+    ]
+   ],
+   "held": false,
+   "archived": false
+  },
+  {
+   "key": "closures_interval",
+   "clause": "its error lies between its error on the uniform member (above) and 0.35",
+   "predicate": "min(uniform-partner error, 0.35) <= REL-CONV error <= max(uniform-partner error, 0.35), exact endpoints, both components, every modulated case with kh >= 0.25 (source included, partner F1_B)",
+   "n": 42,
+   "misses": [
+    [
+     "dev3_k0p25",
+     "x",
+     0.1501145444212405,
+     0.15018552150140752,
+     "below",
+     7.097708016701176e-05
+    ],
+    [
+     "dev3_k0p25",
+     "y",
+     0.36486253989835465,
+     0.2926708224660391,
+     "above",
+     0.014862539898354676
+    ],
+    [
+     "dev4_k0p25",
+     "y",
+     0.4711771264091444,
+     0.3149264595890299,
+     "above",
+     0.12117712640914441
+    ],
+    [
+     "dev4_k1",
+     "y",
+     0.44046953528103416,
+     0.3149264595890299,
+     "above",
+     0.09046953528103419
+    ],
+    [
+     "dev5_k1",
+     "x",
+     0.19443788464340417,
+     0.1952334418364509,
+     "below",
+     0.0007955571930467198
+    ],
+    [
+     "dev7_k1",
+     "y",
+     0.35441871053290747,
+     0.3192460761430239,
+     "above",
+     0.004418710532907488
+    ],
+    [
+     "dev8_k0p25",
+     "y",
+     0.35890913152127657,
+     0.34303202641170105,
+     "above",
+     0.008909131521276592
+    ],
+    [
+     "dev8_k1",
+     "y",
+     0.4005425105680503,
+     0.34303202641170105,
+     "above",
+     0.050542510568050314
+    ],
+    [
+     "src_k0p25",
+     "x",
+     0.1206817509175237,
+     0.12613506335229324,
+     "below",
+     0.005453312434769542
+    ]
+   ],
+   "held": false,
+   "archived": false,
+   "rows": [
+    {
+     "case": "dev1_k0p25",
+     "component": "x",
+     "partner": "ref1",
+     "error": 0.2788911907843911,
+     "partner_error": 0.1404746243779362,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev1_k0p25",
+     "component": "y",
+     "partner": "ref1",
+     "error": 0.2120712308287127,
+     "partner_error": 0.17003439101099976,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev1_k0p75",
+     "component": "x",
+     "partner": "ref1",
+     "error": 0.2627571930018375,
+     "partner_error": 0.1404746243779362,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev1_k0p75",
+     "component": "y",
+     "partner": "ref1",
+     "error": 0.2595964987011613,
+     "partner_error": 0.17003439101099976,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev1_k1",
+     "component": "x",
+     "partner": "ref1",
+     "error": 0.22927510665132814,
+     "partner_error": 0.1404746243779362,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev1_k1",
+     "component": "y",
+     "partner": "ref1",
+     "error": 0.26431670655787703,
+     "partner_error": 0.17003439101099976,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev2_k0p25",
+     "component": "x",
+     "partner": "ref2",
+     "error": 0.1904111748686242,
+     "partner_error": 0.14502792069169249,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev2_k0p25",
+     "component": "y",
+     "partner": "ref2",
+     "error": 0.19511817301826995,
+     "partner_error": 0.18373746132972327,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev2_k1",
+     "component": "x",
+     "partner": "ref2",
+     "error": 0.19833665258169905,
+     "partner_error": 0.14502792069169249,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev2_k1",
+     "component": "y",
+     "partner": "ref2",
+     "error": 0.2688014534230315,
+     "partner_error": 0.18373746132972327,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev3_k0p25",
+     "component": "x",
+     "partner": "ref3",
+     "error": 0.1501145444212405,
+     "partner_error": 0.15018552150140752,
+     "held": false,
+     "below_by": 7.097708016701176e-05,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev3_k0p25",
+     "component": "y",
+     "partner": "ref3",
+     "error": 0.36486253989835465,
+     "partner_error": 0.2926708224660391,
+     "held": false,
+     "below_by": 0.0,
+     "above_by": 0.014862539898354676
+    },
+    {
+     "case": "dev3_k1",
+     "component": "x",
+     "partner": "ref3",
+     "error": 0.1653827648204447,
+     "partner_error": 0.15018552150140752,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev3_k1",
+     "component": "y",
+     "partner": "ref3",
+     "error": 0.33561961006349195,
+     "partner_error": 0.2926708224660391,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev4_k0p25",
+     "component": "x",
+     "partner": "ref4",
+     "error": 0.25094722721150103,
+     "partner_error": 0.14562908337925654,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev4_k0p25",
+     "component": "y",
+     "partner": "ref4",
+     "error": 0.4711771264091444,
+     "partner_error": 0.3149264595890299,
+     "held": false,
+     "below_by": 0.0,
+     "above_by": 0.12117712640914441
+    },
+    {
+     "case": "dev4_k1",
+     "component": "x",
+     "partner": "ref4",
+     "error": 0.1622874729971414,
+     "partner_error": 0.14562908337925654,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev4_k1",
+     "component": "y",
+     "partner": "ref4",
+     "error": 0.44046953528103416,
+     "partner_error": 0.3149264595890299,
+     "held": false,
+     "below_by": 0.0,
+     "above_by": 0.09046953528103419
+    },
+    {
+     "case": "dev5_k0p25",
+     "component": "x",
+     "partner": "ref5",
+     "error": 0.3023799437829342,
+     "partner_error": 0.1952334418364509,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev5_k0p25",
+     "component": "y",
+     "partner": "ref5",
+     "error": 0.3008536243697345,
+     "partner_error": 0.26786455766883727,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev5_k1",
+     "component": "x",
+     "partner": "ref5",
+     "error": 0.19443788464340417,
+     "partner_error": 0.1952334418364509,
+     "held": false,
+     "below_by": 0.0007955571930467198,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev5_k1",
+     "component": "y",
+     "partner": "ref5",
+     "error": 0.3220640673182151,
+     "partner_error": 0.26786455766883727,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev6_k0p25",
+     "component": "x",
+     "partner": "ref6",
+     "error": 0.27661052551519477,
+     "partner_error": 0.22529122163571003,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev6_k0p25",
+     "component": "y",
+     "partner": "ref6",
+     "error": 0.29645479504111766,
+     "partner_error": 0.28687325635376937,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev6_k1",
+     "component": "x",
+     "partner": "ref6",
+     "error": 0.2324538554984817,
+     "partner_error": 0.22529122163571003,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev6_k1",
+     "component": "y",
+     "partner": "ref6",
+     "error": 0.3079953433755414,
+     "partner_error": 0.28687325635376937,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev7_k0p25",
+     "component": "x",
+     "partner": "ref7",
+     "error": 0.268119093253536,
+     "partner_error": 0.24017105001240535,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev7_k0p25",
+     "component": "y",
+     "partner": "ref7",
+     "error": 0.33145468469365036,
+     "partner_error": 0.3192460761430239,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev7_k1",
+     "component": "x",
+     "partner": "ref7",
+     "error": 0.2749190272848336,
+     "partner_error": 0.24017105001240535,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev7_k1",
+     "component": "y",
+     "partner": "ref7",
+     "error": 0.35441871053290747,
+     "partner_error": 0.3192460761430239,
+     "held": false,
+     "below_by": 0.0,
+     "above_by": 0.004418710532907488
+    },
+    {
+     "case": "dev8_k0p25",
+     "component": "x",
+     "partner": "ref8",
+     "error": 0.2657815498460089,
+     "partner_error": 0.2402775684450415,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev8_k0p25",
+     "component": "y",
+     "partner": "ref8",
+     "error": 0.35890913152127657,
+     "partner_error": 0.34303202641170105,
+     "held": false,
+     "below_by": 0.0,
+     "above_by": 0.008909131521276592
+    },
+    {
+     "case": "dev8_k1",
+     "component": "x",
+     "partner": "ref8",
+     "error": 0.3191531476606365,
+     "partner_error": 0.2402775684450415,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "dev8_k1",
+     "component": "y",
+     "partner": "ref8",
+     "error": 0.4005425105680503,
+     "partner_error": 0.34303202641170105,
+     "held": false,
+     "below_by": 0.0,
+     "above_by": 0.050542510568050314
+    },
+    {
+     "case": "src_k0p25",
+     "component": "x",
+     "partner": "F1_B",
+     "error": 0.1206817509175237,
+     "partner_error": 0.12613506335229324,
+     "held": false,
+     "below_by": 0.005453312434769542,
+     "above_by": 0.0
+    },
+    {
+     "case": "src_k0p25",
+     "component": "y",
+     "partner": "F1_B",
+     "error": 0.19929354766387103,
+     "partner_error": 0.124248437334332,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "src_k1",
+     "component": "x",
+     "partner": "F1_B",
+     "error": 0.1265535195729264,
+     "partner_error": 0.12613506335229324,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "src_k1",
+     "component": "y",
+     "partner": "F1_B",
+     "error": 0.24253971753863118,
+     "partner_error": 0.124248437334332,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "src_k2",
+     "component": "x",
+     "partner": "F1_B",
+     "error": 0.1329133889604358,
+     "partner_error": 0.12613506335229324,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "src_k2",
+     "component": "y",
+     "partner": "F1_B",
+     "error": 0.24219167290709376,
+     "partner_error": 0.124248437334332,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "wall_dev_k0p25",
+     "component": "x",
+     "partner": "wall_ref",
+     "error": 0.14577146669906188,
+     "partner_error": 0.12761577919952025,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "wall_dev_k0p25",
+     "component": "y",
+     "partner": "wall_ref",
+     "error": 0.15327665074675928,
+     "partner_error": 0.1384779110568575,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    }
+   ],
+   "scorer_rows_n": 36,
+   "scorer_rows_misses": [
+    [
+     "dev3_k0p25",
+     "x"
+    ],
+    [
+     "dev3_k0p25",
+     "y"
+    ],
+    [
+     "dev4_k0p25",
+     "y"
+    ],
+    [
+     "dev4_k1",
+     "y"
+    ],
+    [
+     "dev5_k1",
+     "x"
+    ],
+    [
+     "dev7_k1",
+     "y"
+    ],
+    [
+     "dev8_k0p25",
+     "y"
+    ],
+    [
+     "dev8_k1",
+     "y"
+    ]
+   ],
+   "first_scoring": false,
+   "first_n": 36,
+   "first_allowance_misses": [
+    "dev4_k0p25|y",
+    "dev4_k1|y",
+    "dev8_k1|y"
+   ],
+   "corrected_scorer_outside": [
+    "dev3_k0p25|x",
+    "dev3_k0p25|y",
+    "dev4_k0p25|y",
+    "dev4_k1|y",
+    "dev5_k1|x",
+    "dev7_k1|y",
+    "dev8_k0p25|y",
+    "dev8_k1|y",
+    "src_k0p25|x"
+   ],
+   "source_rows": [
+    {
+     "case": "src_k0p25",
+     "component": "x",
+     "partner": "F1_B",
+     "error": 0.1206817509175237,
+     "partner_error": 0.12613506335229324,
+     "held": false,
+     "below_by": 0.005453312434769542,
+     "above_by": 0.0
+    },
+    {
+     "case": "src_k0p25",
+     "component": "y",
+     "partner": "F1_B",
+     "error": 0.19929354766387103,
+     "partner_error": 0.124248437334332,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "src_k1",
+     "component": "x",
+     "partner": "F1_B",
+     "error": 0.1265535195729264,
+     "partner_error": 0.12613506335229324,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "src_k1",
+     "component": "y",
+     "partner": "F1_B",
+     "error": 0.24253971753863118,
+     "partner_error": 0.124248437334332,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "src_k2",
+     "component": "x",
+     "partner": "F1_B",
+     "error": 0.1329133889604358,
+     "partner_error": 0.12613506335229324,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    },
+    {
+     "case": "src_k2",
+     "component": "y",
+     "partner": "F1_B",
+     "error": 0.24219167290709376,
+     "partner_error": 0.124248437334332,
+     "held": true,
+     "below_by": 0.0,
+     "above_by": 0.0
+    }
+   ]
+  },
+  {
+   "key": "rebuilt_trend",
+   "clause": "the error grows as the wave lengthens",
+   "predicate": "within each family with at least two waves the rebuilt error does not fall as the wave lengthens",
+   "n": 10,
+   "misses": [
+    [
+     "dev1",
+     0.25,
+     0.125,
+     0.13973183472929987,
+     0.123887671806037
+    ],
+    [
+     "dev1",
+     0.125,
+     0.0625,
+     0.123887671806037,
+     0.11616197312251735
+    ],
+    [
+     "wall_dev",
+     0.25,
+     0.125,
+     0.13456858500996913,
+     0.1004150889160337
+    ],
+    [
+     "wall_dev",
+     0.125,
+     0.0625,
+     0.1004150889160337,
+     0.06774060015318423
+    ]
+   ],
+   "held": false,
+   "archived": null
+  },
+  {
+   "key": "rebuilt_second_clause",
+   "clause": "it does not exceed the departure of the rate from the conventional one by more than the error already present at kh = 0.5",
+   "predicate": "names no number for the departure of the rate: underspecified, not scored",
+   "n": 0,
+   "misses": [],
+   "held": null,
+   "archived": null
+  }
+ ],
+ "held": 7,
+ "scored": 12,
+ "unscored": [
+  "rebuilt_second_clause"
+ ]
+}

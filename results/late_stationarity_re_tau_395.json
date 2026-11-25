@@ -1,0 +1,60 @@
+{
+ "rule": "stationarity test of the late blocks of the uniform-heat-flux scalar at Re_tau = 395: profile test of T, <u theta> and <v theta> between the two halves of the window (difference and its scatter over the Kawamura 395 peak, tolerance 0.01), bulk test (first block over last at least 0.99, half-window means within 1%); applied to blocks 17-32 and then to blocks 25-32",
+ "blocks_17_32": {
+  "profile_test": {
+   "T": {
+    "delta": 0.013472008631181724,
+    "scatter": 0.0035260064080422553,
+    "y_plus": 374.5307198794603,
+    "signed": -0.013472008631181724
+   },
+   "qx": {
+    "delta": 0.011299280594211404,
+    "scatter": 0.011346708162571249,
+    "y_plus": 72.91233404158193,
+    "signed": -0.011299280594211404
+   },
+   "qy": {
+    "delta": 0.010022163352567327,
+    "scatter": 0.009913701507714786,
+    "y_plus": 116.6765060217315,
+    "signed": 0.010022163352567327
+   }
+  },
+  "bulk_test": {
+   "first_over_last": 0.9645791423913558,
+   "halves_ratio": 0.9872433195814716,
+   "passes": false
+  },
+  "outcome": "drifting"
+ },
+ "blocks_25_32": {
+  "profile_test": {
+   "T": {
+    "delta": 0.007117431773458098,
+    "scatter": 0.003923226864936134,
+    "y_plus": 365.45996764219154,
+    "signed": -0.007117431773458098
+   },
+   "qx": {
+    "delta": 0.020318780940613325,
+    "scatter": 0.017328496721607974,
+    "y_plus": 78.26907317882356,
+    "signed": -0.020318780940613325
+   },
+   "qy": {
+    "delta": 0.010427194629089155,
+    "scatter": 0.013745267639439587,
+    "y_plus": 87.83111034015566,
+    "signed": 0.010427194629089155
+   }
+  },
+  "bulk_test": {
+   "first_over_last": 0.9867548889627257,
+   "halves_ratio": 0.9935485843742329,
+   "passes": false
+  },
+  "outcome": "drifting"
+ },
+ "decision": "both late windows drift or are unresolved: the stationary profiles of the uniform-heat-flux scalar are those of the fit with one decay time on blocks 1-32, with the measured discrepancy of the late profiles beside it"
+}

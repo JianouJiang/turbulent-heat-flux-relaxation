@@ -37,8 +37,8 @@ def wall_flux(run, f, lo=1.0):
 
 
 def leveque(run, k):
-    ai, aip, _, _ = airy(0.0)
-    return run.alpha * (-aip / ai) * (k * run.re / run.alpha) ** (1.0 / 3.0)
+    airy0, airy0_prime, _, _ = airy(0.0)
+    return run.alpha * (-airy0_prime / airy0) * (k * run.re / run.alpha) ** (1.0 / 3.0)
 
 
 class Coupled:
@@ -58,7 +58,7 @@ class Coupled:
         b[0] += r.alpha * lo / ((r.y[0] + 1.0) * r.hc[0]); b[-1] += r.alpha * hi / ((1.0 - r.y[-1]) * r.hc[-1])
         return b
 
-    def gate(self, f):
+    def consistency(self, f):
         r, k = self.run, f['k']
         A = np.diag(1j * k * f['U']) + r.alpha * k * k * np.eye(self.n) - self.Lg
         T = np.linalg.solve(A, -1j * k * f['q'][0] - self.D1 @ f['q'][1] + self.bc(1.0))
@@ -154,7 +154,7 @@ def main():
                        phase=float(np.angle(H) * C.DEG), uniform=float(abs(Hu)))
     out['sensitivity'] = sens
     # ---------------- 3. coupled test ----------------
-    gate = max(coupled.gate(mc[n]) for n in walls)
+    check = max(coupled.consistency(mc[n]) for n in walls)
     table = {}
     solutions = {}
     for n in walls + ['wall_ref']:
@@ -164,7 +164,7 @@ def main():
             solutions[(n, cl)] = T
             if n != 'wall_ref':
                 table[f'{n}|{cl}'] = dict(kh=f['k'], **coupled.score(f, T, qx, qy))
-    out['coupled'] = dict(gate=gate, table=table, sigma_pair=cal_pair.sigma, sigma_one=cal_one.sigma)
+    out['coupled'] = dict(consistency_check=check, table=table, sigma_pair=cal_pair.sigma, sigma_one=cal_one.sigma)
     # ---------------- 4. localized heating ----------------
     lx = float(wallrun.metadata['grid']['lx']); kh = [mc[n]['k'] for n in walls]
     x = np.linspace(-lx / 2, lx / 2, 2401)
@@ -204,7 +204,7 @@ def main():
           '| run | grid | amplitude | phase | uniform member |', '|---|---|---|---|---|']
     for d, s in sens.items():
         L.append(f"| {d} | {s['grid'][0]} x {s['grid'][1]} x {s['grid'][2]} | {s['amplitude']:.5f} | {s['phase']:.2f} | {s['uniform']:.5f} |")
-    L += ['', f"## Coupled test (consistency check: the DNS fluxes return the DNS temperature to {gate:.1e}; transport coefficients {cal_pair.sigma[0]:.2f}, {cal_pair.sigma[1]:.2f} "
+    L += ['', f"## Coupled test (consistency check: the DNS fluxes return the DNS temperature to {check:.1e}; transport coefficients {cal_pair.sigma[0]:.2f}, {cal_pair.sigma[1]:.2f} "
           f"from the uniform wall-heated member, {cal_one.sigma[0]:.2f}, {cal_one.sigma[1]:.2f} from the uniform-heat-flux scalar)", '']
     for key, title, scale in (('wall_flux_error', 'Wall heat flux: relative error of the complex amplitude (%)', 100), ('temperature', 'Mean temperature: relative L2 error over the heated half (%)', 100),
                               ('flux_x', 'Streamwise flux, 5 <= y+ <= 60: relative error', 1), ('flux_y', 'Wall-normal flux: relative error', 1),

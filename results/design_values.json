@@ -1,0 +1,273 @@
+{
+ "script": "src/design_values.py",
+ "definition": "Design values of the simulations and constants of the text, read from the run records, for the number macros\nnDs* and nCs*.\n\nNothing is typed in: each value below is read from a file that a simulation or an analysis module wrote, and two\nindependent records are compared wherever both exist (an assertion fails otherwise).\n\n  Re_tau, box, grid, blocks, block time, averaging time\n        results/tab1_simulations.json (src/tables/tab1_simulations.py, from <run>/result.json): row 0 (R1-R6,\n        Re_tau = 180) and row 7 (re_tau_395, Re_tau = 395, all 72 h/u_tau, 32 blocks)\n  Pr    realization_1/result.json:Pr and re_tau_395/result.json:Pr (asserted equal)\n  time step, samples\n        result.json config.dt and samples of realization_1 and of re_tau_395\n  start-up\n        re_tau_395: config.velocity_time and config.scalar_time, checked against the monitor (absolute times: the\n        start-up of the scalars ends before velocity_time + scalar_time, and the averaging phase spans the averaging\n        time); realization_1: its monitor (each phase restarts at t = 0; duration = last monitored t + the monitor\n        interval), checked against the averaging time of Table I (80) and against config.velocity_time/scalar_time of\n        long_waves, the continuation of R1 run with the same protocol\n  band  results/quadratic_form_closure_classes.json:band (the text \"lower wall, 5 <= y+ <= 60, cell-width weights\n        (Run.band)\", parsed), its lower end checked against the first reporting height of\n        stress_budget_similarity.json\n  upper end of the buffer layer\n        results/stress_budget_similarity.json:near (the reporting heights y+ = 5, 10, 15, 20, 30), largest\n  Reynolds numbers of the databases\n        results/kasagi_database.json:databases.<db>.re, smallest and largest of the nine (as Table II)\n  main wavenumber\n        results/conventional_rate.json:kh2.dev1.kh (the six realizations)\nCase labels and constants of the text (macros nCs*):\n  profile numbers m   the case records of R1 (realization_1/result.json:specs): case dev<m> holds member m<m>\n                      (asserted equal), so m = 1-8 is read from the member labels\n  heating wavenumbers the kh fields of prediction_scores_long_waves.json, prediction_scores_re_tau_395.json and\n                      conventional_rate.json (one named case each), every one also present among the scalars of\n                      tab1_simulations.json\n  Pr = 1              the Prandtl records of stress_budget_similarity.json:prandtl, '180|1.0' and '395|1.0' (key parsed)\n  Pr_t of EDD-PRT, C_theta of GGDH-PUB\n                      the closure definitions recorded before analysis in predictions_long_waves.json:definition\n                      (\"EDD-PRT q_i = -(nu_t/0.85) d_i T\", \"GGDH-PUB q_i = -0.3 (k/eps) R_ij d_j T\"), parsed, and equal\n                      in predictions_re_tau_395.json (asserted)\n  rate law            no results file stores the coefficient as a number (kasagi_database.py uses it as a constant,\n                      in its key c_x_largest_departure_from_2p3_nine): the midpoint of the nine-database buffer-layer\n                      range kasagi_database.json:summary.c_x_buffer_nine, rounded to one decimal, asserted equal to\n                      the constant named by that key\n  outer height        the first reporting height of stress_budget_similarity.json:points above the upper end of the\n                      band, asserted to be the lower end of the outer range (\"100-0.3Re\") of\n                      rate_laws_and_prediction.json\n  y+ of index 2       stress_budget_similarity.json:points[2], the height of tables.*.K395[2] that the macros\n                      nRaDissFifteen, nRaPressFifteen and nRaExprFifteen read\n\nOutput: results/design_values.json (value, source and method of each). Usage (from the repository root):\n    python3 src/design_values.py\n",
+ "values": {
+  "re_low": {
+   "value": 180.0,
+   "source": "tab1_simulations.json:rows.0.Re_tau",
+   "method": ""
+  },
+  "re_high": {
+   "value": 395.0,
+   "source": "tab1_simulations.json:rows.7.Re_tau",
+   "method": ""
+  },
+  "pr": {
+   "value": 0.71,
+   "source": "realization_1/result.json:Pr",
+   "method": "equal to re_tau_395/result.json:Pr (asserted)"
+  },
+  "grid_low": {
+   "value": [
+    192,
+    216,
+    160
+   ],
+   "source": "tab1_simulations.json:rows.0.grid",
+   "method": "nx, ny, nz"
+  },
+  "box_over_pi_low": {
+   "value": [
+    4.0,
+    2.0
+   ],
+   "source": "tab1_simulations.json:rows.0.box",
+   "method": "L_x/(pi h), L_z/(pi h)"
+  },
+  "blocks_low": {
+   "value": 16,
+   "source": "tab1_simulations.json:rows.0.blocks",
+   "method": ""
+  },
+  "block_time_low": {
+   "value": 5.0,
+   "source": "tab1_simulations.json:rows.0.block_time",
+   "method": "h/u_tau"
+  },
+  "averaging_low": {
+   "value": 80.0,
+   "source": "tab1_simulations.json:rows.0.averaging_time",
+   "method": "h/u_tau"
+  },
+  "grid_high": {
+   "value": [
+    216,
+    360,
+    180
+   ],
+   "source": "tab1_simulations.json:rows.7.grid",
+   "method": "nx, ny, nz"
+  },
+  "box_over_pi_high": {
+   "value": [
+    2.0,
+    1.0
+   ],
+   "source": "tab1_simulations.json:rows.7.box",
+   "method": "L_x/(pi h), L_z/(pi h)"
+  },
+  "blocks_high": {
+   "value": 32,
+   "source": "tab1_simulations.json:rows.7.blocks",
+   "method": ""
+  },
+  "block_time_high": {
+   "value": 2.25,
+   "source": "tab1_simulations.json:rows.7.block_time",
+   "method": "h/u_tau"
+  },
+  "averaging_high": {
+   "value": 72.0,
+   "source": "tab1_simulations.json:rows.7.averaging_time",
+   "method": "h/u_tau"
+  },
+  "dt_low": {
+   "value": 0.001,
+   "source": "realization_1/result.json:config.dt",
+   "method": "h/u_tau"
+  },
+  "dt_high": {
+   "value": 0.00045,
+   "source": "re_tau_395/result.json:config.dt",
+   "method": "h/u_tau"
+  },
+  "samples_low": {
+   "value": 800,
+   "source": "realization_1/result.json:samples",
+   "method": "samples of the averaging, one realization"
+  },
+  "samples_high": {
+   "value": 1600,
+   "source": "re_tau_395/result.json:samples",
+   "method": ""
+  },
+  "spin_velocity_high": {
+   "value": 25.0,
+   "source": "re_tau_395/result.json:config.velocity_time",
+   "method": "h/u_tau; checked against the monitor"
+  },
+  "spin_scalar_high": {
+   "value": 12.0,
+   "source": "re_tau_395/result.json:config.scalar_time",
+   "method": "h/u_tau; checked against the monitor"
+  },
+  "spin_velocity_low": {
+   "value": 60.0,
+   "source": "realization_1/result.json:monitor (phase velocity_spinup)",
+   "method": "last monitored t + monitor interval; equal to long_waves/result.json:config.velocity_time (asserted)"
+  },
+  "spin_scalar_low": {
+   "value": 40.0,
+   "source": "realization_1/result.json:monitor (phase scalar_spinup)",
+   "method": "last monitored t + monitor interval; equal to long_waves/result.json:config.scalar_time (asserted)"
+  },
+  "band_lo": {
+   "value": 5.0,
+   "source": "quadratic_form_closure_classes.json:band (text, parsed)",
+   "method": "\"lower wall, 5 <= y+ <= 60, cell-width weights (Run.band)\"; equal to stress_budget_similarity.json:near[0]"
+  },
+  "band_hi": {
+   "value": 60.0,
+   "source": "quadratic_form_closure_classes.json:band (text, parsed)",
+   "method": "\"lower wall, 5 <= y+ <= 60, cell-width weights (Run.band)\""
+  },
+  "buffer_hi": {
+   "value": 30,
+   "source": "stress_budget_similarity.json:near",
+   "method": "largest reporting height of the buffer layer (stress_budget_similarity.json)"
+  },
+  "near_heights": {
+   "value": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "source": "stress_budget_similarity.json:near",
+   "method": ""
+  },
+  "re_db_min": {
+   "value": 150.0,
+   "source": "kasagi_database.json:databases.*.re",
+   "method": "smallest of {'K180': 180.0, 'K395': 395.0, 'K640': 640.0, 'H500': 497.0, 'H1000': 1016.0, 'H2000': 1981.0, 'H5000': 5043.0, 'present': 180.0, 'Kasagi150': 150.0}"
+  },
+  "re_db_max": {
+   "value": 5043.0,
+   "source": "kasagi_database.json:databases.*.re",
+   "method": "largest of {'K180': 180.0, 'K395': 395.0, 'K640': 640.0, 'H500': 497.0, 'H1000': 1016.0, 'H2000': 1981.0, 'H5000': 5043.0, 'present': 180.0, 'Kasagi150': 150.0}"
+  },
+  "kh_main": {
+   "value": 2.0,
+   "source": "conventional_rate.json:kh2.dev1.kh",
+   "method": "wavenumber of the six realizations"
+  },
+  "profile_numbers": {
+   "value": {
+    "dev1": 1,
+    "dev2": 2,
+    "dev3": 3,
+    "dev4": 4,
+    "dev5": 5,
+    "dev6": 6,
+    "dev7": 7,
+    "dev8": 8
+   },
+   "source": "realization_1/result.json:specs[name=dev<m>].members",
+   "method": "member label m<m> of case dev<m> (asserted equal)"
+  },
+  "heating_wavenumbers": {
+   "value": {
+    "sixteenth": {
+     "value": 0.0625,
+     "source": "prediction_scores_long_waves.json:cases.dev1_k0p0625.kh"
+    },
+    "eighth": {
+     "value": 0.125,
+     "source": "prediction_scores_long_waves.json:cases.dev1_k0p125.kh"
+    },
+    "quarter": {
+     "value": 0.25,
+     "source": "prediction_scores_long_waves.json:cases.dev1_k0p25.kh"
+    },
+    "half": {
+     "value": 0.5,
+     "source": "prediction_scores_re_tau_395.json:cases.dev1_k0p5.kh"
+    },
+    "one": {
+     "value": 1.0,
+     "source": "prediction_scores_long_waves.json:cases.dev1_k1.kh"
+    },
+    "four": {
+     "value": 4.0,
+     "source": "prediction_scores_re_tau_395.json:cases.dev1_k4.kh"
+    },
+    "nine": {
+     "value": 9.0,
+     "source": "prediction_scores_re_tau_395.json:cases.wall_dev_k9.kh"
+    },
+    "thirteen": {
+     "value": 13.0,
+     "source": "prediction_scores_re_tau_395.json:cases.wall_dev_k13.kh"
+    },
+    "one_half": {
+     "value": 1.5,
+     "source": "conventional_rate.json:wavenumber.wall_twelve_wavenumbers.wall_k3.kh"
+    },
+    "two_half": {
+     "value": 2.5,
+     "source": "conventional_rate.json:wavenumber.wall_twelve_wavenumbers.wall_k5.kh"
+    },
+    "three": {
+     "value": 3.0,
+     "source": "conventional_rate.json:wavenumber.wall_twelve_wavenumbers.wall_k6.kh"
+    },
+    "six": {
+     "value": 6.0,
+     "source": "conventional_rate.json:wavenumber.wall_twelve_wavenumbers.wall_k12.kh"
+    },
+    "two": {
+     "value": 2.0,
+     "source": "conventional_rate.json:kh2.dev1.kh"
+    }
+   },
+   "source": "kh fields of the named cases",
+   "method": "each value of a scored case also a scalar of tab1_simulations.json (asserted)"
+  },
+  "pr_unity": {
+   "value": 1.0,
+   "source": "stress_budget_similarity.json:prandtl keys 180|1.0, 395|1.0",
+   "method": "Prandtl number of the records of stress_budget_similarity.json, parsed from their keys"
+  },
+  "prt_edd_prt": {
+   "value": 0.85,
+   "source": "predictions_long_waves.json:definition (EDD-PRT line, parsed)",
+   "method": "equal in predictions_re_tau_395.json (asserted)"
+  },
+  "c_theta_ggdh_pub": {
+   "value": 0.3,
+   "source": "predictions_long_waves.json:definition (GGDH-PUB line, parsed)",
+   "method": "equal in predictions_re_tau_395.json (asserted)"
+  },
+  "rate_law": {
+   "value": 2.3,
+   "source": "kasagi_database.json:summary.c_x_buffer_nine",
+   "method": "midpoint of 2.144198-2.408169 = 2.276183, rounded to one decimal; equal to the constant of the key c_x_largest_departure_from_2p3_nine (asserted)"
+  },
+  "rate_law_within_pct": {
+   "value": 7,
+   "source": "kasagi_database.json:summary.c_x_largest_departure_from_2p3_nine",
+   "method": "largest |c_x/2.3 - 1| over the nine databases at the reporting heights 5-30 (6.7740%), rounded up to a whole per cent"
+  },
+  "height_outer": {
+   "value": 100,
+   "source": "stress_budget_similarity.json:points",
+   "method": "first reporting height above y+ = 60; lower end of the outer range of rate_laws_and_prediction.json (asserted)"
+  },
+  "y_plus_index2": {
+   "value": 15,
+   "source": "stress_budget_similarity.json:points[2]",
+   "method": "height of the index-2 entries read by nRaDissFifteen, nRaPressFifteen, nRaExprFifteen"
+  }
+ }
+}

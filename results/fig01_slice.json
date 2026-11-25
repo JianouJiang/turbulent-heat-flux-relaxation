@@ -1,0 +1,31 @@
+{
+ "content": "instantaneous streamwise velocity fluctuation u - <u> (plane mean removed) in the x-y plane z = 0 of realization_1 at the end of its run (t = 180 h/u_tau), interpolated to a uniform grid in y; wall units",
+ "source": "extracted from the final flow state of realization_1, which is kept by the authors and not distributed; drawn in panel (a) of Figure 1 by src/figures/fig01_overview.py",
+ "sha256_of_extracted_plane": "670b5ff5dc23324757045c7d22fc07fa4f982f0a67874742300cfa1ac4ec993c",
+ "note": "instantaneous u - plane mean at z=0, R1 terminal checkpoint t=180 h/u_tau, interpolated to uniform y",
+ "shapes": {
+  "x": [
+   192
+  ],
+  "y": [
+   360
+  ],
+  "u_prime": [
+   192,
+   360
+  ]
+ },
+ "x_range": [
+  0.0,
+  12.500920767409385
+ ],
+ "y_range": [
+  -1.0,
+  1.0
+ ],
+ "u_prime_range": [
+  -6.071892495817842,
+  7.376331250869858
+ ],
+ "sha256": "54bd5abf29ba9cec21132561cc1ffed5e1404e17dee26127d1460db1fd185215"
+}

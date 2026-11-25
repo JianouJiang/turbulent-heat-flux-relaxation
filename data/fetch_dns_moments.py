@@ -59,7 +59,10 @@ def download(asset, target):
 
 
 def unpack(tar_path, entry):
-    """Unpack one run's tar file, refusing any member outside its run directory."""
+    """Unpack one run's tar file, refusing any member outside its run directory.
+
+    The recorded predictions are stored in the release under the working names of the runs; each file is given the
+    name of the manifest that carries its SHA-256."""
     name = Path(entry['asset']).stem
     with tarfile.open(tar_path) as t:
         for m in t.getmembers():
@@ -67,6 +70,13 @@ def unpack(tar_path, entry):
             if p.is_absolute() or '..' in p.parts or p.parts[0] != name or not (m.isfile() or m.isdir()):
                 raise ValueError(f'unexpected member {m.name!r} in {tar_path.name}')
         t.extractall(DEST)
+    if 'files' in entry:
+        by_digest = {s: f for f, s in entry['files'].items()}
+        for p in sorted((DEST / name).iterdir()):
+            if p.is_file() and p.name not in entry['files']:
+                target = by_digest.get(sha256(p))
+                if target is not None:
+                    p.replace(DEST / name / target)
     return DEST / name
 
 

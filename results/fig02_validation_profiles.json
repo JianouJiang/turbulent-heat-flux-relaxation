@@ -1,0 +1,268 @@
+{
+ "definition": "Profiles of Figure 2 (validation against independent DNS) and the validation numbers recomputed from them.\n\nThe validation records (short_run_validation.json, validation_re_tau_395.json) store peak differences and values at\nfixed heights; this module writes the full profiles they were computed from, with the same functions:\n`short_run_validation.uniform_profiles` (velocity statistics and the uniform-heat-flux scalar in wall units, lower\nwall, <u theta> > 0) and `short_run_validation.extrapolate` (the fit of the Re_tau = 395 scalar with one decay time,\nspin-up 12 h/u_tau, as in validation_re_tau_395.json), and the reference profiles of the validation (Lee & Moser 2015\nat Re_tau = 180, Moser, Kim & Mansour 1999 at 395, Kawamura at 180 and 395).\n\n  Re_tau = 180: mean of the six production realizations (R1-R6) and the fine-grid run\n  (wall_twelve_wavenumbers_fine_grid);\n  Re_tau = 395: blocks 1-32 of re_tau_395 (72 h/u_tau): run mean, last block, stationary fit; and the late profiles of\n  the uniform-heat-flux scalar, blocks 17-32 (re_tau_395_blocks_17_32) and 25-32 (re_tau_395_blocks_25_32), with the\n  outcome of the stationarity test of the late blocks (late_stationarity_re_tau_395.json: both windows drift, so the\n  fit with one decay time on blocks 1-32 is kept);\n  <u theta> budget of the present DNS at Re_tau = 180 (mean of R1-R6, uniform-heat-flux scalar): production, pressure\n  term (force form), dissipation, turbulent and molecular transport, source covariance and the residual\n  (`budget_residual` of the moments), in wall units; Kawamura 180's production, pressure term, dissipation and\n  turbulent transport beside it.\n\nMetric of every check (the 3% profile criterion of the validation, `short_run_validation.peak_difference`): the largest\nabsolute difference between the two profiles over the comparison range, the reference interpolated to the points of\nthe present profile, divided by the largest absolute value of the reference over the same points. It is not the\ndifference between the two peaks; that is written separately (`peaks`: largest value of the present profile over the\nlargest value of the reference, minus one, both over the same points, and over the reference's own points). Also\nwritten, with the same functions: the single production-grid continuation of R1 (wall_twelve_wavenumbers, the 5.0% of\nshort_run_validation.json), the Re_tau = 395 scalar of the mean of blocks 1-32 and of its last block (equal to\nvalidation_re_tau_395.json), and the list of every check above the tolerance at full precision (`misses`).\n\nOutput: results/fig02_validation_profiles.npz (the profiles of the present DNS; the reference profiles are\nthird-party data and are not written, `reference_profiles` reads them for fig02_validation.py) and .json (the checks).\n",
+ "re395": {
+  "fitted_decay_time": 16.5,
+  "blocks": 32,
+  "spin_up": 12.0,
+  "run": "re_tau_395"
+ },
+ "budget180": {
+  "residual_over_removal_max_5_60": 0.010706575363923682,
+  "residual_norm_over_removal_norm_5_60": 0.007277511721749655
+ },
+ "checks": {
+  "production_grid_vs_lee_moser": {
+   "U": 0.01271028117983109,
+   "uu": 0.052347523090792394,
+   "vv": 0.022597968265050068,
+   "ww": 0.03302959302594967,
+   "uv": 0.023983474313889225
+  },
+  "refined_grid_vs_lee_moser": {
+   "U": 0.00479285597242337,
+   "uu": 0.024979759026205958,
+   "vv": 0.029484960891134088,
+   "ww": 0.01865465658310786,
+   "uv": 0.019210569308222174
+  },
+  "re395_vs_moser1999": {
+   "U": 0.012661883302705589,
+   "uu": 0.04746948688801469,
+   "vv": 0.028348982762500623,
+   "ww": 0.032547788645357185,
+   "uv": 0.015618210208166953
+  },
+  "re395_fit_vs_kawamura": {
+   "T": 0.010823479224424044,
+   "qx": 0.031813505028949515,
+   "qy": 0.012064542518574136
+  },
+  "re180_scalar_vs_kawamura": {
+   "T": 0.009428317629921298,
+   "qx": 0.07529787491726445,
+   "qy": 0.0176389480408064
+  },
+  "production_continuation_vs_lee_moser": {
+   "U": 0.01298301093195287,
+   "uu": 0.05040043557136586,
+   "vv": 0.022068992918176645,
+   "ww": 0.03053047205042318,
+   "uv": 0.022932659881300672
+  },
+  "re395_mean_vs_kawamura": {
+   "T": 0.09677140104418985,
+   "qx": 0.12786747041626406,
+   "qy": 0.09577298510120812
+  },
+  "re395_last_block_vs_kawamura": {
+   "T": 0.0057116664958782905,
+   "qx": 0.05146825182218472,
+   "qy": 0.03886298101481397
+  },
+  "re395_late_17_32_vs_kawamura": {
+   "T": 0.019553932448786705,
+   "qx": 0.04552843282116082,
+   "qy": 0.020444918463396317
+  },
+  "re395_late_25_32_vs_kawamura": {
+   "T": 0.012853437734927035,
+   "qx": 0.04453690278993281,
+   "qy": 0.016208675208906443
+  }
+ },
+ "late_stationarity": {
+  "rule": "stationarity test of the late blocks of the uniform-heat-flux scalar at Re_tau = 395: profile test of T, <u theta> and <v theta> between the two halves of the window (difference and its scatter over the Kawamura 395 peak, tolerance 0.01), bulk test (first block over last at least 0.99, half-window means within 1%); applied to blocks 17-32 and then to blocks 25-32",
+  "blocks_17_32": {
+   "profile_test": {
+    "T": {
+     "delta": 0.013472008631181724,
+     "scatter": 0.0035260064080422553,
+     "y_plus": 374.5307198794603,
+     "signed": -0.013472008631181724
+    },
+    "qx": {
+     "delta": 0.011299280594211404,
+     "scatter": 0.011346708162571249,
+     "y_plus": 72.91233404158193,
+     "signed": -0.011299280594211404
+    },
+    "qy": {
+     "delta": 0.010022163352567327,
+     "scatter": 0.009913701507714786,
+     "y_plus": 116.6765060217315,
+     "signed": 0.010022163352567327
+    }
+   },
+   "bulk_test": {
+    "first_over_last": 0.9645791423913558,
+    "halves_ratio": 0.9872433195814716,
+    "passes": false
+   },
+   "outcome": "drifting"
+  },
+  "blocks_25_32": {
+   "profile_test": {
+    "T": {
+     "delta": 0.007117431773458098,
+     "scatter": 0.003923226864936134,
+     "y_plus": 365.45996764219154,
+     "signed": -0.007117431773458098
+    },
+    "qx": {
+     "delta": 0.020318780940613325,
+     "scatter": 0.017328496721607974,
+     "y_plus": 78.26907317882356,
+     "signed": -0.020318780940613325
+    },
+    "qy": {
+     "delta": 0.010427194629089155,
+     "scatter": 0.013745267639439587,
+     "y_plus": 87.83111034015566,
+     "signed": 0.010427194629089155
+    }
+   },
+   "bulk_test": {
+    "first_over_last": 0.9867548889627257,
+    "halves_ratio": 0.9935485843742329,
+    "passes": false
+   },
+   "outcome": "drifting"
+  },
+  "decision": "both late windows drift or are unresolved: the stationary profiles of the uniform-heat-flux scalar are those of the fit with one decay time on blocks 1-32, with the measured discrepancy of the late profiles beside it"
+ },
+ "agreement_with_validation_files": {
+  "re395_mean": 0.0,
+  "re395_last_block": 0.0,
+  "re395_fit": 0.0,
+  "production_continuation_uu": 0.0,
+  "re395_late_17_32": 0.0,
+  "re395_late_25_32": 0.0
+ },
+ "samples": {
+  "production_grid_vs_lee_moser": "Re_tau = 180, mean of the six production realizations R1-R6 (192 x 216 x 160), 1 <= y+ <= 170",
+  "refined_grid_vs_lee_moser": "Re_tau = 180, refined grid 256 x 288 x 192 (continuation of R1, six blocks), 1 <= y+ <= 170",
+  "production_continuation_vs_lee_moser": "Re_tau = 180, one production-grid continuation of R1 (wall_twelve_wavenumbers, 16 blocks), 1 <= y+ <= 170",
+  "re395_vs_moser1999": "Re_tau = 395, mean of blocks 1-32 (72 h/u_tau), 1 <= y+ <= 375, against Moser, Kim & Mansour (1999)",
+  "re180_scalar_vs_kawamura": "Re_tau = 180, mean of R1-R6, uniform-heat-flux scalar, 1 <= y+ <= 170, against Kawamura 180",
+  "re395_mean_vs_kawamura": "Re_tau = 395, mean of blocks 1-32 of the uniform-heat-flux scalar, which started 12 h/u_tau before the averaging",
+  "re395_last_block_vs_kawamura": "Re_tau = 395, block 32 alone",
+  "re395_fit_vs_kawamura": "Re_tau = 395, extrapolation of blocks 1-32 to the stationary state with one decay time (short_run_validation.extrapolate)",
+  "re395_late_17_32_vs_kawamura": "Re_tau = 395, mean of blocks 17-32 (re_tau_395_blocks_17_32), still drifting by the stationarity test",
+  "re395_late_25_32_vs_kawamura": "Re_tau = 395, mean of blocks 25-32 (re_tau_395_blocks_25_32), still drifting by the stationarity test"
+ },
+ "peaks": {
+  "uu_production_grid_vs_lee_moser": {
+   "on_present_points": -0.05033284189868248,
+   "on_reference_points": -0.051615722216436066,
+   "present_peak": 6.768794503473629,
+   "reference_peak_interpolated": 7.127544051335388,
+   "reference_peak_native": 7.137185486976591
+  },
+  "uu_refined_grid_vs_lee_moser": {
+   "on_present_points": -0.024979759026205972,
+   "on_reference_points": -0.025458982833979293,
+   "present_peak": 6.955480004180728,
+   "reference_peak_interpolated": 7.13367755035936,
+   "reference_peak_native": 7.137185486976591
+  },
+  "uu_re395_vs_moser1999": {
+   "on_present_points": -0.04418661492625442,
+   "on_reference_points": -0.04442136149938436,
+   "present_peak": 7.168368714576218,
+   "reference_peak_interpolated": 7.499757616412898,
+   "reference_peak_native": 7.5016
+  },
+  "ww_re395_vs_moser1999": {
+   "on_present_points": 0.021930554266009095,
+   "on_reference_points": 0.021866730522019928,
+   "present_peak": 1.6986490661467537,
+   "reference_peak_interpolated": 1.6621961825642746,
+   "reference_peak_native": 1.6623
+  },
+  "vv_re395_vs_moser1999": {
+   "on_present_points": -0.0181698036801895,
+   "on_reference_points": -0.01835818025625502,
+   "present_peak": 0.9762918718261416,
+   "reference_peak_interpolated": 0.9943591829682688,
+   "reference_peak_native": 0.99455
+  }
+ },
+ "tolerance_profile": 0.03,
+ "misses": [
+  {
+   "check": "production_grid_vs_lee_moser",
+   "quantity": "uu",
+   "value": 0.052347523090792394
+  },
+  {
+   "check": "production_grid_vs_lee_moser",
+   "quantity": "ww",
+   "value": 0.03302959302594967
+  },
+  {
+   "check": "re395_vs_moser1999",
+   "quantity": "uu",
+   "value": 0.04746948688801469
+  },
+  {
+   "check": "re395_vs_moser1999",
+   "quantity": "ww",
+   "value": 0.032547788645357185
+  },
+  {
+   "check": "re395_fit_vs_kawamura",
+   "quantity": "qx",
+   "value": 0.031813505028949515
+  },
+  {
+   "check": "re180_scalar_vs_kawamura",
+   "quantity": "qx",
+   "value": 0.07529787491726445
+  },
+  {
+   "check": "production_continuation_vs_lee_moser",
+   "quantity": "uu",
+   "value": 0.05040043557136586
+  },
+  {
+   "check": "production_continuation_vs_lee_moser",
+   "quantity": "ww",
+   "value": 0.03053047205042318
+  },
+  {
+   "check": "re395_mean_vs_kawamura",
+   "quantity": "T",
+   "value": 0.09677140104418985
+  },
+  {
+   "check": "re395_mean_vs_kawamura",
+   "quantity": "qx",
+   "value": 0.12786747041626406
+  },
+  {
+   "check": "re395_mean_vs_kawamura",
+   "quantity": "qy",
+   "value": 0.09577298510120812
+  },
+  {
+   "check": "re395_last_block_vs_kawamura",
+   "quantity": "qx",
+   "value": 0.05146825182218472
+  },
+  {
+   "check": "re395_last_block_vs_kawamura",
+   "quantity": "qy",
+   "value": 0.03886298101481397
+  },
+  {
+   "check": "re395_late_17_32_vs_kawamura",
+   "quantity": "qx",
+   "value": 0.04552843282116082
+  },
+  {
+   "check": "re395_late_25_32_vs_kawamura",
+   "quantity": "qx",
+   "value": 0.04453690278993281
+  }
+ ]
+}

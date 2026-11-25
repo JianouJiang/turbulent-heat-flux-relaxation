@@ -1,0 +1,3712 @@
+{
+ "definition": "The signed balance of both heat-flux components, term by term (Section S3 of the Supplemental Material).\n\nWhether pressure and dissipation remove the streamwise and wall-normal fluxes is answered only in part by the fraction\nof heights over which a term opposes the flux (`removal_relaxation.signs`): that fraction gives neither the size of\nthe term nor the closure of the budget. This module therefore reduces every term of the heat-flux budget (Eq. (1) of\nthe paper) for named cases with one linear functional, so that the reduced terms add exactly.\n\nCases: realization R1 (seed 707101) at Re_tau = 180, heating wavenumber kh = 2, the prescribed profile m = 1 (dev1)\nand the periodically heated wall (wall_dev), both non-zero components i = x, y; the same reduction for R2-R6 gives\nthe range of the imbalance. Terms (complex amplitudes of exp(ikx), from channel_moments.heat_flux_budget):\n\n  A_i  = storage + advection, the measured left side of Eq. (1) ('storage_advection');\n         advection = U dq_i/dx + V dq_i/dy = ik U q_i + V dq_i/dy (V, the plane mean of v, vanishes to round-off);\n         storage   = A_i - advection, the time derivative over the averaging window, from the accumulated products\n                     of the fields with their time derivatives;\n  P_i  = production: by the mean temperature gradient, -<u_i u_j> dT/dx_j ('gradient_production'), and by the mean\n         velocity gradient, -q_j dU_i/dx_j (for x the shear production p_S = -S q_y; for y it vanishes);\n  T_i  = turbulent transport ('D_t') and molecular transport ('D_m');\n  F_i  = covariance of the source with the velocity ('F');\n  D_i  = removal term in the force form (channel_moments.removal): pressure force of the rapid, slow and harmonic\n         pressures (rapid + slow = volume + wall-reflection parts, checked to round-off) and minus the\n         cross-dissipation;\n  e_i  = A_i - P_i - T_i - F_i - D_i, the imbalance of the force-form budget (as response_profiles.signed_rate_ratios).\n\nReduction over the band 5 <= y+ <= 60 of the lower wall with the cell-width weights w of channel_moments.Run.band:\n      c(X) = <q_i, X>_w / N_i,   <a, b>_w = sum w conj(a) b,   N_i = -Re <q_i, D_i>_w  (> 0),\nso Re c(D_i) = -1 and, by linearity, c(storage) + c(advection) = c(P_i) + c(T_i) + c(F_i) + c(D_i) + c(e_i) in real\nand imaginary parts (checked to round-off). Re c(X) is the signed contribution of X to the decay of the band norm of\nq_i in units of the band removal: positive supplies flux, negative removes it; Re c(part) of a removal part is minus\nits share of the band removal (`share_*` of removal_relaxation.json, there as a median over R1-R6). Im c(X) is the part\nof X a quarter-wave out of phase with the flux; c(advection) = ik sum w U |q_i|^2 / N_i is imaginary because U is real.\nAlso: the profile norms ||e_i||_w/||D_i||_w of the force-form imbalance and ||res_i||_w/||D_i||_w of the stored\nresidual (pressure scrambling plus pressure diffusion in place of the pressure force), over the same band.\n\nSign fractions (the statistic of `removal_relaxation.signs`, Table S4), recomputed here from the same moments with the\nmask and the weights written out, so that the recipe printed in the Supplemental Material is checked:\n  cells of the lower half-channel with  SIGN_YPLUS_MIN < y+ < SIGN_RE_FRACTION Re_tau;  a removal part X opposes the\n  flux q_i at a cell where Re(conj(q_i) X) < 0; the two fractions of removal_relaxation.py weight the opposing cells\n  by the cell width dy ('height') and by dy |q_i|^2 ('flux_weighted'); a third weighting, dy |q_i|, is computed only to\n  show that the weighting changes the numbers. For every case at kh = 2 and its uniform member, both components and\n  the five parts (rapid, slow, harmonic, dissipation, total), the fractions of R1-R6 are compared with the median, min\n  and max of removal_relaxation.json (opposes_flux) and must agree to 1e-12; `removal_relaxation.signs` itself is\n  also called on the same cases and must give the same numbers.\n\nOutputs: results/signed_balance.{json,md}.\nUsage:  python3 src/signed_balance.py\n",
+ "band": [
+  5.0,
+  60.0
+ ],
+ "realization_table": "R1",
+ "cases": [
+  "dev1",
+  "wall_dev"
+ ],
+ "rows": [
+  "storage",
+  "advection",
+  "production_gradient",
+  "production_velocity",
+  "transport_turbulent",
+  "transport_molecular",
+  "source",
+  "rapid",
+  "slow",
+  "harmonic",
+  "dissipation",
+  "imbalance"
+ ],
+ "R1": {
+  "dev1|x": {
+   "case": "dev1",
+   "component": "x",
+   "kh": 2.0,
+   "N": 0.07999223917850327,
+   "band_rate": 6.767856885898867,
+   "terms": {
+    "storage": {
+     "real": 0.0021679405516687213,
+     "imag": -0.001497215143066194
+    },
+    "advection": {
+     "real": 6.193444878765111e-10,
+     "imag": 3.9549475351440533
+    },
+    "production_gradient": {
+     "real": 1.0456928185601928,
+     "imag": 3.116823427763244
+    },
+    "production_velocity": {
+     "real": 0.39671065505103964,
+     "imag": 0.6932616865305138
+    },
+    "transport_turbulent": {
+     "real": -0.3657959933169857,
+     "imag": 0.24479909396865956
+    },
+    "transport_molecular": {
+     "real": -0.06262548002508668,
+     "imag": -0.008921522993392744
+    },
+    "source": {
+     "real": -0.005052529246071118,
+     "imag": -0.0062692269487310565
+    },
+    "rapid": {
+     "real": -0.048284888920489794,
+     "imag": -0.1460844467949105
+    },
+    "slow": {
+     "real": -0.22024116454377182,
+     "imag": 0.004063651765514102
+    },
+    "harmonic": {
+     "real": -0.001221416407741409,
+     "imag": -0.0011169807149485407
+    },
+    "dissipation": {
+     "real": -0.730252530127997,
+     "imag": 0.05505662185108886
+    },
+    "imbalance": {
+     "real": -0.006761529852075889,
+     "imag": 0.001838015573949739
+    }
+   },
+   "removal": {
+    "real": -1.0,
+    "imag": -0.08808115389325608
+   },
+   "left_minus_right": 6.591949208711867e-17,
+   "imbalance_force_over_removal": 0.007030703769539591,
+   "residual_stored_over_removal": 0.0070307037695396665,
+   "max_abs_plane_mean_v": 8.351101617442732e-09
+  },
+  "dev1|y": {
+   "case": "dev1",
+   "component": "y",
+   "kh": 2.0,
+   "N": 0.012214074342554768,
+   "band_rate": 10.84130435561333,
+   "terms": {
+    "storage": {
+     "real": 0.0017756722350374433,
+     "imag": 0.003722066233909726
+    },
+    "advection": {
+     "real": 1.4501136234730012e-09,
+     "imag": 2.6631518589774
+    },
+    "production_gradient": {
+     "real": 1.2518170553394072,
+     "imag": 2.0853308027983988
+    },
+    "production_velocity": {
+     "real": 3.3464243442003624e-09,
+     "imag": 1.7279547036900757e-26
+    },
+    "transport_turbulent": {
+     "real": -0.22084674946737323,
+     "imag": 0.2068321553250157
+    },
+    "transport_molecular": {
+     "real": -0.025659223179951927,
+     "imag": -0.011003474034637471
+    },
+    "source": {
+     "real": -5.210987886769228e-12,
+     "imag": -5.062939372501592e-12
+    },
+    "rapid": {
+     "real": -0.07959149474572377,
+     "imag": -0.09612474022879651
+    },
+    "slow": {
+     "real": -0.5251608151842465,
+     "imag": 0.79510222186611
+    },
+    "harmonic": {
+     "real": -0.013929060139443904,
+     "imag": 0.010810211453981
+    },
+    "dissipation": {
+     "real": -0.3813186299305858,
+     "imag": -0.32478699210599044
+    },
+    "imbalance": {
+     "real": -0.0035354123481444294,
+     "imag": 0.0007137401422919726
+    }
+   },
+   "removal": {
+    "real": -1.0,
+    "imag": 0.3850007009853041
+   },
+   "left_minus_right": 8.898180590608539e-16,
+   "imbalance_force_over_removal": 0.003235216781581431,
+   "residual_stored_over_removal": 0.0038076673240480283,
+   "max_abs_plane_mean_v": 8.351101617442732e-09
+  },
+  "wall_dev|x": {
+   "case": "wall_dev",
+   "component": "x",
+   "kh": 2.0,
+   "N": 0.0979476958408096,
+   "band_rate": 8.866544224459853,
+   "terms": {
+    "storage": {
+     "real": -0.0014052596394148902,
+     "imag": -0.0002824426941017056
+    },
+    "advection": {
+     "real": -3.452217720960407e-09,
+     "imag": 2.0855386418831245
+    },
+    "production_gradient": {
+     "real": 1.499460693637776,
+     "imag": 1.5040859899458003
+    },
+    "production_velocity": {
+     "real": 1.0145215417230051,
+     "imag": 0.13845362419248822
+    },
+    "transport_turbulent": {
+     "real": -0.623695118197801,
+     "imag": 0.18714852757153136
+    },
+    "transport_molecular": {
+     "real": -0.8763753693318203,
+     "imag": 0.12491675804740336
+    },
+    "source": {
+     "real": 0.0,
+     "imag": 0.0
+    },
+    "rapid": {
+     "real": -0.07517268680993595,
+     "imag": -0.013563647953182196
+    },
+    "slow": {
+     "real": -0.09883351009618423,
+     "imag": -0.008957692224928716
+    },
+    "harmonic": {
+     "real": -0.008432869083080231,
+     "imag": -0.0005648657823983281
+    },
+    "dissipation": {
+     "real": -0.8175609340107997,
+     "imag": 0.1519813610572957
+    },
+    "imbalance": {
+     "real": -0.015317010922792487,
+     "imag": 0.0017561443350134606
+    }
+   },
+   "removal": {
+    "real": -1.0,
+    "imag": 0.12889515509678645
+   },
+   "left_minus_right": 4.53951189956577e-16,
+   "imbalance_force_over_removal": 0.01940056513271024,
+   "residual_stored_over_removal": 0.019400565132710164,
+   "max_abs_plane_mean_v": 8.351101617442732e-09
+  },
+  "wall_dev|y": {
+   "case": "wall_dev",
+   "component": "y",
+   "kh": 2.0,
+   "N": 0.0025755322049584085,
+   "band_rate": 14.427953544317457,
+   "terms": {
+    "storage": {
+     "real": -0.0020561660393343608,
+     "imag": -0.00015282666138524304
+    },
+    "advection": {
+     "real": -1.39273745396815e-09,
+     "imag": 1.4916764891945462
+    },
+    "production_gradient": {
+     "real": 1.9979718728295428,
+     "imag": 0.6909057732061812
+    },
+    "production_velocity": {
+     "real": -2.719203286614639e-09,
+     "imag": -2.9514638405320406e-26
+    },
+    "transport_turbulent": {
+     "real": -0.6260872373278715,
+     "imag": 0.3328794103203899
+    },
+    "transport_molecular": {
+     "real": -0.36677187797875915,
+     "imag": 0.05233132950351507
+    },
+    "source": {
+     "real": 0.0,
+     "imag": 0.0
+    },
+    "rapid": {
+     "real": 0.046352744161259285,
+     "imag": 0.01873425099129274
+    },
+    "slow": {
+     "real": -0.7313647229827536,
+     "imag": 0.3066391429927643
+    },
+    "harmonic": {
+     "real": -0.1116637647688086,
+     "imag": -9.43944115916828e-05
+    },
+    "dissipation": {
+     "real": -0.20332425640969706,
+     "imag": 0.09237957682112673
+    },
+    "imbalance": {
+     "real": -0.007168922235780382,
+     "imag": -0.002251426890517216
+    }
+   },
+   "removal": {
+    "real": -1.0,
+    "imag": 0.41765857639359205
+   },
+   "left_minus_right": 8.543513119185775e-17,
+   "imbalance_force_over_removal": 0.008291621953720825,
+   "residual_stored_over_removal": 0.010573270103078564,
+   "max_abs_plane_mean_v": 8.351101617442732e-09
+  }
+ },
+ "R1_R6": {
+  "dev1|x": {
+   "imbalance_force_over_removal": {
+    "median": 0.007020638309937037,
+    "min": 0.006999840265542046,
+    "max": 0.007045076919959528,
+    "n": 6
+   },
+   "residual_stored_over_removal": {
+    "median": 0.0070206383099370865,
+    "min": 0.006999840265542018,
+    "max": 0.007045076919959497,
+    "n": 6
+   },
+   "imbalance_projection_real": {
+    "median": -0.006751436674468626,
+    "min": -0.00676750185580441,
+    "max": -0.0067273814423862805,
+    "n": 6
+   },
+   "imbalance_projection_imag": {
+    "median": 0.0018365823959199873,
+    "min": 0.0018146914744844858,
+    "max": 0.0018725630205102645,
+    "n": 6
+   },
+   "band_rate": {
+    "median": 6.783011523542466,
+    "min": 6.722411888659208,
+    "max": 6.820087234381289,
+    "n": 6
+   }
+  },
+  "dev1|y": {
+   "imbalance_force_over_removal": {
+    "median": 0.0032417949251556774,
+    "min": 0.0032210143227284034,
+    "max": 0.003251312080127125,
+    "n": 6
+   },
+   "residual_stored_over_removal": {
+    "median": 0.00380575858621616,
+    "min": 0.0037877561717557097,
+    "max": 0.0038175928855560264,
+    "n": 6
+   },
+   "imbalance_projection_real": {
+    "median": -0.00354295597672423,
+    "min": -0.0035544071055616027,
+    "max": -0.003524322492821698,
+    "n": 6
+   },
+   "imbalance_projection_imag": {
+    "median": 0.0006884193973245153,
+    "min": 0.0006731816181218366,
+    "max": 0.0007137401422919726,
+    "n": 6
+   },
+   "band_rate": {
+    "median": 10.864372182828014,
+    "min": 10.839727499693838,
+    "max": 10.883412435998432,
+    "n": 6
+   }
+  },
+  "wall_dev|x": {
+   "imbalance_force_over_removal": {
+    "median": 0.019370753977512416,
+    "min": 0.01925289425896291,
+    "max": 0.019505481923285363,
+    "n": 6
+   },
+   "residual_stored_over_removal": {
+    "median": 0.019370753977512374,
+    "min": 0.019252894258962882,
+    "max": 0.019505481923285276,
+    "n": 6
+   },
+   "imbalance_projection_real": {
+    "median": -0.015296472310286463,
+    "min": -0.01539192816179534,
+    "max": -0.015182707165630397,
+    "n": 6
+   },
+   "imbalance_projection_imag": {
+    "median": 0.0017424664718205594,
+    "min": 0.0016895634656594839,
+    "max": 0.001800196619269391,
+    "n": 6
+   },
+   "band_rate": {
+    "median": 8.883848659025755,
+    "min": 8.767926147977299,
+    "max": 8.948924749328146,
+    "n": 6
+   }
+  },
+  "wall_dev|y": {
+   "imbalance_force_over_removal": {
+    "median": 0.008297969069283092,
+    "min": 0.008253557390264999,
+    "max": 0.008328653179938665,
+    "n": 6
+   },
+   "residual_stored_over_removal": {
+    "median": 0.010574303175923344,
+    "min": 0.010518100748995266,
+    "max": 0.010594105683307512,
+    "n": 6
+   },
+   "imbalance_projection_real": {
+    "median": -0.007187150327658513,
+    "min": -0.007226887695386303,
+    "max": -0.007144050439610844,
+    "n": 6
+   },
+   "imbalance_projection_imag": {
+    "median": -0.0022661547957956094,
+    "min": -0.002285753260801272,
+    "max": -0.002241667145722552,
+    "n": 6
+   },
+   "band_rate": {
+    "median": 14.390642287634556,
+    "min": 14.254903335204132,
+    "max": 14.436140407984485,
+    "n": 6
+   }
+  }
+ },
+ "sign_mask": {
+  "y_plus_min": 0.5,
+  "re_tau_fraction_max": 0.98,
+  "opposes": "Re(conj(q_i) X) < 0",
+  "weights": {
+   "height": "dy",
+   "flux_weighted": "dy |q_i|^2",
+   "magnitude_weighted": "dy |q_i| (not used by removal_relaxation.py)"
+  },
+  "statistic": "per case, component and part: min, median and max over R1-R6"
+ },
+ "signs": {
+  "ref1": {
+   "rapid_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9981208332409279,
+    "min": 0.9961797230464494,
+    "max": 0.9981208332409279,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.9999998834153343,
+    "min": 0.999999379769382,
+    "max": 0.9999998851730212,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.9999836780867977,
+    "min": 0.999949076837353,
+    "max": 0.9999838188555197,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.4185910289029965,
+    "min": 0.3232077949764666,
+    "max": 0.47289422358881145,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.5418680466264691,
+    "min": 0.5232524828330831,
+    "max": 0.589504799685761,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.46083856050074856,
+    "min": 0.4318653151321863,
+    "max": 0.5133194275643944,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.8748016752444826,
+    "min": 0.8748016752444826,
+    "max": 0.8815395045818685,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.9735647842128727,
+    "min": 0.9734996268195962,
+    "max": 0.9773505922189615,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.9427549659242748,
+    "min": 0.9427071477186345,
+    "max": 0.9484683599860005,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 1.0,
+    "min": 0.981619026622558,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 1.0,
+    "min": 0.9998425863376705,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 0.9980769677060065,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   }
+  },
+  "ref2": {
+   "rapid_x_height": {
+    "median": 0.9856058748894544,
+    "min": 0.9709833480255511,
+    "max": 0.9856058748894544,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.9999314838653055,
+    "min": 0.9998665940769282,
+    "max": 0.9999487772958957,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.9987627946757511,
+    "min": 0.9978783998974436,
+    "max": 0.9989343664031527,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.8670214127376319,
+    "min": 0.8606497326852163,
+    "max": 0.8769491105044671,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.9881093543892009,
+    "min": 0.9861598527364188,
+    "max": 0.9908490719580573,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.956569309561339,
+    "min": 0.9526678894480651,
+    "max": 0.9641568081579854,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.5322288183425885,
+    "min": 0.524917554910637,
+    "max": 0.634667172430822,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.8980465187116334,
+    "min": 0.8921554066763888,
+    "max": 0.9108258697022099,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.7511444618820784,
+    "min": 0.7431372440091636,
+    "max": 0.7837548532757921,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 0.9246750082019609,
+    "min": 0.9246750082019609,
+    "max": 0.9392975350658643,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 0.997856374395141,
+    "min": 0.9976378129732227,
+    "max": 0.9984227051751037,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 0.986871943328264,
+    "min": 0.9859944607947546,
+    "max": 0.9889698003119377,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 0.940174379189333,
+    "min": 0.940174379189333,
+    "max": 0.9547969060532364,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 0.9989767415186204,
+    "min": 0.9988443992405182,
+    "max": 0.9993032765752539,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 0.9920588962068857,
+    "min": 0.9913613205016978,
+    "max": 0.9936232696322365,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.6913654288431609,
+    "min": 0.6805626842410841,
+    "max": 0.7024066342104689,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.9222125697447872,
+    "min": 0.9156425119096668,
+    "max": 0.9300243608177526,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.8375888740387092,
+    "min": 0.8287512469938046,
+    "max": 0.8489320298078796,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 0.9410666758961319,
+    "min": 0.9410666758961319,
+    "max": 0.9410666758961319,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 0.997554797064692,
+    "min": 0.9974018807001639,
+    "max": 0.9978085923214489,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 0.9874260505080286,
+    "min": 0.9869355916423189,
+    "max": 0.988268790560973,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 0.9928029374447271,
+    "min": 0.9856058748894544,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 0.9999855833840634,
+    "min": 0.9999504939214224,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 0.9996188475264133,
+    "min": 0.9990004251310471,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 0.9561357234614833,
+    "min": 0.9561357234614833,
+    "max": 0.9561357234614833,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 0.9989727045868417,
+    "min": 0.9988849079249306,
+    "max": 0.9991122955174206,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 0.9929017595006223,
+    "min": 0.9925333080499221,
+    "max": 0.9935229048826214,
+    "n": 6
+   }
+  },
+  "ref3": {
+   "rapid_x_height": {
+    "median": 0.9795722240909829,
+    "min": 0.9795722240909829,
+    "max": 0.9795722240909829,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.9998406728978041,
+    "min": 0.9997889245899763,
+    "max": 0.9999001491773477,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.998238742599923,
+    "min": 0.9979149475124157,
+    "max": 0.9987022368946188,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9330241532983478,
+    "min": 0.9330241532983478,
+    "max": 0.9330241532983478,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.9950212270626372,
+    "min": 0.9943671890583641,
+    "max": 0.9954375635910995,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.9828007632259882,
+    "min": 0.9813421791247309,
+    "max": 0.9837908682596773,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.4674504026859079,
+    "min": 0.31264200336566494,
+    "max": 0.6142393965218049,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.35115330205650697,
+    "min": 0.23890063656583962,
+    "max": 0.47908233319919946,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.40218784628863163,
+    "min": 0.259512668982668,
+    "max": 0.5228558538829087,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 0.9447875399335728,
+    "min": 0.9447875399335728,
+    "max": 0.9447875399335728,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 0.9971895350403339,
+    "min": 0.9967362108630089,
+    "max": 0.9974778824669714,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 0.9882695123041743,
+    "min": 0.9870614868042231,
+    "max": 0.9890996714099067,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 0.9563093032111112,
+    "min": 0.9563093032111112,
+    "max": 0.9563093032111112,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 0.9986057403165847,
+    "min": 0.9983154076925,
+    "max": 0.9987877691850704,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 0.9926435618716942,
+    "min": 0.9916828526647291,
+    "max": 0.9933094354680682,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.732386307010038,
+    "min": 0.732386307010038,
+    "max": 0.732386307010038,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.9707957638179966,
+    "min": 0.9700494003251103,
+    "max": 0.9715892184179094,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.9012714171559226,
+    "min": 0.9001217383379615,
+    "max": 0.9026838866405538,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 0.9447875399335728,
+    "min": 0.9447875399335728,
+    "max": 0.9447875399335728,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 0.9978409538199489,
+    "min": 0.9978039805410098,
+    "max": 0.9979030873942956,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 0.9885662005612553,
+    "min": 0.9884210618451006,
+    "max": 0.9888066593875177,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 0.9896694470691172,
+    "min": 0.9712884736916751,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 0.9999890769255735,
+    "min": 0.9991851363413571,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 0.9995909956235851,
+    "min": 0.9949331133950989,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 0.9786314637871215,
+    "min": 0.9786314637871215,
+    "max": 0.9786314637871215,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 0.9998968976896416,
+    "min": 0.9998884269419467,
+    "max": 0.9999043002751782,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 0.9984104592858987,
+    "min": 0.9983228615848182,
+    "max": 0.9984891599167336,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 0.9563093032111112,
+    "min": 0.9563093032111112,
+    "max": 0.9563093032111112,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 0.9989693579121999,
+    "min": 0.9989442050747399,
+    "max": 0.9990051219647631,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 0.9929581275380936,
+    "min": 0.9928211485311931,
+    "max": 0.9931362072631603,
+    "n": 6
+   }
+  },
+  "ref4": {
+   "rapid_x_height": {
+    "median": 0.802819833045348,
+    "min": 0.794710435732587,
+    "max": 0.82120080642279,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.995599289352483,
+    "min": 0.9953615370732287,
+    "max": 0.9959036475358641,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.9724929529463442,
+    "min": 0.9710969271542415,
+    "max": 0.974294680292518,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9573287840263054,
+    "min": 0.9297613503341667,
+    "max": 0.9573287840263054,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.9976857669570043,
+    "min": 0.9960645742432092,
+    "max": 0.9979938596988882,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.9897976577863166,
+    "min": 0.9854097952699121,
+    "max": 0.9907733595962759,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.991890602687239,
+    "min": 0.6343310377264858,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.9999982007852031,
+    "min": 0.832850196381132,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.9998835733557203,
+    "min": 0.7699074316715684,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 0.9427865725079965,
+    "min": 0.920350900474174,
+    "max": 0.9481423237116088,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 0.9936192464886175,
+    "min": 0.9932075968044249,
+    "max": 0.9957905661764435,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 0.9799654351787106,
+    "min": 0.979048593066498,
+    "max": 0.984764092501119,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 0.9662939580815275,
+    "min": 0.9479129847040855,
+    "max": 0.9744033553942885,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 0.9990024131370097,
+    "min": 0.9988952754064124,
+    "max": 0.9991116611099975,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 0.9941529322182392,
+    "min": 0.9937716205847602,
+    "max": 0.9946779465450777,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.756887843848056,
+    "min": 0.7510106660156347,
+    "max": 0.7764845540855368,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.9850003777931213,
+    "min": 0.9845690740630345,
+    "max": 0.9889379777411059,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.9344179496046717,
+    "min": 0.9330748369158784,
+    "max": 0.9442693275713484,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 0.9294961049860093,
+    "min": 0.920743510296407,
+    "max": 0.9382486996756118,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 0.9972714404755164,
+    "min": 0.9969641419868283,
+    "max": 0.9975364475727909,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 0.9848060278392722,
+    "min": 0.9834247407135643,
+    "max": 0.98615335411885,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 0.9835718736227308,
+    "min": 0.9743155928820566,
+    "max": 0.991890602687239,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 0.9999789865326141,
+    "min": 0.9999756696757949,
+    "max": 0.9999824795509503,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 0.9994346255215967,
+    "min": 0.9993258807732994,
+    "max": 0.9995333498862984,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 0.9785627199265425,
+    "min": 0.9744033553942885,
+    "max": 0.9827220844587967,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 0.9998509002338922,
+    "min": 0.9998393064342097,
+    "max": 0.9998608438406292,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 0.9981120300941837,
+    "min": 0.9979982739425292,
+    "max": 0.9982003924258309,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 0.960865244662803,
+    "min": 0.9567058801305489,
+    "max": 0.9650246091950572,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 0.9994592635944186,
+    "min": 0.9994514447430312,
+    "max": 0.9994822008104607,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 0.994877063295689,
+    "min": 0.9947607713765636,
+    "max": 0.9949826578103623,
+    "n": 6
+   }
+  },
+  "ref5": {
+   "rapid_x_height": {
+    "median": 0.9319721339296622,
+    "min": 0.9319721339296622,
+    "max": 0.9319721339296622,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.9976734252451364,
+    "min": 0.997574160967904,
+    "max": 0.9979113439881244,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.9871965315217279,
+    "min": 0.98687320461994,
+    "max": 0.9879743386829912,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9042698453331764,
+    "min": 0.9042698453331764,
+    "max": 0.9042698453331764,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.9948909433790002,
+    "min": 0.9945746978201353,
+    "max": 0.9951487985879831,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.9760378271196887,
+    "min": 0.9750692666740814,
+    "max": 0.9767743572541884,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.9285613341069738,
+    "min": 0.7875033445435139,
+    "max": 0.9443703351628767,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.9936801558154333,
+    "min": 0.953002133120007,
+    "max": 0.9981726128186037,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.9786365649956292,
+    "min": 0.8879545738658351,
+    "max": 0.9898195248016075,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 0.9062235060544651,
+    "min": 0.9062235060544651,
+    "max": 0.9062235060544651,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 0.9929739559451279,
+    "min": 0.9928007920806587,
+    "max": 0.9931211911098893,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 0.973746266323188,
+    "min": 0.9733416342030091,
+    "max": 0.9740335480091927,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 0.9552583204115694,
+    "min": 0.9552583204115694,
+    "max": 0.9552583204115694,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 0.9983025256679063,
+    "min": 0.9982191596168752,
+    "max": 0.998412780727737,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 0.9914231074842197,
+    "min": 0.9911835336540432,
+    "max": 0.9916405441259665,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.8039443353212051,
+    "min": 0.8039443353212051,
+    "max": 0.8075981212276124,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.975064010809704,
+    "min": 0.9744731063391703,
+    "max": 0.9753447573520018,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.9342755792986703,
+    "min": 0.9339642985281527,
+    "max": 0.9346987772261713,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 0.9366907552332459,
+    "min": 0.9366907552332459,
+    "max": 0.9366907552332459,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 0.9952903184450123,
+    "min": 0.9950766657149063,
+    "max": 0.9954575611103239,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 0.9831701477814647,
+    "min": 0.9827456361498345,
+    "max": 0.9834701949076579,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 0.9783835722471215,
+    "min": 0.9702309188971519,
+    "max": 0.9863388144828402,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 0.9999095181488948,
+    "min": 0.9998108446282836,
+    "max": 0.9999760458716421,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 0.9984618235035417,
+    "min": 0.9974075130756143,
+    "max": 0.9994005623816375,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 0.9855825907329834,
+    "min": 0.9855825907329834,
+    "max": 0.9855825907329834,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 0.9999515683283804,
+    "min": 0.9999432657422295,
+    "max": 0.999953918762326,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 0.9991025427052739,
+    "min": 0.9990103079935617,
+    "max": 0.9991313081235471,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 0.9604803064442999,
+    "min": 0.9604803064442999,
+    "max": 0.9604803064442999,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 0.9986730513906374,
+    "min": 0.9985817439898524,
+    "max": 0.998747685390294,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 0.992768145441312,
+    "min": 0.99249755124019,
+    "max": 0.9929944952891326,
+    "n": 6
+   }
+  },
+  "ref6": {
+   "rapid_x_height": {
+    "median": 0.8345350594493837,
+    "min": 0.8317653340432818,
+    "max": 0.8373047848554855,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.9946337323148042,
+    "min": 0.9944647360790762,
+    "max": 0.9948692425157396,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.9673429335584351,
+    "min": 0.9665523002496581,
+    "max": 0.9680408626634643,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9337801737967809,
+    "min": 0.931010448390679,
+    "max": 0.9365498992028828,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.997237408076028,
+    "min": 0.9970189801901063,
+    "max": 0.9973773670706393,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.9855107265659246,
+    "min": 0.9847636089521002,
+    "max": 0.9859630831426002,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.8657567091781952,
+    "min": 0.7077564519131317,
+    "max": 0.9109408479746373,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.9704141794338743,
+    "min": 0.9403810519897563,
+    "max": 0.98177883336163,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.9314997531914757,
+    "min": 0.8693052780708941,
+    "max": 0.9573902835320708,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 0.8961669001797108,
+    "min": 0.8894290708423249,
+    "max": 0.9174138686322824,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 0.9895856209688804,
+    "min": 0.9866892082654862,
+    "max": 0.9927525582303228,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 0.9649125993718176,
+    "min": 0.9596380496659446,
+    "max": 0.9739599137690569,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 0.9583632802226181,
+    "min": 0.9555935548165162,
+    "max": 0.96113300562872,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 0.9983930231236698,
+    "min": 0.9983032546010827,
+    "max": 0.998521711392026,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 0.9922135348082022,
+    "min": 0.9919237980714339,
+    "max": 0.9924838063132796,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.8402743915571922,
+    "min": 0.8246624850126225,
+    "max": 0.8426711364305025,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.9627746223503978,
+    "min": 0.9621890679195467,
+    "max": 0.9771302302942287,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.9320347061344618,
+    "min": 0.9312064194705292,
+    "max": 0.9483319853863758,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 0.9100614473882114,
+    "min": 0.8980413767098648,
+    "max": 0.9313364499450894,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 0.982967768267418,
+    "min": 0.9827950745309229,
+    "max": 0.9918355892518215,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 0.9615898523839966,
+    "min": 0.9610816575631059,
+    "max": 0.9754103193128116,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 0.9643960881550705,
+    "min": 0.9500960759435996,
+    "max": 0.9824047395729506,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 0.9999282224036076,
+    "min": 0.9990212194262299,
+    "max": 0.9999362467278842,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 0.9987167303023239,
+    "min": 0.9929965200433069,
+    "max": 0.9988571147312598,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 0.975137575973017,
+    "min": 0.9628553180115195,
+    "max": 0.9874198339345146,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 0.9999696781589837,
+    "min": 0.9998798816369391,
+    "max": 0.9999738233414801,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 0.9992390596424854,
+    "min": 0.998249617512203,
+    "max": 0.9994073412003373,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 0.9554940329242756,
+    "min": 0.9464897072153357,
+    "max": 0.9644983586332156,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 0.9977075715178144,
+    "min": 0.9976665194225667,
+    "max": 0.9978186768931385,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 0.9906353737388556,
+    "min": 0.9904387199213613,
+    "max": 0.9909426484034721,
+    "n": 6
+   }
+  },
+  "ref7": {
+   "rapid_x_height": {
+    "median": 0.9248902288145568,
+    "min": 0.9210079481030262,
+    "max": 0.9385829579082086,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.9968405065779808,
+    "min": 0.9967341704654958,
+    "max": 0.9969618735937581,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.9834645803555186,
+    "min": 0.9832144614905515,
+    "max": 0.9837397698996109,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9040222127848139,
+    "min": 0.8903294836911624,
+    "max": 0.9079044934963446,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.9971814821296279,
+    "min": 0.9969926786082668,
+    "max": 0.9972799715119579,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.9827838416438271,
+    "min": 0.982498675867725,
+    "max": 0.9831820796172407,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.8371172754151918,
+    "min": 0.7708217480427159,
+    "max": 0.8943887323272054,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.9466942282071114,
+    "min": 0.9302329597783873,
+    "max": 0.9606146789861977,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.9063569990555589,
+    "min": 0.8668069804297768,
+    "max": 0.9329272106702224,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 0.843998479541796,
+    "min": 0.8303057504481443,
+    "max": 0.8478807602533266,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 0.9855483197222119,
+    "min": 0.9852379662278649,
+    "max": 0.9858713881367684,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 0.9506054538439204,
+    "min": 0.9503511979422707,
+    "max": 0.9513642034087552,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 0.9514707785737521,
+    "min": 0.9377780494801006,
+    "max": 0.9553530592852829,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 0.9972631470116249,
+    "min": 0.9970692432573052,
+    "max": 0.9973877683497723,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 0.9898333047063512,
+    "min": 0.9893334642571131,
+    "max": 0.9901868007833993,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.8696675062780964,
+    "min": 0.8696675062780964,
+    "max": 0.8814308929133213,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.9585365890584011,
+    "min": 0.9573511309433067,
+    "max": 0.973864239609916,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.9368427588242543,
+    "min": 0.9358290508226976,
+    "max": 0.9525731009912257,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 0.8952700506761507,
+    "min": 0.8952700506761507,
+    "max": 0.9127136593647158,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 0.9821385335108033,
+    "min": 0.9820395142919297,
+    "max": 0.9862977233129776,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 0.9579877703099018,
+    "min": 0.9577467929893686,
+    "max": 0.9680403156471422,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 0.9539383698873577,
+    "min": 0.9501548046964635,
+    "max": 0.9671535315586174,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 0.9998282905035041,
+    "min": 0.9982693853751026,
+    "max": 0.9999149041542807,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 0.9968158090959782,
+    "min": 0.9917547797530857,
+    "max": 0.9981309673804422,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 0.9887606686432212,
+    "min": 0.9755455069719616,
+    "max": 0.9887606686432212,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 0.9999847661507046,
+    "min": 0.9999072334479623,
+    "max": 0.9999864640127264,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 0.9995958325543839,
+    "min": 0.9984117002533809,
+    "max": 0.9996287491169022,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 0.9454147182835465,
+    "min": 0.9454147182835465,
+    "max": 0.9454147182835465,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 0.9978433494293435,
+    "min": 0.9977972435020029,
+    "max": 0.9979314501079659,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 0.9890622220532674,
+    "min": 0.9889266349572627,
+    "max": 0.9893449145319099,
+    "n": 6
+   }
+  },
+  "ref8": {
+   "rapid_x_height": {
+    "median": 0.8346364927964184,
+    "min": 0.8346364927964184,
+    "max": 0.8346364927964184,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.9929862635953355,
+    "min": 0.992643147671579,
+    "max": 0.9934531232995708,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.9622156138650922,
+    "min": 0.9612450333262479,
+    "max": 0.9638280766749534,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9321602463521812,
+    "min": 0.9321602463521812,
+    "max": 0.9321602463521812,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.9978021635638865,
+    "min": 0.9976193788189973,
+    "max": 0.9979547472059027,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.986185107742346,
+    "min": 0.985414638315536,
+    "max": 0.9865107942564562,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.8361271080846462,
+    "min": 0.7097558084717597,
+    "max": 0.882756039485596,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.9475364782638063,
+    "min": 0.9385345116001916,
+    "max": 0.9676368013048223,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.9107948533452849,
+    "min": 0.8677038720469512,
+    "max": 0.9380425625397709,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 0.8779777297092378,
+    "min": 0.8645230159730491,
+    "max": 0.8779777297092378,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 0.9885501459603758,
+    "min": 0.9834917247930008,
+    "max": 0.9888455222899168,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 0.9578175244887408,
+    "min": 0.946814765079226,
+    "max": 0.9584530594347934,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 0.9646763073110969,
+    "min": 0.9646763073110969,
+    "max": 0.9646763073110969,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 0.9982745395584032,
+    "min": 0.998229974346971,
+    "max": 0.9983595671534543,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 0.9911115425898062,
+    "min": 0.9909818503050205,
+    "max": 0.9913463462394138,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.9011021514872579,
+    "min": 0.8905363598764562,
+    "max": 0.9172100470729463,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.9688286811527258,
+    "min": 0.9527445177781413,
+    "max": 0.9695491569901392,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.9517222685065443,
+    "min": 0.93470068186014,
+    "max": 0.953589675309537,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 0.8883064194200374,
+    "min": 0.8840536527600134,
+    "max": 0.8883064194200374,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 0.9865891022362385,
+    "min": 0.9864593483442528,
+    "max": 0.9868970122416169,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 0.9660853143747258,
+    "min": 0.9655247567188279,
+    "max": 0.9666732885956633,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 0.9695177769473166,
+    "min": 0.9695177769473166,
+    "max": 0.9856256725330049,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 0.9992820277943892,
+    "min": 0.9992256084226855,
+    "max": 0.9999691798197191,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 0.995296570820884,
+    "min": 0.9951624041569185,
+    "max": 0.9992849539020819,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 0.955224922241835,
+    "min": 0.955224922241835,
+    "max": 0.955224922241835,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 0.9998197213460419,
+    "min": 0.9997938118051001,
+    "max": 0.999834606613396,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 0.9969875983586596,
+    "min": 0.9967145272456599,
+    "max": 0.9970380606916318,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 0.9054213292060497,
+    "min": 0.9054213292060497,
+    "max": 0.9054213292060497,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 0.9935867412332452,
+    "min": 0.9934972818738196,
+    "max": 0.9937711253348137,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 0.9777727964125797,
+    "min": 0.977515007122775,
+    "max": 0.978231119620416,
+    "n": 6
+   }
+  },
+  "wall_ref": {
+   "rapid_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.2915387300149416,
+    "min": 0.2823482433262206,
+    "max": 0.3655660447758436,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.6954324260264744,
+    "min": 0.6933975676584363,
+    "max": 0.7071314509383311,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.5011479891264473,
+    "min": 0.4961024068455974,
+    "max": 0.5201415097910376,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.7143486986343996,
+    "min": 0.6920265380583893,
+    "max": 0.7357172348472782,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.7574483236233965,
+    "min": 0.7324269433670489,
+    "max": 0.7810320650502752,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.7349292396031604,
+    "min": 0.7106354600638599,
+    "max": 0.7580053744730194,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   }
+  },
+  "dev1": {
+   "rapid_x_height": {
+    "median": 0.9876168585038237,
+    "min": 0.9748358823697122,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.9812904752816412,
+    "min": 0.9611524776612358,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.9838054954382351,
+    "min": 0.9667917625265406,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9831212617223909,
+    "min": 0.9831212617223909,
+    "max": 0.9831212617223909,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.9998026323909688,
+    "min": 0.9997981430780015,
+    "max": 0.9998048650992492,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.9984001603468977,
+    "min": 0.9983851136666014,
+    "max": 0.9984111975861064,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.5318251649736959,
+    "min": 0.5050522634334688,
+    "max": 0.5698545834046439,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.41524621897519426,
+    "min": 0.39759939138525185,
+    "max": 0.44564433025661826,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.45355130951518063,
+    "min": 0.4306171301479461,
+    "max": 0.4903161659444073,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.4919602414434427,
+    "min": 0.45528433278384484,
+    "max": 0.546866974727521,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.6810104727982444,
+    "min": 0.678078868731009,
+    "max": 0.6840530630905821,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.5860107955139249,
+    "min": 0.5789021451847499,
+    "max": 0.5966042714414619,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 0.8451916006797571,
+    "min": 0.8362343314203544,
+    "max": 0.9088979176075327,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 0.9912365301065866,
+    "min": 0.9896389012367579,
+    "max": 0.9948157048786491,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 0.9617269905458738,
+    "min": 0.957149207210015,
+    "max": 0.9758430180583256,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 0.981619026622558,
+    "min": 0.9266481826808043,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 0.9999308090642034,
+    "min": 0.9986359093074295,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 0.9987057000171409,
+    "min": 0.9892142531500486,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   }
+  },
+  "dev2": {
+   "rapid_x_height": {
+    "median": 0.968743089892422,
+    "min": 0.966417651845361,
+    "max": 0.9832347078905641,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.9318686766086524,
+    "min": 0.9254252171151757,
+    "max": 0.9627988126302669,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.9453352576805801,
+    "min": 0.9406278090517216,
+    "max": 0.9704029077525499,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9831212617223909,
+    "min": 0.9831212617223909,
+    "max": 0.9831212617223909,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.999714762894299,
+    "min": 0.9997072407584777,
+    "max": 0.999717158545523,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.9978537954329433,
+    "min": 0.9978300423541746,
+    "max": 0.997865816203212,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.6032001225681873,
+    "min": 0.5855621010450117,
+    "max": 0.6335555919508831,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.45648071532430434,
+    "min": 0.4481853304498612,
+    "max": 0.47483775613007023,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.46676734642619505,
+    "min": 0.4523153821513806,
+    "max": 0.49433713993313394,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.3678544634320922,
+    "min": 0.3678544634320922,
+    "max": 0.3678544634320922,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.5348595600356069,
+    "min": 0.5325226407049075,
+    "max": 0.5384141280165057,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.42620914295388496,
+    "min": 0.42497040641617406,
+    "max": 0.42811301116076256,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   }
+  },
+  "dev3": {
+   "rapid_x_height": {
+    "median": 0.9530404145660806,
+    "min": 0.9479609534433189,
+    "max": 0.9616273512163893,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.8585127207973098,
+    "min": 0.8397211694675301,
+    "max": 0.884262133941272,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.8996503161427483,
+    "min": 0.8873848110665774,
+    "max": 0.9180585525632207,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9831212617223909,
+    "min": 0.9831212617223909,
+    "max": 0.9831212617223909,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.9996098826593305,
+    "min": 0.9995997913786816,
+    "max": 0.999612750547886,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.9973884590722457,
+    "min": 0.9973632963879034,
+    "max": 0.9974030016467317,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.758848530363589,
+    "min": 0.7567098798277856,
+    "max": 0.7715812895363416,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.6061632626420843,
+    "min": 0.6048041063620749,
+    "max": 0.6169173798521383,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.6325245188230788,
+    "min": 0.630566752982676,
+    "max": 0.6464944490083508,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.3771593116476819,
+    "min": 0.3608599338284311,
+    "max": 0.4087129213078315,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.4317195805465588,
+    "min": 0.4002224967453137,
+    "max": 0.4864210508689007,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.3972922386473242,
+    "min": 0.3722958035966474,
+    "max": 0.44212265055754546,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   }
+  },
+  "dev4": {
+   "rapid_x_height": {
+    "median": 0.9282664264936923,
+    "min": 0.9191309193487829,
+    "max": 0.9338058773058959,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.7317536955905131,
+    "min": 0.7005104085784015,
+    "max": 0.7565887695300515,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.8286740001227098,
+    "min": 0.8075468821953585,
+    "max": 0.843579165524954,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9831212617223909,
+    "min": 0.9831212617223909,
+    "max": 0.9831212617223909,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.9995117810708525,
+    "min": 0.9995001810993239,
+    "max": 0.9995154341971978,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.9970663550465602,
+    "min": 0.9970420301134094,
+    "max": 0.9970831886601084,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.8753012949238261,
+    "min": 0.8731626443880227,
+    "max": 0.8753012949238261,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.771792743908881,
+    "min": 0.7708726389067043,
+    "max": 0.7724679218087511,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.7987042618907668,
+    "min": 0.7975587732038181,
+    "max": 0.7993269166932192,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.5243410312132465,
+    "min": 0.5078564691184481,
+    "max": 0.5358627944907848,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.7600674572345756,
+    "min": 0.7490869251642643,
+    "max": 0.7788337073925998,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.6411943668940409,
+    "min": 0.6258560786642232,
+    "max": 0.6580703590465655,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   }
+  },
+  "dev5": {
+   "rapid_x_height": {
+    "median": 0.8929899094822031,
+    "min": 0.884768581058468,
+    "max": 0.8946553734008232,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.5765459271682407,
+    "min": 0.5477789604980262,
+    "max": 0.5819292901844919,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.7411384054663115,
+    "min": 0.7216340142830835,
+    "max": 0.7451971909732266,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9831212617223909,
+    "min": 0.9831212617223909,
+    "max": 0.9831212617223909,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.9994256134395492,
+    "min": 0.9994134846903808,
+    "max": 0.9994303083926327,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.996866389176841,
+    "min": 0.9968459678846607,
+    "max": 0.9968855020671588,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.9008188842689857,
+    "min": 0.8997834838292131,
+    "max": 0.9156939683006508,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.9672737203268387,
+    "min": 0.9668219283603529,
+    "max": 0.9718180513394187,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.9325626711955077,
+    "min": 0.9322471224036778,
+    "max": 0.9429134398544035,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.4570052467476906,
+    "min": 0.4570052467476906,
+    "max": 0.4570052467476906,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.7028481145979368,
+    "min": 0.701625120372078,
+    "max": 0.7058727222892477,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.5673307836049911,
+    "min": 0.5668040268792431,
+    "max": 0.5690156261069418,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 0.9687858164635307,
+    "min": 0.9687858164635307,
+    "max": 0.9687858164635307,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 0.9944848775392203,
+    "min": 0.9944414113283234,
+    "max": 0.9945102122270811,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 0.985029025702505,
+    "min": 0.9849612993065412,
+    "max": 0.9850451825812906,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   }
+  },
+  "dev6": {
+   "rapid_x_height": {
+    "median": 0.8815395045818685,
+    "min": 0.8815395045818685,
+    "max": 0.884768581058468,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.5546306794178684,
+    "min": 0.5516648986877242,
+    "max": 0.5604387568717163,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.7263313261994064,
+    "min": 0.724609562200617,
+    "max": 0.7316090593158368,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9831212617223909,
+    "min": 0.9806899561816212,
+    "max": 0.9831212617223909,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.9993563909019408,
+    "min": 0.9989048156829372,
+    "max": 0.9993657299431877,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.9967522675419006,
+    "min": 0.9954900927152865,
+    "max": 0.9967773540327379,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.8967038410927447,
+    "min": 0.8946330402131996,
+    "max": 0.8967038410927447,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.9441067058366045,
+    "min": 0.943599655352332,
+    "max": 0.9443061608664016,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.9116714414366098,
+    "min": 0.9111057760952802,
+    "max": 0.9118577653215434,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.43668159845486326,
+    "min": 0.4278328608229935,
+    "max": 0.5269957408621623,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.6229791682732189,
+    "min": 0.6183558871126866,
+    "max": 0.7478959400507439,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.5071007777953818,
+    "min": 0.5009144363729486,
+    "max": 0.6285877930848399,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 0.9589880610241026,
+    "min": 0.9589880610241026,
+    "max": 0.9589880610241026,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 0.9962279125675977,
+    "min": 0.9962098368401723,
+    "max": 0.9962444910441655,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 0.9855994225778215,
+    "min": 0.9855548969098845,
+    "max": 0.9856122328217738,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   }
+  },
+  "dev7": {
+   "rapid_x_height": {
+    "median": 0.891342831830259,
+    "min": 0.891342831830259,
+    "max": 0.891342831830259,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.6198865794841716,
+    "min": 0.6166091776783685,
+    "max": 0.6227308737138623,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.7623509210305641,
+    "min": 0.76063595030931,
+    "max": 0.7638271182186365,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9819056089520061,
+    "min": 0.9806899561816212,
+    "max": 0.9831212617223909,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.9990781078090516,
+    "min": 0.9988360947783247,
+    "max": 0.999321149696807,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.9960865299894366,
+    "min": 0.9954337651438988,
+    "max": 0.996724254989188,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.9050535553019833,
+    "min": 0.8691494383494391,
+    "max": 0.9050535553019833,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.9298847526570568,
+    "min": 0.9225591118597524,
+    "max": 0.9303177841688247,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.9072991499821835,
+    "min": 0.8886673263928319,
+    "max": 0.9076025019101811,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.5347845749645702,
+    "min": 0.5323179995926195,
+    "max": 0.5682485250313548,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.7948609517805221,
+    "min": 0.7920708080526007,
+    "max": 0.8106163135501095,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.673561295002181,
+    "min": 0.6710366238511994,
+    "max": 0.6988867838033043,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 0.9642851226952616,
+    "min": 0.9642851226952616,
+    "max": 0.9642851226952616,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 0.998449100103883,
+    "min": 0.998441702801777,
+    "max": 0.9984638764212239,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 0.9914575974164757,
+    "min": 0.9914371122669485,
+    "max": 0.9914982001201189,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   }
+  },
+  "dev8": {
+   "rapid_x_height": {
+    "median": 0.9064072048113724,
+    "min": 0.9064072048113724,
+    "max": 0.9064072048113724,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 0.7074225591299651,
+    "min": 0.7042513525784249,
+    "max": 0.7102802534800057,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 0.8096787727893038,
+    "min": 0.8081504112503062,
+    "max": 0.8110624202712107,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 0.9806899561816212,
+    "min": 0.9806899561816212,
+    "max": 0.9806899561816212,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 0.9988253319354664,
+    "min": 0.9988110267817685,
+    "max": 0.9988360296441356,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 0.9954909723990251,
+    "min": 0.9954796560298784,
+    "max": 0.995518869464309,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.8621508847465817,
+    "min": 0.8477980070633491,
+    "max": 0.8818098738147175,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.8969771734071665,
+    "min": 0.8877301207703734,
+    "max": 0.910632933703647,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.8677388519017222,
+    "min": 0.8589670270288284,
+    "max": 0.8861205260385637,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.540678223318249,
+    "min": 0.5226695719003689,
+    "max": 0.5683520944249115,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.7561681791108372,
+    "min": 0.7515515545395586,
+    "max": 0.7628877872617235,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.6479691603878033,
+    "min": 0.6384813131109962,
+    "max": 0.6654547870207107,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 0.9633459078343594,
+    "min": 0.9633459078343594,
+    "max": 0.9633459078343594,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 0.999032807591189,
+    "min": 0.9990261110247083,
+    "max": 0.9990427718334561,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 0.9931809545753114,
+    "min": 0.9931639194655133,
+    "max": 0.9932264387348768,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 0.9787692397518076,
+    "min": 0.9787692397518076,
+    "max": 0.9787692397518076,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 0.9995642176319838,
+    "min": 0.9995601745292892,
+    "max": 0.9995728275166955,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 0.996485203455758,
+    "min": 0.9964711321598669,
+    "max": 0.9965225339215101,
+    "n": 6
+   }
+  },
+  "wall_dev": {
+   "rapid_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "slow_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_x_height": {
+    "median": 0.5026927683142703,
+    "min": 0.3374157998078162,
+    "max": 0.7020689037261063,
+    "n": 6
+   },
+   "harmonic_x_flux_weighted": {
+    "median": 0.9996486328402652,
+    "min": 0.9995375657932367,
+    "max": 0.9997371541409192,
+    "n": 6
+   },
+   "harmonic_x_magnitude_weighted": {
+    "median": 0.982102787510539,
+    "min": 0.979325597186283,
+    "max": 0.9846392936165033,
+    "n": 6
+   },
+   "dissipation_x_height": {
+    "median": 1.0,
+    "min": 0.981619026622558,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_flux_weighted": {
+    "median": 1.0,
+    "min": 0.999999999998341,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 0.9999995662014473,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_x_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "rapid_y_height": {
+    "median": 0.09201400129707127,
+    "min": 0.05533809263747337,
+    "max": 0.2721869817502642,
+    "n": 6
+   },
+   "rapid_y_flux_weighted": {
+    "median": 0.1704475824941032,
+    "min": 0.16917292124790095,
+    "max": 0.17075161497526026,
+    "n": 6
+   },
+   "rapid_y_magnitude_weighted": {
+    "median": 0.1638358848897608,
+    "min": 0.16317835006774142,
+    "max": 0.164193933716595,
+    "n": 6
+   },
+   "slow_y_height": {
+    "median": 0.9981208332409279,
+    "min": 0.9981208332409279,
+    "max": 0.9981208332409279,
+    "n": 6
+   },
+   "slow_y_flux_weighted": {
+    "median": 0.9999999378641662,
+    "min": 0.9999999375440831,
+    "max": 0.9999999385405037,
+    "n": 6
+   },
+   "slow_y_magnitude_weighted": {
+    "median": 0.9999769133234444,
+    "min": 0.9999768512860125,
+    "max": 0.9999770342830228,
+    "n": 6
+   },
+   "harmonic_y_height": {
+    "median": 0.9277040908654905,
+    "min": 0.8382186673688048,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_flux_weighted": {
+    "median": 0.9999999935943409,
+    "min": 0.9999999443273935,
+    "max": 1.0,
+    "n": 6
+   },
+   "harmonic_y_magnitude_weighted": {
+    "median": 0.9999521522477037,
+    "min": 0.9998119144965142,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "dissipation_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_height": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_flux_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   },
+   "total_y_magnitude_weighted": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 6
+   }
+  }
+ },
+ "signs_agree_with_removal_relaxation": {
+  "statistics_compared": 360,
+  "tolerance": 1e-12,
+  "agree": true
+ }
+}

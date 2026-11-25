@@ -1,0 +1,151 @@
+{
+ "definition": "Data of Figure 1(b, c): streamwise waveforms of the streamwise heat-flux budget at one height, prescribed profile\nm = 1 at kh = 2, from the six independent realizations R1-R6 at Re_tau = 180.\n\nAt the cell of the lower half nearest y+ = 15 the script stores, for each realization and as the mean of the six\ncomplex amplitudes (exp(ikx) convention, as channel_moments):\n  q      the streamwise flux <u theta>;\n  D      the removal by pressure and dissipation (channel_moments.removal, force form);\n  drive  storage + advection - D (channel_moments.drive): by the budget, production + transport + source covariance +\n         residual;\n  P      the total production (channel_moments.production: mean temperature and velocity gradients, shear production\n         included);\n  r0     the conventional rate at that height: the real local removal rate of the uniform-heat-flux scalar of the\n         same realization (conventional_rate.bounded);\n  U      the mean velocity.\nand the three quantities read from them at that height: the local rate ratio Re(-D/q)/r0, the gain\n|q|/|drive/r0| (flux over the flux in equilibrium with the same drive), and the lag arg(drive/q) (phase of the drive\nrelative to the flux, positive: the flux lags), in degrees, as a fraction of the wavelength and in wall units.\nOutput: results/fig01_waveforms.{npz,json}.\n",
+ "case": "dev1",
+ "realizations": [
+  {
+   "realization": "R1",
+   "yplus": 14.935369589858059,
+   "kh": 2.0,
+   "rate_ratio": 1.0845970159477776,
+   "gain": 0.2900203337458231,
+   "lag_deg": 71.68063832013421,
+   "lag_fraction": 0.19911288422259502,
+   "lag_plus": 112.59568337558031,
+   "phase_removal_from_antiphase": 6.803802717535923
+  },
+  {
+   "realization": "R2",
+   "yplus": 14.935369589858059,
+   "kh": 2.0,
+   "rate_ratio": 1.082110193914413,
+   "gain": 0.2899922684931994,
+   "lag_deg": 71.70582293576528,
+   "lag_fraction": 0.1991828414882369,
+   "lag_plus": 112.63524327730535,
+   "phase_removal_from_antiphase": 6.728572049159972
+  },
+  {
+   "realization": "R3",
+   "yplus": 14.935369589858059,
+   "kh": 2.0,
+   "rate_ratio": 1.0779424289426378,
+   "gain": 0.29301782393363457,
+   "lag_deg": 71.60357209306645,
+   "lag_fraction": 0.19889881136962903,
+   "lag_plus": 112.47462802918236,
+   "phase_removal_from_antiphase": 6.531273604535676
+  },
+  {
+   "realization": "R4",
+   "yplus": 14.935369589858059,
+   "kh": 2.0,
+   "rate_ratio": 1.082966145408847,
+   "gain": 0.2874434121372632,
+   "lag_deg": 71.87683700482344,
+   "lag_fraction": 0.199657880568954,
+   "lag_plus": 112.90387154881216,
+   "phase_removal_from_antiphase": 6.946269052618331
+  },
+  {
+   "realization": "R5",
+   "yplus": 14.935369589858059,
+   "kh": 2.0,
+   "rate_ratio": 1.081162130843844,
+   "gain": 0.2943745488980816,
+   "lag_deg": 71.45470363506273,
+   "lag_fraction": 0.19848528787517425,
+   "lag_plus": 112.24078600217449,
+   "phase_removal_from_antiphase": 6.607077739776183
+  },
+  {
+   "realization": "R6",
+   "yplus": 14.935369589858059,
+   "kh": 2.0,
+   "rate_ratio": 1.0801777732085838,
+   "gain": 0.2937067875004625,
+   "lag_deg": 71.5185582422437,
+   "lag_fraction": 0.19866266178401026,
+   "lag_plus": 112.34108858458326,
+   "phase_removal_from_antiphase": 6.48458368565231
+  }
+ ],
+ "mean": {
+  "q": {
+   "real": -0.06369480601225166,
+   "imag": -0.08815948877697023
+  },
+  "D": {
+   "real": 0.3934277460888045,
+   "imag": 0.7050375563639422
+  },
+  "drive": {
+   "real": 1.4880684965970208,
+   "imag": -2.0638297089678397
+  },
+  "P": {
+   "real": 1.3067866848841911,
+   "imag": -2.5004295105916903
+  },
+  "p_S": {
+   "real": 0.42183231783434527,
+   "imag": -0.7440775123329174
+  },
+  "r0": {
+   "real": 6.8175087168378585,
+   "imag": 0.0
+  },
+  "U": {
+   "real": 10.674418482038712,
+   "imag": 0.0
+  }
+ },
+ "summary": {
+  "yplus": 14.935369589858059,
+  "kh": 2.0,
+  "wavelength_plus": 565.4866776461628,
+  "rate_ratio_of_mean": 1.081466767664232,
+  "gain_of_mean": 0.29142334081977844,
+  "lag_of_mean_deg": 71.64039716289453,
+  "lag_of_mean_fraction": 0.19900110323026257,
+  "lag_of_mean_plus": 112.53247271360225,
+  "phase_removal_of_mean": 6.685372254150091,
+  "lag_behind_production_of_mean_deg": 63.44061816308342,
+  "kU_over_r0": 3.1314718984297216,
+  "rate_ratio_realizations": {
+   "median": 1.0816361623791284,
+   "min": 1.0779424289426378,
+   "max": 1.0845970159477776,
+   "n": 6
+  },
+  "gain_realizations": {
+   "median": 0.29151907883972883,
+   "min": 0.2874434121372632,
+   "max": 0.2943745488980816,
+   "n": 6
+  },
+  "lag_deg_realizations": {
+   "median": 71.64210520660032,
+   "min": 71.45470363506273,
+   "max": 71.87683700482344,
+   "n": 6
+  },
+  "lag_fraction_realizations": {
+   "median": 0.19900584779611202,
+   "min": 0.19848528787517425,
+   "max": 0.199657880568954,
+   "n": 6
+  },
+  "lag_plus_realizations": {
+   "median": 112.53515570238133,
+   "min": 112.24078600217449,
+   "max": 112.90387154881216,
+   "n": 6
+  },
+  "phase_removal_from_antiphase_realizations": {
+   "median": 6.667824894468078,
+   "min": 6.48458368565231,
+   "max": 6.946269052618331,
+   "n": 6
+  }
+ }
+}

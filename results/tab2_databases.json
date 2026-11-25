@@ -1,0 +1,2606 @@
+{
+ "script": "src/tables/tab2_databases.py",
+ "rows": [
+  {
+   "database": "Kasagi150",
+   "name": "Kasagi, Tomita \\& Kuroda",
+   "Re_tau": 150.0,
+   "eps_source": "own k budget (CH12__PG.WL1)",
+   "budget_source": "own velocity budgets (CH12__PG.WL1)",
+   "y_plus": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "c_x": [
+    2.300146117742137,
+    2.165492231064335,
+    2.144197627860503,
+    2.167212966495982,
+    2.2390320142801787
+   ],
+   "expression": [
+    2.2744140824211354,
+    2.307497773464089,
+    2.334668385494708,
+    2.360462769389428,
+    2.4070164895532384
+   ],
+   "expression_range": [
+    2.2744140824211354,
+    2.4070164895532384
+   ],
+   "measured_over_expression": [
+    0.9181305439765809,
+    1.0113136985564255
+   ],
+   "residual_5_30": [
+    0.0016747258072954724,
+    0.0027813354945588746
+   ],
+   "keys": {
+    "c_x": "kasagi_database.json:tables.c_x.Kasagi150[0:5]",
+    "expression": "kasagi_database.json:tables.s_x2.Kasagi150[0:5]",
+    "residual": "database_budget_closure.json:databases.Kasagi150.range_5_30"
+   }
+  },
+  {
+   "database": "K180",
+   "name": "Kawamura et al.",
+   "Re_tau": 180.0,
+   "eps_source": "own k budget",
+   "budget_source": "own velocity budgets",
+   "y_plus": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "c_x": [
+    2.3706565152633634,
+    2.2821142453220076,
+    2.3023398246042284,
+    2.349232336783888,
+    2.4076698006856523
+   ],
+   "expression": [
+    2.2805981233480157,
+    2.304974795135667,
+    2.330717762792817,
+    2.3613349904218537,
+    2.424480892549762
+   ],
+   "expression_range": [
+    2.2805981233480157,
+    2.424480892549762
+   ],
+   "measured_over_expression": [
+    0.9878243781200757,
+    1.03948893537768
+   ],
+   "residual_5_30": [
+    0.00047313658188519257,
+    0.002701200609767304
+   ],
+   "keys": {
+    "c_x": "kasagi_database.json:tables.c_x.K180[0:5]",
+    "expression": "kasagi_database.json:tables.s_x2.K180[0:5]",
+    "residual": "database_budget_closure.json:databases.K180.range_5_30"
+   }
+  },
+  {
+   "database": "present",
+   "name": "present",
+   "Re_tau": 180.0,
+   "eps_source": "Lee & Moser (2015) 0180",
+   "budget_source": "Lee & Moser (2015) 0180",
+   "y_plus": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "c_x": [
+    2.3231401553873257,
+    2.258101801421989,
+    2.2302087490200995,
+    2.233419465321174,
+    2.285636299421491
+   ],
+   "expression": [
+    2.265075399950166,
+    2.306862431905107,
+    2.342485064878545,
+    2.3732888805677477,
+    2.4275039563530885
+   ],
+   "expression_range": [
+    2.265075399950166,
+    2.4275039563530885
+   ],
+   "measured_over_expression": [
+    0.9410651537653885,
+    1.0256348002536415
+   ],
+   "residual_5_30": [
+    0.004598519165984398,
+    0.010706575363923682
+   ],
+   "keys": {
+    "c_x": "kasagi_database.json:tables.c_x.present[0:5]",
+    "expression": "kasagi_database.json:tables.s_x2.present[0:5]",
+    "residual": "database_budget_closure.json:databases.present.range_5_30"
+   }
+  },
+  {
+   "database": "K395",
+   "name": "Kawamura et al.",
+   "Re_tau": 395.0,
+   "eps_source": "own k budget",
+   "budget_source": "own velocity budgets",
+   "y_plus": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "c_x": [
+    2.28212142044178,
+    2.16685494000747,
+    2.1977304047173343,
+    2.2624158513179844,
+    2.4081686154579103
+   ],
+   "expression": [
+    2.2390432825080264,
+    2.301862787868629,
+    2.343359882560795,
+    2.3738015113901065,
+    2.4144182030217713
+   ],
+   "expression_range": [
+    2.2390432825080264,
+    2.4144182030217713
+   ],
+   "measured_over_expression": [
+    0.9378544119803235,
+    1.0192395288962437
+   ],
+   "residual_5_30": [
+    0.007840483773529366,
+    0.022897138783240876
+   ],
+   "keys": {
+    "c_x": "kasagi_database.json:tables.c_x.K395[0:5]",
+    "expression": "kasagi_database.json:tables.s_x2.K395[0:5]",
+    "residual": "database_budget_closure.json:databases.K395.range_5_30"
+   }
+  },
+  {
+   "database": "H500",
+   "name": "Alc\\'antara-\\'Avila et al.",
+   "Re_tau": 497.0,
+   "eps_source": "Lee & Moser (2015) 0550",
+   "budget_source": "Lee & Moser (2015) 0550",
+   "y_plus": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "c_x": [
+    2.226059874701402,
+    2.161997039764815,
+    2.195333005619036,
+    2.2507808490261927,
+    2.366247695342835
+   ],
+   "expression": [
+    2.2214251459156773,
+    2.302563728861969,
+    2.346166403394904,
+    2.3728275967710193,
+    2.4050379667534596
+   ],
+   "expression_range": [
+    2.2214251459156773,
+    2.4050379667534596
+   ],
+   "measured_over_expression": [
+    0.9357106991398343,
+    1.0020863763040795
+   ],
+   "residual_5_30": [
+    0.002316083799792446,
+    0.034186062662610504
+   ],
+   "keys": {
+    "c_x": "kasagi_database.json:tables.c_x.H500[0:5]",
+    "expression": "kasagi_database.json:tables.s_x2.H500[0:5]",
+    "residual": "database_budget_closure.json:databases.H500.range_5_30"
+   }
+  },
+  {
+   "database": "K640",
+   "name": "Kawamura et al.",
+   "Re_tau": 640.0,
+   "eps_source": "own k budget",
+   "budget_source": "own velocity budgets",
+   "y_plus": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "c_x": [
+    2.2413765906457472,
+    2.1503698224402448,
+    2.1827887267351733,
+    2.2394503049525754,
+    2.3551311337992673
+   ],
+   "expression": [
+    2.2202439511993366,
+    2.2943544439136367,
+    2.3392294981760724,
+    2.3698247927268192,
+    2.4080589957716283
+   ],
+   "expression_range": [
+    2.2202439511993366,
+    2.4080589957716283
+   ],
+   "measured_over_expression": [
+    0.9331229485764958,
+    1.0095181610268527
+   ],
+   "residual_5_30": [
+    0.003518662382902402,
+    0.03406602923125867
+   ],
+   "keys": {
+    "c_x": "kasagi_database.json:tables.c_x.K640[0:5]",
+    "expression": "kasagi_database.json:tables.s_x2.K640[0:5]",
+    "residual": "database_budget_closure.json:databases.K640.range_5_30"
+   }
+  },
+  {
+   "database": "H1000",
+   "name": "Alc\\'antara-\\'Avila et al.",
+   "Re_tau": 1016.0,
+   "eps_source": "Lee & Moser (2015) 1000",
+   "budget_source": "Lee & Moser (2015) 1000",
+   "y_plus": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "c_x": [
+    2.246829297567231,
+    2.1891832853007864,
+    2.2260608855677835,
+    2.282804629104965,
+    2.4013190860413856
+   ],
+   "expression": [
+    2.208750635053335,
+    2.300804913291419,
+    2.347430052781556,
+    2.372768370978764,
+    2.4003486789730055
+   ],
+   "expression_range": [
+    2.208750635053335,
+    2.4003486789730055
+   ],
+   "measured_over_expression": [
+    0.9482970037509924,
+    1.0172399101598792
+   ],
+   "residual_5_30": [
+    0.0007014487658373537,
+    0.011818389652806589
+   ],
+   "keys": {
+    "c_x": "kasagi_database.json:tables.c_x.H1000[0:5]",
+    "expression": "kasagi_database.json:tables.s_x2.H1000[0:5]",
+    "residual": "database_budget_closure.json:databases.H1000.range_5_30"
+   }
+  },
+  {
+   "database": "H2000",
+   "name": "Alc\\'antara-\\'Avila et al.",
+   "Re_tau": 1981.0,
+   "eps_source": "Lee & Moser (2015) 2000",
+   "budget_source": "Lee & Moser (2015) 2000",
+   "y_plus": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "c_x": [
+    2.2231967764973715,
+    2.183658279010957,
+    2.228222151928169,
+    2.2884054161311322,
+    2.4068700530153704
+   ],
+   "expression": [
+    2.197414504632841,
+    2.297194194325162,
+    2.34677749907084,
+    2.372135851710728,
+    2.394814038390165
+   ],
+   "expression_range": [
+    2.197414504632841,
+    2.394814038390165
+   ],
+   "measured_over_expression": [
+    0.9494816414467878,
+    1.011733003404762
+   ],
+   "residual_5_30": [
+    0.0005713838754104428,
+    0.006684564917264727
+   ],
+   "keys": {
+    "c_x": "kasagi_database.json:tables.c_x.H2000[0:5]",
+    "expression": "kasagi_database.json:tables.s_x2.H2000[0:5]",
+    "residual": "database_budget_closure.json:databases.H2000.range_5_30"
+   }
+  },
+  {
+   "database": "H5000",
+   "name": "Alc\\'antara-\\'Avila et al.",
+   "Re_tau": 5043.0,
+   "eps_source": "Lee & Moser (2015) 5200",
+   "budget_source": "Lee & Moser (2015) 5200",
+   "y_plus": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "c_x": [
+    2.223961178900685,
+    2.1835341662769228,
+    2.228801206064938,
+    2.286978283744949,
+    2.398221482120112
+   ],
+   "expression": [
+    2.1850338788578534,
+    2.2905870444505068,
+    2.3432943150044303,
+    2.3687507948112376,
+    2.389204528931492
+   ],
+   "expression_range": [
+    2.1850338788578534,
+    2.389204528931492
+   ],
+   "measured_over_expression": [
+    0.9511401072386095,
+    1.0178154217284627
+   ],
+   "residual_5_30": [
+    8.618906433151761e-06,
+    0.0005889937849132899
+   ],
+   "keys": {
+    "c_x": "kasagi_database.json:tables.c_x.H5000[0:5]",
+    "expression": "kasagi_database.json:tables.s_x2.H5000[0:5]",
+    "residual": "database_budget_closure.json:databases.H5000.range_5_30"
+   }
+  }
+ ],
+ "other_data_sets": [
+  {
+   "database": "K180",
+   "label": "second-order A",
+   "name": "\\quad grid A",
+   "Re_tau": 180.0,
+   "eps_source": "own k budget",
+   "budget_source": "own velocity budgets",
+   "y_plus": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "c_x": [
+    2.2930038120819645,
+    2.1804878062087383,
+    2.1892632612708063,
+    2.235956457226007,
+    2.33363271039009
+   ],
+   "expression": [
+    2.2735180753863307,
+    2.312351123787227,
+    2.3464746409687933,
+    2.3771695397887496,
+    2.4235320908548785
+   ],
+   "expression_range": [
+    2.2735180753863307,
+    2.4235320908548785
+   ],
+   "measured_over_expression": [
+    0.9330010318657955,
+    1.0085707419292556
+   ],
+   "residual_5_30": [
+    0.000543142218669806,
+    0.019048994626862693
+   ],
+   "keys": {
+    "c_x": "database_budget_closure.json:scheme_sets[0].c_x (stress_budget_similarity.json:alternatives)",
+    "expression": "database_budget_closure.json:scheme_sets[0].expression",
+    "residual": "database_budget_closure.json:scheme_sets[0].scalar_residual_range_5_30"
+   }
+  },
+  {
+   "database": "K180",
+   "label": "fourth-order C",
+   "name": "\\quad grid C",
+   "Re_tau": 180.0,
+   "eps_source": "own k budget",
+   "budget_source": "own velocity budgets",
+   "y_plus": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "c_x": [
+    2.2886463159266306,
+    2.155082232692167,
+    2.1498042570010614,
+    2.1880434301792646,
+    2.2730685653059535
+   ],
+   "expression": [
+    2.270052640155183,
+    2.3053124536858625,
+    2.33960441395656,
+    2.3740551980966487,
+    2.4321657801527037
+   ],
+   "expression_range": [
+    2.270052640155183,
+    2.4321657801527037
+   ],
+   "measured_over_expression": [
+    0.91887510733726,
+    1.0081908566535165
+   ],
+   "residual_5_30": [
+    0.003626715010457185,
+    0.03602601514029448
+   ],
+   "keys": {
+    "c_x": "database_budget_closure.json:scheme_sets[1].c_x (stress_budget_similarity.json:alternatives)",
+    "expression": "database_budget_closure.json:scheme_sets[1].expression",
+    "residual": "database_budget_closure.json:scheme_sets[1].scalar_residual_range_5_30"
+   }
+  },
+  {
+   "database": "K395",
+   "label": "second-order A",
+   "name": "\\quad grid A",
+   "Re_tau": 395.0,
+   "eps_source": "own k budget",
+   "budget_source": "own velocity budgets",
+   "y_plus": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "c_x": [
+    2.2371967305973888,
+    2.1507951445507634,
+    2.187386342694903,
+    2.2484489844474544,
+    2.364645544998625
+   ],
+   "expression": [
+    2.2418402363479837,
+    2.31166992488904,
+    2.3511099235066126,
+    2.3762674082384243,
+    2.3944335826806693
+   ],
+   "expression_range": [
+    2.2418402363479837,
+    2.3944335826806693
+   ],
+   "measured_over_expression": [
+    0.9303632811146829,
+    0.9979287079983187
+   ],
+   "residual_5_30": [
+    0.0031860375305620236,
+    0.034603443444845845
+   ],
+   "keys": {
+    "c_x": "database_budget_closure.json:scheme_sets[3].c_x (stress_budget_similarity.json:alternatives)",
+    "expression": "database_budget_closure.json:scheme_sets[3].expression",
+    "residual": "database_budget_closure.json:scheme_sets[3].scalar_residual_range_5_30"
+   }
+  },
+  {
+   "database": "K395",
+   "label": "fourth-order C",
+   "name": "\\quad grid C",
+   "Re_tau": 395.0,
+   "eps_source": "own k budget",
+   "budget_source": "own velocity budgets",
+   "y_plus": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "c_x": [
+    2.246097767060476,
+    2.1420723587904877,
+    2.17175245844454,
+    2.228321656235423,
+    2.340958045502135
+   ],
+   "expression": [
+    2.2344589925525336,
+    2.296030929677571,
+    2.3389500904738636,
+    2.371128418296884,
+    2.4103965321655165
+   ],
+   "expression_range": [
+    2.2344589925525336,
+    2.4103965321655165
+   ],
+   "measured_over_expression": [
+    0.9285159470865622,
+    1.0052087662144324
+   ],
+   "residual_5_30": [
+    0.00614170767424606,
+    0.04919722802991592
+   ],
+   "keys": {
+    "c_x": "database_budget_closure.json:scheme_sets[4].c_x (stress_budget_similarity.json:alternatives)",
+    "expression": "database_budget_closure.json:scheme_sets[4].expression",
+    "residual": "database_budget_closure.json:scheme_sets[4].scalar_residual_range_5_30"
+   }
+  }
+ ],
+ "summary": {
+  "c_x_nine": [
+   2.144197627860503,
+   2.4081686154579103
+  ],
+  "c_x_eight": [
+   2.1503698224402448,
+   2.4081686154579103
+  ],
+  "measured_over_expression_nine": [
+   0.9181305439765809,
+   1.03948893537768
+  ],
+  "residual_ninth_over_removal": [
+   0.0016747258072954724,
+   0.0027813354945588746
+  ],
+  "residual_nine_over_removal": [
+   8.618906433151761e-06,
+   0.034186062662610504
+  ],
+  "other_kawamura_data_sets_measured_over_expression": [
+   0.91887510733726,
+   1.0085707419292556
+  ]
+ },
+ "note": "The residual column is read from results/database_budget_closure.json (src/database_budget_closure.py), which also\nsets it, height by height, beside the departure of the measured rate from the rate formed from the <uu> budget. The\nresidual is that of the <u theta> budget only.",
+ "cells": {
+  "nTbTwoHeights": {
+   "value": [
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "fmt": {
+    "kind": "str_list",
+    "args": []
+   },
+   "text": "5, 10, 15, 20, 30",
+   "note": "Table II header: the heights y+ of the five c_x columns",
+   "sources": [
+    "kasagi_database.json:near"
+   ]
+  },
+  "nTbTwoExprYLo": {
+   "value": 5,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "5",
+   "note": "Table II header: lowest height of the range of the rate from the <uu> budget",
+   "sources": [
+    "kasagi_database.json:near"
+   ]
+  },
+  "nTbTwoExprYHi": {
+   "value": 30,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "30",
+   "note": "Table II header: highest height of the range of the rate from the <uu> budget",
+   "sources": [
+    "kasagi_database.json:near"
+   ]
+  },
+  "nTbTwoRaaCxA": {
+   "value": 2.300146117742137,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.30",
+   "note": "Table II, row 'Kasagi, Tomita & Kuroda' (Re_tau = 150): c_x = r_x<uu>/eps at y+ = 5",
+   "sources": [
+    "kasagi_database.json:tables.c_x.Kasagi150[0:5]"
+   ]
+  },
+  "nTbTwoRaaCxB": {
+   "value": 2.165492231064335,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.17",
+   "note": "Table II, row 'Kasagi, Tomita & Kuroda' (Re_tau = 150): c_x = r_x<uu>/eps at y+ = 10",
+   "sources": [
+    "kasagi_database.json:tables.c_x.Kasagi150[0:5]"
+   ]
+  },
+  "nTbTwoRaaCxC": {
+   "value": 2.144197627860503,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.14",
+   "note": "Table II, row 'Kasagi, Tomita & Kuroda' (Re_tau = 150): c_x = r_x<uu>/eps at y+ = 15",
+   "sources": [
+    "kasagi_database.json:tables.c_x.Kasagi150[0:5]"
+   ]
+  },
+  "nTbTwoRaaCxD": {
+   "value": 2.167212966495982,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.17",
+   "note": "Table II, row 'Kasagi, Tomita & Kuroda' (Re_tau = 150): c_x = r_x<uu>/eps at y+ = 20",
+   "sources": [
+    "kasagi_database.json:tables.c_x.Kasagi150[0:5]"
+   ]
+  },
+  "nTbTwoRaaCxE": {
+   "value": 2.2390320142801787,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.24",
+   "note": "Table II, row 'Kasagi, Tomita & Kuroda' (Re_tau = 150): c_x = r_x<uu>/eps at y+ = 30",
+   "sources": [
+    "kasagi_database.json:tables.c_x.Kasagi150[0:5]"
+   ]
+  },
+  "nTbTwoRaaExpr": {
+   "value": [
+    2.2744140824211354,
+    2.4070164895532384
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.27--2.41",
+   "note": "Table II, row 'Kasagi, Tomita & Kuroda' (Re_tau = 150): range of the rate from the <uu> budget, in eps/<uu>, at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.s_x2.Kasagi150[0:5]"
+   ]
+  },
+  "nTbTwoRaaRatio": {
+   "value": [
+    0.9181305439765809,
+    1.0113136985564255
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.92--1.01",
+   "note": "Table II, row 'Kasagi, Tomita & Kuroda' (Re_tau = 150): range of the measured rate over the rate from the <uu> budget at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.c_x.Kasagi150[0:5]",
+    "kasagi_database.json:tables.s_x2.Kasagi150[0:5]"
+   ]
+  },
+  "nTbTwoRaaRes": {
+   "value": [
+    0.16747258072954724,
+    0.2781335494558875
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.17--0.28",
+   "note": "Table II, row 'Kasagi, Tomita & Kuroda' (Re_tau = 150): range of the residual of the <u theta> budget over its removal, 5 <= y+ <= 30, per cent",
+   "sources": [
+    "database_budget_closure.json:databases.Kasagi150.range_5_30"
+   ]
+  },
+  "nTbTwoRaaRe": {
+   "value": 150.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     0
+    ]
+   },
+   "text": "150",
+   "note": "Table II, row 'Kasagi, Tomita & Kuroda' (Re_tau = 150): friction Reynolds number",
+   "sources": [
+    "kasagi_database.json:databases.Kasagi150.re"
+   ]
+  },
+  "nTbTwoRabCxA": {
+   "value": 2.3706565152633634,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.37",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 5",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K180[0:5]"
+   ]
+  },
+  "nTbTwoRabCxB": {
+   "value": 2.2821142453220076,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.28",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 10",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K180[0:5]"
+   ]
+  },
+  "nTbTwoRabCxC": {
+   "value": 2.3023398246042284,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.30",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 15",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K180[0:5]"
+   ]
+  },
+  "nTbTwoRabCxD": {
+   "value": 2.349232336783888,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.35",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 20",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K180[0:5]"
+   ]
+  },
+  "nTbTwoRabCxE": {
+   "value": 2.4076698006856523,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.41",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 30",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K180[0:5]"
+   ]
+  },
+  "nTbTwoRabExpr": {
+   "value": [
+    2.2805981233480157,
+    2.424480892549762
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.28--2.42",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 180): range of the rate from the <uu> budget, in eps/<uu>, at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.s_x2.K180[0:5]"
+   ]
+  },
+  "nTbTwoRabRatio": {
+   "value": [
+    0.9878243781200757,
+    1.03948893537768
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.99--1.04",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 180): range of the measured rate over the rate from the <uu> budget at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K180[0:5]",
+    "kasagi_database.json:tables.s_x2.K180[0:5]"
+   ]
+  },
+  "nTbTwoRabRes": {
+   "value": [
+    0.04731365818851926,
+    0.2701200609767304
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.05--0.27",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 180): range of the residual of the <u theta> budget over its removal, 5 <= y+ <= 30, per cent",
+   "sources": [
+    "database_budget_closure.json:databases.K180.range_5_30"
+   ]
+  },
+  "nTbTwoRabRe": {
+   "value": 180.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     0
+    ]
+   },
+   "text": "180",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 180): friction Reynolds number",
+   "sources": [
+    "kasagi_database.json:databases.K180.re"
+   ]
+  },
+  "nTbTwoRacCxA": {
+   "value": 2.2930038120819645,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.29",
+   "note": "Table II, row 'quad grid A' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 5",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[0].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRacCxB": {
+   "value": 2.1804878062087383,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.18",
+   "note": "Table II, row 'quad grid A' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 10",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[0].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRacCxC": {
+   "value": 2.1892632612708063,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.19",
+   "note": "Table II, row 'quad grid A' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 15",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[0].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRacCxD": {
+   "value": 2.235956457226007,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.24",
+   "note": "Table II, row 'quad grid A' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 20",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[0].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRacCxE": {
+   "value": 2.33363271039009,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.33",
+   "note": "Table II, row 'quad grid A' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 30",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[0].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRacExpr": {
+   "value": [
+    2.2735180753863307,
+    2.4235320908548785
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.27--2.42",
+   "note": "Table II, row 'quad grid A' (Re_tau = 180): range of the rate from the <uu> budget, in eps/<uu>, at the five heights",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[0].expression"
+   ]
+  },
+  "nTbTwoRacRatio": {
+   "value": [
+    0.9330010318657955,
+    1.0085707419292556
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.93--1.01",
+   "note": "Table II, row 'quad grid A' (Re_tau = 180): range of the measured rate over the rate from the <uu> budget at the five heights",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[0].c_x (stress_budget_similarity.json:alternatives)",
+    "database_budget_closure.json:scheme_sets[0].expression"
+   ]
+  },
+  "nTbTwoRacRes": {
+   "value": [
+    0.0543142218669806,
+    1.9048994626862694
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.05--1.90",
+   "note": "Table II, row 'quad grid A' (Re_tau = 180): range of the residual of the <u theta> budget over its removal, 5 <= y+ <= 30, per cent",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[0].scalar_residual_range_5_30"
+   ]
+  },
+  "nTbTwoRacRe": {
+   "value": 180.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     0
+    ]
+   },
+   "text": "180",
+   "note": "Table II, row 'quad grid A' (Re_tau = 180): friction Reynolds number",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[0].re"
+   ]
+  },
+  "nTbTwoRadCxA": {
+   "value": 2.2886463159266306,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.29",
+   "note": "Table II, row 'quad grid C' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 5",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[1].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRadCxB": {
+   "value": 2.155082232692167,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.16",
+   "note": "Table II, row 'quad grid C' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 10",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[1].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRadCxC": {
+   "value": 2.1498042570010614,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.15",
+   "note": "Table II, row 'quad grid C' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 15",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[1].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRadCxD": {
+   "value": 2.1880434301792646,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.19",
+   "note": "Table II, row 'quad grid C' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 20",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[1].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRadCxE": {
+   "value": 2.2730685653059535,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.27",
+   "note": "Table II, row 'quad grid C' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 30",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[1].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRadExpr": {
+   "value": [
+    2.270052640155183,
+    2.4321657801527037
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.27--2.43",
+   "note": "Table II, row 'quad grid C' (Re_tau = 180): range of the rate from the <uu> budget, in eps/<uu>, at the five heights",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[1].expression"
+   ]
+  },
+  "nTbTwoRadRatio": {
+   "value": [
+    0.91887510733726,
+    1.0081908566535165
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.92--1.01",
+   "note": "Table II, row 'quad grid C' (Re_tau = 180): range of the measured rate over the rate from the <uu> budget at the five heights",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[1].c_x (stress_budget_similarity.json:alternatives)",
+    "database_budget_closure.json:scheme_sets[1].expression"
+   ]
+  },
+  "nTbTwoRadRes": {
+   "value": [
+    0.3626715010457185,
+    3.602601514029448
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.36--3.60",
+   "note": "Table II, row 'quad grid C' (Re_tau = 180): range of the residual of the <u theta> budget over its removal, 5 <= y+ <= 30, per cent",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[1].scalar_residual_range_5_30"
+   ]
+  },
+  "nTbTwoRadRe": {
+   "value": 180.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     0
+    ]
+   },
+   "text": "180",
+   "note": "Table II, row 'quad grid C' (Re_tau = 180): friction Reynolds number",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[1].re"
+   ]
+  },
+  "nTbTwoRaeCxA": {
+   "value": 2.3231401553873257,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.32",
+   "note": "Table II, row 'present' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 5",
+   "sources": [
+    "kasagi_database.json:tables.c_x.present[0:5]"
+   ]
+  },
+  "nTbTwoRaeCxB": {
+   "value": 2.258101801421989,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.26",
+   "note": "Table II, row 'present' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 10",
+   "sources": [
+    "kasagi_database.json:tables.c_x.present[0:5]"
+   ]
+  },
+  "nTbTwoRaeCxC": {
+   "value": 2.2302087490200995,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.23",
+   "note": "Table II, row 'present' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 15",
+   "sources": [
+    "kasagi_database.json:tables.c_x.present[0:5]"
+   ]
+  },
+  "nTbTwoRaeCxD": {
+   "value": 2.233419465321174,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.23",
+   "note": "Table II, row 'present' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 20",
+   "sources": [
+    "kasagi_database.json:tables.c_x.present[0:5]"
+   ]
+  },
+  "nTbTwoRaeCxE": {
+   "value": 2.285636299421491,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.29",
+   "note": "Table II, row 'present' (Re_tau = 180): c_x = r_x<uu>/eps at y+ = 30",
+   "sources": [
+    "kasagi_database.json:tables.c_x.present[0:5]"
+   ]
+  },
+  "nTbTwoRaeExpr": {
+   "value": [
+    2.265075399950166,
+    2.4275039563530885
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.27--2.43",
+   "note": "Table II, row 'present' (Re_tau = 180): range of the rate from the <uu> budget, in eps/<uu>, at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.s_x2.present[0:5]"
+   ]
+  },
+  "nTbTwoRaeRatio": {
+   "value": [
+    0.9410651537653885,
+    1.0256348002536415
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.94--1.03",
+   "note": "Table II, row 'present' (Re_tau = 180): range of the measured rate over the rate from the <uu> budget at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.c_x.present[0:5]",
+    "kasagi_database.json:tables.s_x2.present[0:5]"
+   ]
+  },
+  "nTbTwoRaeRes": {
+   "value": [
+    0.45985191659843977,
+    1.0706575363923683
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.46--1.07",
+   "note": "Table II, row 'present' (Re_tau = 180): range of the residual of the <u theta> budget over its removal, 5 <= y+ <= 30, per cent",
+   "sources": [
+    "database_budget_closure.json:databases.present.range_5_30"
+   ]
+  },
+  "nTbTwoRaeRe": {
+   "value": 180.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     0
+    ]
+   },
+   "text": "180",
+   "note": "Table II, row 'present' (Re_tau = 180): friction Reynolds number",
+   "sources": [
+    "kasagi_database.json:databases.present.re"
+   ]
+  },
+  "nTbTwoRaeEps": {
+   "value": 180,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "180",
+   "note": "Table II, row 'present' (Re_tau = 180): Reynolds number of the Lee & Moser (2015) database whose eps it uses",
+   "sources": [
+    "kasagi_database.json:databases.present.eps_source"
+   ]
+  },
+  "nTbTwoRaeBud": {
+   "value": 180,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "180",
+   "note": "Table II, row 'present' (Re_tau = 180): Reynolds number of the Lee & Moser (2015) database whose bud it uses",
+   "sources": [
+    "kasagi_database.json:databases.present.budget_source"
+   ]
+  },
+  "nTbTwoRafCxA": {
+   "value": 2.28212142044178,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.28",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 5",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K395[0:5]"
+   ]
+  },
+  "nTbTwoRafCxB": {
+   "value": 2.16685494000747,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.17",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 10",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K395[0:5]"
+   ]
+  },
+  "nTbTwoRafCxC": {
+   "value": 2.1977304047173343,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.20",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 15",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K395[0:5]"
+   ]
+  },
+  "nTbTwoRafCxD": {
+   "value": 2.2624158513179844,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.26",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 20",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K395[0:5]"
+   ]
+  },
+  "nTbTwoRafCxE": {
+   "value": 2.4081686154579103,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.41",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 30",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K395[0:5]"
+   ]
+  },
+  "nTbTwoRafExpr": {
+   "value": [
+    2.2390432825080264,
+    2.4144182030217713
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.24--2.41",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 395): range of the rate from the <uu> budget, in eps/<uu>, at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.s_x2.K395[0:5]"
+   ]
+  },
+  "nTbTwoRafRatio": {
+   "value": [
+    0.9378544119803235,
+    1.0192395288962437
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.94--1.02",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 395): range of the measured rate over the rate from the <uu> budget at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K395[0:5]",
+    "kasagi_database.json:tables.s_x2.K395[0:5]"
+   ]
+  },
+  "nTbTwoRafRes": {
+   "value": [
+    0.7840483773529366,
+    2.2897138783240876
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.78--2.29",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 395): range of the residual of the <u theta> budget over its removal, 5 <= y+ <= 30, per cent",
+   "sources": [
+    "database_budget_closure.json:databases.K395.range_5_30"
+   ]
+  },
+  "nTbTwoRafRe": {
+   "value": 395.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     0
+    ]
+   },
+   "text": "395",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 395): friction Reynolds number",
+   "sources": [
+    "kasagi_database.json:databases.K395.re"
+   ]
+  },
+  "nTbTwoRagCxA": {
+   "value": 2.2371967305973888,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.24",
+   "note": "Table II, row 'quad grid A' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 5",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[3].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRagCxB": {
+   "value": 2.1507951445507634,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.15",
+   "note": "Table II, row 'quad grid A' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 10",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[3].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRagCxC": {
+   "value": 2.187386342694903,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.19",
+   "note": "Table II, row 'quad grid A' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 15",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[3].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRagCxD": {
+   "value": 2.2484489844474544,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.25",
+   "note": "Table II, row 'quad grid A' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 20",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[3].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRagCxE": {
+   "value": 2.364645544998625,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.36",
+   "note": "Table II, row 'quad grid A' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 30",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[3].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRagExpr": {
+   "value": [
+    2.2418402363479837,
+    2.3944335826806693
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.24--2.39",
+   "note": "Table II, row 'quad grid A' (Re_tau = 395): range of the rate from the <uu> budget, in eps/<uu>, at the five heights",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[3].expression"
+   ]
+  },
+  "nTbTwoRagRatio": {
+   "value": [
+    0.9303632811146829,
+    0.9979287079983187
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.93--1.00",
+   "note": "Table II, row 'quad grid A' (Re_tau = 395): range of the measured rate over the rate from the <uu> budget at the five heights",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[3].c_x (stress_budget_similarity.json:alternatives)",
+    "database_budget_closure.json:scheme_sets[3].expression"
+   ]
+  },
+  "nTbTwoRagRes": {
+   "value": [
+    0.31860375305620237,
+    3.4603443444845845
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.32--3.46",
+   "note": "Table II, row 'quad grid A' (Re_tau = 395): range of the residual of the <u theta> budget over its removal, 5 <= y+ <= 30, per cent",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[3].scalar_residual_range_5_30"
+   ]
+  },
+  "nTbTwoRagRe": {
+   "value": 395.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     0
+    ]
+   },
+   "text": "395",
+   "note": "Table II, row 'quad grid A' (Re_tau = 395): friction Reynolds number",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[3].re"
+   ]
+  },
+  "nTbTwoRahCxA": {
+   "value": 2.246097767060476,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.25",
+   "note": "Table II, row 'quad grid C' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 5",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[4].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRahCxB": {
+   "value": 2.1420723587904877,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.14",
+   "note": "Table II, row 'quad grid C' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 10",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[4].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRahCxC": {
+   "value": 2.17175245844454,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.17",
+   "note": "Table II, row 'quad grid C' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 15",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[4].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRahCxD": {
+   "value": 2.228321656235423,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.23",
+   "note": "Table II, row 'quad grid C' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 20",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[4].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRahCxE": {
+   "value": 2.340958045502135,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.34",
+   "note": "Table II, row 'quad grid C' (Re_tau = 395): c_x = r_x<uu>/eps at y+ = 30",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[4].c_x (stress_budget_similarity.json:alternatives)"
+   ]
+  },
+  "nTbTwoRahExpr": {
+   "value": [
+    2.2344589925525336,
+    2.4103965321655165
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.23--2.41",
+   "note": "Table II, row 'quad grid C' (Re_tau = 395): range of the rate from the <uu> budget, in eps/<uu>, at the five heights",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[4].expression"
+   ]
+  },
+  "nTbTwoRahRatio": {
+   "value": [
+    0.9285159470865622,
+    1.0052087662144324
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.93--1.01",
+   "note": "Table II, row 'quad grid C' (Re_tau = 395): range of the measured rate over the rate from the <uu> budget at the five heights",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[4].c_x (stress_budget_similarity.json:alternatives)",
+    "database_budget_closure.json:scheme_sets[4].expression"
+   ]
+  },
+  "nTbTwoRahRes": {
+   "value": [
+    0.614170767424606,
+    4.919722802991592
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.61--4.92",
+   "note": "Table II, row 'quad grid C' (Re_tau = 395): range of the residual of the <u theta> budget over its removal, 5 <= y+ <= 30, per cent",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[4].scalar_residual_range_5_30"
+   ]
+  },
+  "nTbTwoRahRe": {
+   "value": 395.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     0
+    ]
+   },
+   "text": "395",
+   "note": "Table II, row 'quad grid C' (Re_tau = 395): friction Reynolds number",
+   "sources": [
+    "database_budget_closure.json:scheme_sets[4].re"
+   ]
+  },
+  "nTbTwoRaiCxA": {
+   "value": 2.226059874701402,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.23",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 497): c_x = r_x<uu>/eps at y+ = 5",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H500[0:5]"
+   ]
+  },
+  "nTbTwoRaiCxB": {
+   "value": 2.161997039764815,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.16",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 497): c_x = r_x<uu>/eps at y+ = 10",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H500[0:5]"
+   ]
+  },
+  "nTbTwoRaiCxC": {
+   "value": 2.195333005619036,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.20",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 497): c_x = r_x<uu>/eps at y+ = 15",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H500[0:5]"
+   ]
+  },
+  "nTbTwoRaiCxD": {
+   "value": 2.2507808490261927,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.25",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 497): c_x = r_x<uu>/eps at y+ = 20",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H500[0:5]"
+   ]
+  },
+  "nTbTwoRaiCxE": {
+   "value": 2.366247695342835,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.37",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 497): c_x = r_x<uu>/eps at y+ = 30",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H500[0:5]"
+   ]
+  },
+  "nTbTwoRaiExpr": {
+   "value": [
+    2.2214251459156773,
+    2.4050379667534596
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.22--2.41",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 497): range of the rate from the <uu> budget, in eps/<uu>, at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.s_x2.H500[0:5]"
+   ]
+  },
+  "nTbTwoRaiRatio": {
+   "value": [
+    0.9357106991398343,
+    1.0020863763040795
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.94--1.00",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 497): range of the measured rate over the rate from the <uu> budget at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H500[0:5]",
+    "kasagi_database.json:tables.s_x2.H500[0:5]"
+   ]
+  },
+  "nTbTwoRaiRes": {
+   "value": [
+    0.23160837997924458,
+    3.4186062662610506
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.23--3.42",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 497): range of the residual of the <u theta> budget over its removal, 5 <= y+ <= 30, per cent",
+   "sources": [
+    "database_budget_closure.json:databases.H500.range_5_30"
+   ]
+  },
+  "nTbTwoRaiRe": {
+   "value": 497.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     0
+    ]
+   },
+   "text": "497",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 497): friction Reynolds number",
+   "sources": [
+    "kasagi_database.json:databases.H500.re"
+   ]
+  },
+  "nTbTwoRaiEps": {
+   "value": 550,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "550",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 497): Reynolds number of the Lee & Moser (2015) database whose eps it uses",
+   "sources": [
+    "kasagi_database.json:databases.H500.eps_source"
+   ]
+  },
+  "nTbTwoRaiBud": {
+   "value": 550,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "550",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 497): Reynolds number of the Lee & Moser (2015) database whose bud it uses",
+   "sources": [
+    "kasagi_database.json:databases.H500.budget_source"
+   ]
+  },
+  "nTbTwoRajCxA": {
+   "value": 2.2413765906457472,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.24",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 640): c_x = r_x<uu>/eps at y+ = 5",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K640[0:5]"
+   ]
+  },
+  "nTbTwoRajCxB": {
+   "value": 2.1503698224402448,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.15",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 640): c_x = r_x<uu>/eps at y+ = 10",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K640[0:5]"
+   ]
+  },
+  "nTbTwoRajCxC": {
+   "value": 2.1827887267351733,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.18",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 640): c_x = r_x<uu>/eps at y+ = 15",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K640[0:5]"
+   ]
+  },
+  "nTbTwoRajCxD": {
+   "value": 2.2394503049525754,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.24",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 640): c_x = r_x<uu>/eps at y+ = 20",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K640[0:5]"
+   ]
+  },
+  "nTbTwoRajCxE": {
+   "value": 2.3551311337992673,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.36",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 640): c_x = r_x<uu>/eps at y+ = 30",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K640[0:5]"
+   ]
+  },
+  "nTbTwoRajExpr": {
+   "value": [
+    2.2202439511993366,
+    2.4080589957716283
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.22--2.41",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 640): range of the rate from the <uu> budget, in eps/<uu>, at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.s_x2.K640[0:5]"
+   ]
+  },
+  "nTbTwoRajRatio": {
+   "value": [
+    0.9331229485764958,
+    1.0095181610268527
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.93--1.01",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 640): range of the measured rate over the rate from the <uu> budget at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.c_x.K640[0:5]",
+    "kasagi_database.json:tables.s_x2.K640[0:5]"
+   ]
+  },
+  "nTbTwoRajRes": {
+   "value": [
+    0.3518662382902402,
+    3.4066029231258668
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.35--3.41",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 640): range of the residual of the <u theta> budget over its removal, 5 <= y+ <= 30, per cent",
+   "sources": [
+    "database_budget_closure.json:databases.K640.range_5_30"
+   ]
+  },
+  "nTbTwoRajRe": {
+   "value": 640.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     0
+    ]
+   },
+   "text": "640",
+   "note": "Table II, row 'Kawamura et al.' (Re_tau = 640): friction Reynolds number",
+   "sources": [
+    "kasagi_database.json:databases.K640.re"
+   ]
+  },
+  "nTbTwoRakCxA": {
+   "value": 2.246829297567231,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.25",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1016): c_x = r_x<uu>/eps at y+ = 5",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H1000[0:5]"
+   ]
+  },
+  "nTbTwoRakCxB": {
+   "value": 2.1891832853007864,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.19",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1016): c_x = r_x<uu>/eps at y+ = 10",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H1000[0:5]"
+   ]
+  },
+  "nTbTwoRakCxC": {
+   "value": 2.2260608855677835,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.23",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1016): c_x = r_x<uu>/eps at y+ = 15",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H1000[0:5]"
+   ]
+  },
+  "nTbTwoRakCxD": {
+   "value": 2.282804629104965,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.28",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1016): c_x = r_x<uu>/eps at y+ = 20",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H1000[0:5]"
+   ]
+  },
+  "nTbTwoRakCxE": {
+   "value": 2.4013190860413856,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.40",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1016): c_x = r_x<uu>/eps at y+ = 30",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H1000[0:5]"
+   ]
+  },
+  "nTbTwoRakExpr": {
+   "value": [
+    2.208750635053335,
+    2.4003486789730055
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.21--2.40",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1016): range of the rate from the <uu> budget, in eps/<uu>, at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.s_x2.H1000[0:5]"
+   ]
+  },
+  "nTbTwoRakRatio": {
+   "value": [
+    0.9482970037509924,
+    1.0172399101598792
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.95--1.02",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1016): range of the measured rate over the rate from the <uu> budget at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H1000[0:5]",
+    "kasagi_database.json:tables.s_x2.H1000[0:5]"
+   ]
+  },
+  "nTbTwoRakRes": {
+   "value": [
+    0.07014487658373537,
+    1.181838965280659
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.07--1.18",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1016): range of the residual of the <u theta> budget over its removal, 5 <= y+ <= 30, per cent",
+   "sources": [
+    "database_budget_closure.json:databases.H1000.range_5_30"
+   ]
+  },
+  "nTbTwoRakRe": {
+   "value": 1016.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     0
+    ]
+   },
+   "text": "1016",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1016): friction Reynolds number",
+   "sources": [
+    "kasagi_database.json:databases.H1000.re"
+   ]
+  },
+  "nTbTwoRakEps": {
+   "value": 1000,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "1000",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1016): Reynolds number of the Lee & Moser (2015) database whose eps it uses",
+   "sources": [
+    "kasagi_database.json:databases.H1000.eps_source"
+   ]
+  },
+  "nTbTwoRakBud": {
+   "value": 1000,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "1000",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1016): Reynolds number of the Lee & Moser (2015) database whose bud it uses",
+   "sources": [
+    "kasagi_database.json:databases.H1000.budget_source"
+   ]
+  },
+  "nTbTwoRalCxA": {
+   "value": 2.2231967764973715,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.22",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1981): c_x = r_x<uu>/eps at y+ = 5",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H2000[0:5]"
+   ]
+  },
+  "nTbTwoRalCxB": {
+   "value": 2.183658279010957,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.18",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1981): c_x = r_x<uu>/eps at y+ = 10",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H2000[0:5]"
+   ]
+  },
+  "nTbTwoRalCxC": {
+   "value": 2.228222151928169,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.23",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1981): c_x = r_x<uu>/eps at y+ = 15",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H2000[0:5]"
+   ]
+  },
+  "nTbTwoRalCxD": {
+   "value": 2.2884054161311322,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.29",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1981): c_x = r_x<uu>/eps at y+ = 20",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H2000[0:5]"
+   ]
+  },
+  "nTbTwoRalCxE": {
+   "value": 2.4068700530153704,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.41",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1981): c_x = r_x<uu>/eps at y+ = 30",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H2000[0:5]"
+   ]
+  },
+  "nTbTwoRalExpr": {
+   "value": [
+    2.197414504632841,
+    2.394814038390165
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.20--2.39",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1981): range of the rate from the <uu> budget, in eps/<uu>, at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.s_x2.H2000[0:5]"
+   ]
+  },
+  "nTbTwoRalRatio": {
+   "value": [
+    0.9494816414467878,
+    1.011733003404762
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.95--1.01",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1981): range of the measured rate over the rate from the <uu> budget at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H2000[0:5]",
+    "kasagi_database.json:tables.s_x2.H2000[0:5]"
+   ]
+  },
+  "nTbTwoRalRes": {
+   "value": [
+    0.05713838754104428,
+    0.6684564917264727
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.06--0.67",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1981): range of the residual of the <u theta> budget over its removal, 5 <= y+ <= 30, per cent",
+   "sources": [
+    "database_budget_closure.json:databases.H2000.range_5_30"
+   ]
+  },
+  "nTbTwoRalRe": {
+   "value": 1981.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     0
+    ]
+   },
+   "text": "1981",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1981): friction Reynolds number",
+   "sources": [
+    "kasagi_database.json:databases.H2000.re"
+   ]
+  },
+  "nTbTwoRalEps": {
+   "value": 2000,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "2000",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1981): Reynolds number of the Lee & Moser (2015) database whose eps it uses",
+   "sources": [
+    "kasagi_database.json:databases.H2000.eps_source"
+   ]
+  },
+  "nTbTwoRalBud": {
+   "value": 2000,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "2000",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 1981): Reynolds number of the Lee & Moser (2015) database whose bud it uses",
+   "sources": [
+    "kasagi_database.json:databases.H2000.budget_source"
+   ]
+  },
+  "nTbTwoRamCxA": {
+   "value": 2.223961178900685,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.22",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 5043): c_x = r_x<uu>/eps at y+ = 5",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H5000[0:5]"
+   ]
+  },
+  "nTbTwoRamCxB": {
+   "value": 2.1835341662769228,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.18",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 5043): c_x = r_x<uu>/eps at y+ = 10",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H5000[0:5]"
+   ]
+  },
+  "nTbTwoRamCxC": {
+   "value": 2.228801206064938,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.23",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 5043): c_x = r_x<uu>/eps at y+ = 15",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H5000[0:5]"
+   ]
+  },
+  "nTbTwoRamCxD": {
+   "value": 2.286978283744949,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.29",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 5043): c_x = r_x<uu>/eps at y+ = 20",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H5000[0:5]"
+   ]
+  },
+  "nTbTwoRamCxE": {
+   "value": 2.398221482120112,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.40",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 5043): c_x = r_x<uu>/eps at y+ = 30",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H5000[0:5]"
+   ]
+  },
+  "nTbTwoRamExpr": {
+   "value": [
+    2.1850338788578534,
+    2.389204528931492
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.19--2.39",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 5043): range of the rate from the <uu> budget, in eps/<uu>, at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.s_x2.H5000[0:5]"
+   ]
+  },
+  "nTbTwoRamRatio": {
+   "value": [
+    0.9511401072386095,
+    1.0178154217284627
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.95--1.02",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 5043): range of the measured rate over the rate from the <uu> budget at the five heights",
+   "sources": [
+    "kasagi_database.json:tables.c_x.H5000[0:5]",
+    "kasagi_database.json:tables.s_x2.H5000[0:5]"
+   ]
+  },
+  "nTbTwoRamRes": {
+   "value": [
+    0.0008618906433151761,
+    0.05889937849132899
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.00--0.06",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 5043): range of the residual of the <u theta> budget over its removal, 5 <= y+ <= 30, per cent",
+   "sources": [
+    "database_budget_closure.json:databases.H5000.range_5_30"
+   ]
+  },
+  "nTbTwoRamRe": {
+   "value": 5043.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     0
+    ]
+   },
+   "text": "5043",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 5043): friction Reynolds number",
+   "sources": [
+    "kasagi_database.json:databases.H5000.re"
+   ]
+  },
+  "nTbTwoRamEps": {
+   "value": 5200,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "5200",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 5043): Reynolds number of the Lee & Moser (2015) database whose eps it uses",
+   "sources": [
+    "kasagi_database.json:databases.H5000.eps_source"
+   ]
+  },
+  "nTbTwoRamBud": {
+   "value": 5200,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "5200",
+   "note": "Table II, row \"Alc'antara-'Avila et al.\" (Re_tau = 5043): Reynolds number of the Lee & Moser (2015) database whose bud it uses",
+   "sources": [
+    "kasagi_database.json:databases.H5000.budget_source"
+   ]
+  },
+  "nTbTwoAllCx": {
+   "value": [
+    2.144197627860503,
+    2.4081686154579103
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.14--2.41",
+   "note": "Table II, row All nine: range of c_x over the nine primary databases at the five heights",
+   "sources": [
+    "kasagi_database.json:summary.c_x_buffer_nine"
+   ]
+  },
+  "nTbTwoAllRatio": {
+   "value": [
+    0.9181305439765809,
+    1.03948893537768
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.92--1.04",
+   "note": "Table II, row All nine: range of the measured rate over the rate from the <uu> budget, nine primary databases",
+   "sources": [
+    "kasagi_database.json:summary.measured_over_expression_buffer_nine"
+   ]
+  },
+  "nTbTwoAllRes": {
+   "value": [
+    0.0008618906433151761,
+    3.4186062662610506
+   ],
+   "fmt": {
+    "kind": "rng_f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.00--3.42",
+   "note": "Table II, row All nine: range of the residual of the <u theta> budget over its removal, per cent, nine primary rows",
+   "sources": [
+    "database_budget_closure.json:databases.*.range_5_30"
+   ]
+  }
+ }
+}

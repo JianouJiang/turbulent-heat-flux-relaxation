@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download the public DNS statistics that this repository reads, and verify them.
 
-    python3 -I data/fetch_public_data.py                    all four databases (63 files, about 8 MB)
+    python3 -I data/fetch_public_data.py                    all six databases (68 files, about 8 MB)
     python3 -I data/fetch_public_data.py lee_moser hoyas    only the named databases
     python3 -I data/fetch_public_data.py --check            verify what is already on disk, download nothing
     python3 -I data/fetch_public_data.py --list             print the files, their addresses and checksums
@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = 'Mozilla/5.0 (compatible; public-dns-statistics-fetch/1.0; Python-urllib)'
-ATTEMPTS = 3
+TRIALS = 3
 
 DATABASES = {
     'kawamura': dict(
@@ -124,6 +124,7 @@ DATABASES = {
         terms='The header of every file names the article below as its reference.',
         cite=['M. Lee & R. D. Moser (2015), J. Fluid Mech. 774, 395-415.'],
         files={
+            'LM_Channel_0180_mean_prof.dat': 'a020248f04de754fa85ec6e22a94e0e57cfcb920fede39147dcb8aee420f2a65',
             'LM_Channel_0180_RSTE_k_prof.dat': '51fed05b3d0c3d2e42d91144dcc68836f5dc0f6fa1a6a5993f41db96429122e1',
             'LM_Channel_0180_RSTE_uu_prof.dat': '3149546d43c1e48aca4732b41e1ffcc6f1a336dcb89975d401b975cf0ec78c21',
             'LM_Channel_0180_RSTE_uv_prof.dat': '94005b594928bf1b2ccfde631a12ef888a82d38c2ae23e414299175fba56773c',
@@ -144,6 +145,33 @@ DATABASES = {
             'LM_Channel_5200_RSTE_uu_prof.dat': '24187f54c06371658ef65364938a83b868a8b5ad65d4c4dbd896a5ef424a56a5',
             'LM_Channel_5200_RSTE_uv_prof.dat': 'abb1db0b32f51ce5659ad4f747650605d025151d7e55bd20c2cffaa18922da08',
             'LM_Channel_5200_vel_fluc_prof.dat': 'bafc4ee4ec4c37e268ece0a81162f9fa2e934e980cd2710629bb42b8218ae227',
+        }),
+    'kasagi': dict(
+        title='University of Tokyo (Kasagi laboratory, THTLAB): turbulent channel flow with heat transfer, '
+              'Re_tau = 150, Pr = 0.71',
+        page='https://thtlab.jp/DNS/dns_database.html',
+        base='https://thtlab.jp/DNS/',
+        folder='kasagi_thtlab',
+        terms='"All rights are reserved by the computors of each data base. No part of the data described herein may '
+              'be represented or otherwise used in any form without fully referring to this data base and the '
+              'literature cited at the end of the data base." (every file)',
+        cite=['N. Kasagi, Y. Tomita & A. Kuroda (1992), ASME J. Heat Transfer 114, 598-606.',
+              'A. Kuroda, N. Kasagi & M. Hirata (1990), in Proc. Int. Symp. on Computational Fluid Dynamics, '
+              'pp. 1174-1179.'],
+        files={
+            'CH122_PG.WL1': '71907ec539d38ebfefe6f950e9e69c391259f39da20ec5d04f99ee5f7b5c8dc4',
+            'CH12__PG.WL1': 'dc0671746a9e4da24fb20af01038d78a35b36ba0762aef5728fe2fb75d4a6917',
+        }),
+    'moser_kim_mansour': dict(
+        title='University of Texas at Austin: turbulent channel flow of Moser, Kim & Mansour, Re_tau = 395',
+        page='https://turbulence.oden.utexas.edu/data/MKM/chan395/',
+        base='https://turbulence.oden.utexas.edu/data/MKM/chan395/profiles/',
+        folder='moser_kim_mansour_1999',
+        terms='The header of every file names the article below as its reference.',
+        cite=['R. D. Moser, J. Kim & N. N. Mansour (1999), Phys. Fluids 11, 943-945.'],
+        files={
+            'chan395.means': '211c6b8149cc7ef5cd20323716b47a45dd98cca55486a9554acfd4a7975d737a',
+            'chan395.reystress': '2344d3862b269a35450d2efe7139f3c7ed0a94362c19395dd79937718c0e2c15',
         }),
 }
 
@@ -170,13 +198,13 @@ def sha256_of(path):
 def _download(url):
     request = urllib.request.Request(url, headers={'User-Agent': CLIENT})
     last = None
-    for attempt in range(ATTEMPTS):
+    for trial in range(TRIALS):
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
                 return response.read()
         except (urllib.error.URLError, OSError) as error:        # includes HTTP errors and timeouts
             last = error
-            time.sleep(2.0 * (attempt + 1))
+            time.sleep(2.0 * (trial + 1))
     raise FetchError(f'could not download {url}: {last}')
 
 

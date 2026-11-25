@@ -1,0 +1,1061 @@
+{
+ "script": "src/tables/tab4_closures.py",
+ "rows": [
+  {
+   "kind": "uniform",
+   "run": "long_waves",
+   "case": null,
+   "label": "uniform heating",
+   "Re_tau": 180,
+   "wavelength_plus": null,
+   "closures": {
+    "QUAD": {
+     "amplitude": 0.9848297434923107,
+     "phase": null,
+     "error": 0.14046031158032235,
+     "key": "quadratic_form.json:runs.long_waves.uniform_control.QUAD"
+    },
+    "REL-CONST": {
+     "amplitude": 1.044168783340061,
+     "phase": null,
+     "error": 0.05468626925124792,
+     "key": "quadratic_form.json:runs.long_waves.uniform_control.REL-CONST"
+    },
+    "REL-CONV": {
+     "amplitude": 1.096371105103835,
+     "phase": null,
+     "error": 0.11422888746403972,
+     "key": "quadratic_form.json:runs.long_waves.uniform_control.REL-CONV"
+    },
+    "ALG": {
+     "amplitude": 1.096371105103835,
+     "phase": null,
+     "error": 0.11422888746403972,
+     "key": "quadratic_form.json:runs.long_waves.uniform_control.ALG"
+    }
+   }
+  },
+  {
+   "kind": "uniform",
+   "run": "re_tau_395",
+   "case": null,
+   "label": "uniform heating",
+   "Re_tau": 395,
+   "wavelength_plus": null,
+   "closures": {
+    "QUAD": {
+     "amplitude": 0.984107722172916,
+     "phase": null,
+     "error": 0.11704194812980333,
+     "key": "quadratic_form.json:runs.re_tau_395.uniform_control.QUAD"
+    },
+    "REL-CONST": {
+     "amplitude": 1.0800266202287248,
+     "phase": null,
+     "error": 0.09102905492943976,
+     "key": "quadratic_form.json:runs.re_tau_395.uniform_control.REL-CONST"
+    },
+    "REL-CONV": {
+     "amplitude": 1.0927494274593024,
+     "phase": null,
+     "error": 0.10728522067394601,
+     "key": "quadratic_form.json:runs.re_tau_395.uniform_control.REL-CONV"
+    },
+    "ALG": {
+     "amplitude": 1.0927494274593024,
+     "phase": null,
+     "error": 0.10728522067394601,
+     "key": "quadratic_form.json:runs.re_tau_395.uniform_control.ALG"
+    }
+   }
+  },
+  {
+   "kind": "case",
+   "run": "long_waves",
+   "case": "dev1_k0p0625",
+   "label": "prescribed profile $m = 1$, $kh = 0.0625$",
+   "Re_tau": 180,
+   "wavelength_plus": 18095.57368467721,
+   "closures": {
+    "QUAD": {
+     "amplitude": 0.9711025908954296,
+     "phase": 12.92568468558751,
+     "error": 0.2642231374898433,
+     "key": "quadratic_form.json:runs.long_waves.cases.dev1_k0p0625.(amp_x, phase_x, x)"
+    },
+    "REL-CONST": {
+     "amplitude": 1.0958812913888554,
+     "phase": 2.9477858583885217,
+     "error": 0.11569981574715908,
+     "key": "prediction_scores_long_waves.json:cases.dev1_k0p0625.REL-CONST|(amplitude_x, phase_x, error_x)"
+    },
+    "REL-CONV": {
+     "amplitude": 1.100669935645801,
+     "phase": 3.8188909020624404,
+     "error": 0.17681998305659086,
+     "key": "prediction_scores_long_waves.json:cases.dev1_k0p0625.REL-CONV|(amplitude_x, phase_x, error_x)"
+    },
+    "ALG": {
+     "amplitude": 1.11403191716355,
+     "phase": 13.443810673274962,
+     "error": 0.300861688459869,
+     "key": "prediction_scores_long_waves.json:cases.dev1_k0p0625.ALG|(amplitude_x, phase_x, error_x)"
+    }
+   }
+  },
+  {
+   "kind": "case",
+   "run": "re_tau_395",
+   "case": "dev1_k4",
+   "label": "prescribed profile $m = 1$, $kh = 4$",
+   "Re_tau": 395,
+   "wavelength_plus": 620.4645490839841,
+   "closures": {
+    "QUAD": {
+     "amplitude": 6.0705995874146375,
+     "phase": 74.80366695492093,
+     "error": 5.9010393169871715,
+     "key": "quadratic_form.json:runs.re_tau_395.cases.dev1_k4.(amp_x, phase_x, x)"
+    },
+    "REL-CONST": {
+     "amplitude": 1.0197809452159772,
+     "phase": -8.512095624889486,
+     "error": 0.15711908909453168,
+     "key": "prediction_scores_re_tau_395.json:cases.dev1_k4.REL-CONST|(amplitude_x, phase_x, error_x)"
+    },
+    "REL-CONV": {
+     "amplitude": 1.0325592212768058,
+     "phase": -8.430734479043783,
+     "error": 0.16746015451345364,
+     "key": "prediction_scores_re_tau_395.json:cases.dev1_k4.REL-CONV|(amplitude_x, phase_x, error_x)"
+    },
+    "ALG": {
+     "amplitude": 6.081932444313566,
+     "phase": 79.48583814437497,
+     "error": 5.9826453599616665,
+     "key": "prediction_scores_re_tau_395.json:cases.dev1_k4.ALG|(amplitude_x, phase_x, error_x)"
+    }
+   }
+  },
+  {
+   "kind": "case",
+   "run": "re_tau_395",
+   "case": "wall_dev_k13",
+   "label": "heated wall, $kh = 13$",
+   "Re_tau": 395,
+   "wavelength_plus": 190.91216894891818,
+   "closures": {
+    "QUAD": {
+     "amplitude": 5.744552715135288,
+     "phase": 47.77655061322588,
+     "error": 5.1316527541552,
+     "key": "quadratic_form.json:runs.re_tau_395.cases.wall_dev_k13.(amp_x, phase_x, x)"
+    },
+    "REL-CONST": {
+     "amplitude": 0.8139886753585962,
+     "phase": -4.8493454574655,
+     "error": 0.2014522319159323,
+     "key": "prediction_scores_re_tau_395.json:cases.wall_dev_k13.REL-CONST|(amplitude_x, phase_x, error_x)"
+    },
+    "REL-CONV": {
+     "amplitude": 0.8477208521827725,
+     "phase": -4.509796515419688,
+     "error": 0.17113341440664365,
+     "key": "prediction_scores_re_tau_395.json:cases.wall_dev_k13.REL-CONV|(amplitude_x, phase_x, error_x)"
+    },
+    "ALG": {
+     "amplitude": 2.286331588568844,
+     "phase": 53.563349958163705,
+     "error": 1.9799624445854294,
+     "key": "prediction_scores_re_tau_395.json:cases.wall_dev_k13.ALG|(amplitude_x, phase_x, error_x)"
+    }
+   }
+  }
+ ],
+ "cells": {
+  "nTbFourCCKh": {
+   "value": 0.0625,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "0.0625",
+   "note": "Table IV, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): heating wavenumber kh",
+   "sources": [
+    "prediction_scores_long_waves.json:cases.dev1_k0p0625.kh"
+   ]
+  },
+  "nTbFourCCM": {
+   "value": 1,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "1",
+   "note": "Table IV, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): profile number m",
+   "sources": [
+    "design_values.json:values.profile_numbers"
+   ]
+  },
+  "nTbFourCDKh": {
+   "value": 4.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "4",
+   "note": "Table IV, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): heating wavenumber kh",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.dev1_k4.kh"
+   ]
+  },
+  "nTbFourCDM": {
+   "value": 1,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "1",
+   "note": "Table IV, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): profile number m",
+   "sources": [
+    "design_values.json:values.profile_numbers"
+   ]
+  },
+  "nTbFourCEKh": {
+   "value": 13.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "13",
+   "note": "Table IV, column group 5 (heated wall, kh = 13, re_tau_395): heating wavenumber kh",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.wall_dev_k13.kh"
+   ]
+  },
+  "nTbFourCARe": {
+   "value": 180.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "180",
+   "note": "Table IV, column group 1 (uniform heating, long_waves): friction Reynolds number",
+   "sources": [
+    "tab1_simulations.json:rows.3.Re_tau"
+   ]
+  },
+  "nTbFourCBRe": {
+   "value": 395.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "395",
+   "note": "Table IV, column group 2 (uniform heating, re_tau_395): friction Reynolds number",
+   "sources": [
+    "tab1_simulations.json:rows.7.Re_tau"
+   ]
+  },
+  "nTbFourCCRe": {
+   "value": 180.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "180",
+   "note": "Table IV, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): friction Reynolds number",
+   "sources": [
+    "tab1_simulations.json:rows.3.Re_tau"
+   ]
+  },
+  "nTbFourCCLam": {
+   "value": 18095.57368467721,
+   "fmt": {
+    "kind": "big",
+    "args": []
+   },
+   "text": "18\\,096",
+   "note": "Table IV, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): wavelength lambda+ = 2 pi Re_tau/kh",
+   "sources": [
+    "quadratic_form.json:runs.long_waves.cases.dev1_k0p0625.wavelength_plus"
+   ]
+  },
+  "nTbFourCDRe": {
+   "value": 395.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "395",
+   "note": "Table IV, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): friction Reynolds number",
+   "sources": [
+    "tab1_simulations.json:rows.7.Re_tau"
+   ]
+  },
+  "nTbFourCDLam": {
+   "value": 620.4645490839841,
+   "fmt": {
+    "kind": "big",
+    "args": []
+   },
+   "text": "620",
+   "note": "Table IV, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): wavelength lambda+ = 2 pi Re_tau/kh",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.cases.dev1_k4.wavelength_plus"
+   ]
+  },
+  "nTbFourCERe": {
+   "value": 395.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "395",
+   "note": "Table IV, column group 5 (heated wall, kh = 13, re_tau_395): friction Reynolds number",
+   "sources": [
+    "tab1_simulations.json:rows.7.Re_tau"
+   ]
+  },
+  "nTbFourCELam": {
+   "value": 190.91216894891818,
+   "fmt": {
+    "kind": "big",
+    "args": []
+   },
+   "text": "191",
+   "note": "Table IV, column group 5 (heated wall, kh = 13, re_tau_395): wavelength lambda+ = 2 pi Re_tau/kh",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.cases.wall_dev_k13.wavelength_plus"
+   ]
+  },
+  "nTbFourQuadCAAmp": {
+   "value": 0.9848297434923107,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.98",
+   "note": "Table IV, quadratic form, column group 1 (uniform heating, long_waves): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.long_waves.uniform_control.QUAD"
+   ]
+  },
+  "nTbFourQuadCAErr": {
+   "value": 0.14046031158032235,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.14",
+   "note": "Table IV, quadratic form, column group 1 (uniform heating, long_waves): relative profile error over the band, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.long_waves.uniform_control.QUAD"
+   ]
+  },
+  "nTbFourQuadCBAmp": {
+   "value": 0.984107722172916,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.98",
+   "note": "Table IV, quadratic form, column group 2 (uniform heating, re_tau_395): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.uniform_control.QUAD"
+   ]
+  },
+  "nTbFourQuadCBErr": {
+   "value": 0.11704194812980333,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.12",
+   "note": "Table IV, quadratic form, column group 2 (uniform heating, re_tau_395): relative profile error over the band, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.uniform_control.QUAD"
+   ]
+  },
+  "nTbFourQuadCCAmp": {
+   "value": 0.9711025908954296,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.97",
+   "note": "Table IV, quadratic form, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.long_waves.cases.dev1_k0p0625.(amp_x, phase_x, x)"
+   ]
+  },
+  "nTbFourQuadCCPhase": {
+   "value": 12.92568468558751,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+12.9",
+   "note": "Table IV, quadratic form, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): phase relative to the DNS, degrees (positive: the closure leads)",
+   "sources": [
+    "quadratic_form.json:runs.long_waves.cases.dev1_k0p0625.(amp_x, phase_x, x)"
+   ]
+  },
+  "nTbFourQuadCCErr": {
+   "value": 0.2642231374898433,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.26",
+   "note": "Table IV, quadratic form, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): relative profile error over the band, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.long_waves.cases.dev1_k0p0625.(amp_x, phase_x, x)"
+   ]
+  },
+  "nTbFourQuadCDAmp": {
+   "value": 6.0705995874146375,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "6.07",
+   "note": "Table IV, quadratic form, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.cases.dev1_k4.(amp_x, phase_x, x)"
+   ]
+  },
+  "nTbFourQuadCDPhase": {
+   "value": 74.80366695492093,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+74.8",
+   "note": "Table IV, quadratic form, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): phase relative to the DNS, degrees (positive: the closure leads)",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.cases.dev1_k4.(amp_x, phase_x, x)"
+   ]
+  },
+  "nTbFourQuadCDErr": {
+   "value": 5.9010393169871715,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "5.90",
+   "note": "Table IV, quadratic form, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): relative profile error over the band, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.cases.dev1_k4.(amp_x, phase_x, x)"
+   ]
+  },
+  "nTbFourQuadCEAmp": {
+   "value": 5.744552715135288,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "5.74",
+   "note": "Table IV, quadratic form, column group 5 (heated wall, kh = 13, re_tau_395): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.cases.wall_dev_k13.(amp_x, phase_x, x)"
+   ]
+  },
+  "nTbFourQuadCEPhase": {
+   "value": 47.77655061322588,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+47.8",
+   "note": "Table IV, quadratic form, column group 5 (heated wall, kh = 13, re_tau_395): phase relative to the DNS, degrees (positive: the closure leads)",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.cases.wall_dev_k13.(amp_x, phase_x, x)"
+   ]
+  },
+  "nTbFourQuadCEErr": {
+   "value": 5.1316527541552,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "5.13",
+   "note": "Table IV, quadratic form, column group 5 (heated wall, kh = 13, re_tau_395): relative profile error over the band, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.cases.wall_dev_k13.(amp_x, phase_x, x)"
+   ]
+  },
+  "nTbFourConstCAAmp": {
+   "value": 1.044168783340061,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.04",
+   "note": "Table IV, two rate constants, column group 1 (uniform heating, long_waves): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.long_waves.uniform_control.REL-CONST"
+   ]
+  },
+  "nTbFourConstCAErr": {
+   "value": 0.05468626925124792,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.05",
+   "note": "Table IV, two rate constants, column group 1 (uniform heating, long_waves): relative profile error over the band, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.long_waves.uniform_control.REL-CONST"
+   ]
+  },
+  "nTbFourConstCBAmp": {
+   "value": 1.0800266202287248,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.08",
+   "note": "Table IV, two rate constants, column group 2 (uniform heating, re_tau_395): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.uniform_control.REL-CONST"
+   ]
+  },
+  "nTbFourConstCBErr": {
+   "value": 0.09102905492943976,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.09",
+   "note": "Table IV, two rate constants, column group 2 (uniform heating, re_tau_395): relative profile error over the band, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.uniform_control.REL-CONST"
+   ]
+  },
+  "nTbFourConstCCAmp": {
+   "value": 1.0958812913888554,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.10",
+   "note": "Table IV, two rate constants, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "prediction_scores_long_waves.json:cases.dev1_k0p0625.REL-CONST|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConstCCPhase": {
+   "value": 2.9477858583885217,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+2.9",
+   "note": "Table IV, two rate constants, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): phase relative to the DNS, degrees (positive: the closure leads)",
+   "sources": [
+    "prediction_scores_long_waves.json:cases.dev1_k0p0625.REL-CONST|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConstCCErr": {
+   "value": 0.11569981574715908,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.12",
+   "note": "Table IV, two rate constants, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): relative profile error over the band, streamwise",
+   "sources": [
+    "prediction_scores_long_waves.json:cases.dev1_k0p0625.REL-CONST|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConstCDAmp": {
+   "value": 1.0197809452159772,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.02",
+   "note": "Table IV, two rate constants, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.dev1_k4.REL-CONST|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConstCDPhase": {
+   "value": -8.512095624889486,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-8.5",
+   "note": "Table IV, two rate constants, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): phase relative to the DNS, degrees (positive: the closure leads)",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.dev1_k4.REL-CONST|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConstCDErr": {
+   "value": 0.15711908909453168,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.16",
+   "note": "Table IV, two rate constants, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): relative profile error over the band, streamwise",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.dev1_k4.REL-CONST|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConstCEAmp": {
+   "value": 0.8139886753585962,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.81",
+   "note": "Table IV, two rate constants, column group 5 (heated wall, kh = 13, re_tau_395): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.wall_dev_k13.REL-CONST|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConstCEPhase": {
+   "value": -4.8493454574655,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-4.8",
+   "note": "Table IV, two rate constants, column group 5 (heated wall, kh = 13, re_tau_395): phase relative to the DNS, degrees (positive: the closure leads)",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.wall_dev_k13.REL-CONST|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConstCEErr": {
+   "value": 0.2014522319159323,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.20",
+   "note": "Table IV, two rate constants, column group 5 (heated wall, kh = 13, re_tau_395): relative profile error over the band, streamwise",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.wall_dev_k13.REL-CONST|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConvCAAmp": {
+   "value": 1.096371105103835,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.10",
+   "note": "Table IV, rate profiles, column group 1 (uniform heating, long_waves): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.long_waves.uniform_control.REL-CONV"
+   ]
+  },
+  "nTbFourConvCAErr": {
+   "value": 0.11422888746403972,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.11",
+   "note": "Table IV, rate profiles, column group 1 (uniform heating, long_waves): relative profile error over the band, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.long_waves.uniform_control.REL-CONV"
+   ]
+  },
+  "nTbFourConvCBAmp": {
+   "value": 1.0927494274593024,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.09",
+   "note": "Table IV, rate profiles, column group 2 (uniform heating, re_tau_395): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.uniform_control.REL-CONV"
+   ]
+  },
+  "nTbFourConvCBErr": {
+   "value": 0.10728522067394601,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.11",
+   "note": "Table IV, rate profiles, column group 2 (uniform heating, re_tau_395): relative profile error over the band, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.uniform_control.REL-CONV"
+   ]
+  },
+  "nTbFourConvCCAmp": {
+   "value": 1.100669935645801,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.10",
+   "note": "Table IV, rate profiles, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "prediction_scores_long_waves.json:cases.dev1_k0p0625.REL-CONV|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConvCCPhase": {
+   "value": 3.8188909020624404,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+3.8",
+   "note": "Table IV, rate profiles, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): phase relative to the DNS, degrees (positive: the closure leads)",
+   "sources": [
+    "prediction_scores_long_waves.json:cases.dev1_k0p0625.REL-CONV|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConvCCErr": {
+   "value": 0.17681998305659086,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.18",
+   "note": "Table IV, rate profiles, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): relative profile error over the band, streamwise",
+   "sources": [
+    "prediction_scores_long_waves.json:cases.dev1_k0p0625.REL-CONV|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConvCDAmp": {
+   "value": 1.0325592212768058,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.03",
+   "note": "Table IV, rate profiles, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.dev1_k4.REL-CONV|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConvCDPhase": {
+   "value": -8.430734479043783,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-8.4",
+   "note": "Table IV, rate profiles, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): phase relative to the DNS, degrees (positive: the closure leads)",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.dev1_k4.REL-CONV|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConvCDErr": {
+   "value": 0.16746015451345364,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.17",
+   "note": "Table IV, rate profiles, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): relative profile error over the band, streamwise",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.dev1_k4.REL-CONV|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConvCEAmp": {
+   "value": 0.8477208521827725,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.85",
+   "note": "Table IV, rate profiles, column group 5 (heated wall, kh = 13, re_tau_395): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.wall_dev_k13.REL-CONV|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConvCEPhase": {
+   "value": -4.509796515419688,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-4.5",
+   "note": "Table IV, rate profiles, column group 5 (heated wall, kh = 13, re_tau_395): phase relative to the DNS, degrees (positive: the closure leads)",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.wall_dev_k13.REL-CONV|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourConvCEErr": {
+   "value": 0.17113341440664365,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.17",
+   "note": "Table IV, rate profiles, column group 5 (heated wall, kh = 13, re_tau_395): relative profile error over the band, streamwise",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.wall_dev_k13.REL-CONV|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourAlgCAAmp": {
+   "value": 1.096371105103835,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.10",
+   "note": "Table IV, without advection, column group 1 (uniform heating, long_waves): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.long_waves.uniform_control.ALG"
+   ]
+  },
+  "nTbFourAlgCAErr": {
+   "value": 0.11422888746403972,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.11",
+   "note": "Table IV, without advection, column group 1 (uniform heating, long_waves): relative profile error over the band, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.long_waves.uniform_control.ALG"
+   ]
+  },
+  "nTbFourAlgCBAmp": {
+   "value": 1.0927494274593024,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.09",
+   "note": "Table IV, without advection, column group 2 (uniform heating, re_tau_395): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.uniform_control.ALG"
+   ]
+  },
+  "nTbFourAlgCBErr": {
+   "value": 0.10728522067394601,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.11",
+   "note": "Table IV, without advection, column group 2 (uniform heating, re_tau_395): relative profile error over the band, streamwise",
+   "sources": [
+    "quadratic_form.json:runs.re_tau_395.uniform_control.ALG"
+   ]
+  },
+  "nTbFourAlgCCAmp": {
+   "value": 1.11403191716355,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.11",
+   "note": "Table IV, without advection, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "prediction_scores_long_waves.json:cases.dev1_k0p0625.ALG|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourAlgCCPhase": {
+   "value": 13.443810673274962,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+13.4",
+   "note": "Table IV, without advection, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): phase relative to the DNS, degrees (positive: the closure leads)",
+   "sources": [
+    "prediction_scores_long_waves.json:cases.dev1_k0p0625.ALG|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourAlgCCErr": {
+   "value": 0.300861688459869,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.30",
+   "note": "Table IV, without advection, column group 3 (prescribed profile m = 1, kh = 0.0625, long_waves): relative profile error over the band, streamwise",
+   "sources": [
+    "prediction_scores_long_waves.json:cases.dev1_k0p0625.ALG|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourAlgCDAmp": {
+   "value": 6.081932444313566,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "6.08",
+   "note": "Table IV, without advection, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.dev1_k4.ALG|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourAlgCDPhase": {
+   "value": 79.48583814437497,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+79.5",
+   "note": "Table IV, without advection, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): phase relative to the DNS, degrees (positive: the closure leads)",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.dev1_k4.ALG|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourAlgCDErr": {
+   "value": 5.9826453599616665,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "5.98",
+   "note": "Table IV, without advection, column group 4 (prescribed profile m = 1, kh = 4, re_tau_395): relative profile error over the band, streamwise",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.dev1_k4.ALG|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourAlgCEAmp": {
+   "value": 2.286331588568844,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.29",
+   "note": "Table IV, without advection, column group 5 (heated wall, kh = 13, re_tau_395): band amplitude ratio ||q_model||/||q_DNS||, streamwise",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.wall_dev_k13.ALG|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourAlgCEPhase": {
+   "value": 53.563349958163705,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+53.6",
+   "note": "Table IV, without advection, column group 5 (heated wall, kh = 13, re_tau_395): phase relative to the DNS, degrees (positive: the closure leads)",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.wall_dev_k13.ALG|(amplitude_x, phase_x, error_x)"
+   ]
+  },
+  "nTbFourAlgCEErr": {
+   "value": 1.9799624445854294,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.98",
+   "note": "Table IV, without advection, column group 5 (heated wall, kh = 13, re_tau_395): relative profile error over the band, streamwise",
+   "sources": [
+    "prediction_scores_re_tau_395.json:cases.wall_dev_k13.ALG|(amplitude_x, phase_x, error_x)"
+   ]
+  }
+ }
+}

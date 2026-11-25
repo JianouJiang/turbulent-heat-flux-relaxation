@@ -1,17 +1,20 @@
 # Data
 
-The code reads two kinds of data. Neither is stored in this repository.
+The code reads two kinds of data, the public DNS statistics and the moments of the simulations of this study.
+Neither is stored in this repository.
 
 | | where the code looks | how to get it |
 |---|---|---|
-| public DNS statistics of four groups | `reference_data/`, or the directory named by `HEATFLUX_REFERENCE_DATA` | `python3 -I data/fetch_public_data.py` |
+| public DNS statistics of six databases | `reference_data/`, or the directory named by `HEATFLUX_REFERENCE_DATA` | `python3 -I data/fetch_public_data.py` |
 | accumulated moments of the simulations of this study | `data/dns_moments/<run>/`, or the directory named by `HEATFLUX_DNS_MOMENTS` | `python3 -I data/fetch_dns_moments.py` (release `data-v1` of this repository, below) |
+| ranges of blocks of the run at `Re_tau = 395` | `data/derived_moments/<run>/`, or the directory named by `HEATFLUX_DERIVED_MOMENTS` | `python3 src/block_subset.py --all` (from the release, 1 minute, 0.7 GB) |
 
-Both locations are ignored by git. They may be directories or symbolic links.
+These locations are ignored by git. They may be directories or symbolic links. Two small records of this study are
+tracked here: `first_scoring/` (below) and, in `results/`, the plane of Figure 1(a) (`results/README.md`).
 
 ## Public DNS statistics
 
-`fetch_public_data.py` downloads only the files the code reads (63 files, about 8 MB), checks each against a
+`fetch_public_data.py` downloads only the files the code reads (68 files, about 8 MB), checks each against a
 recorded SHA-256 digest and prints the references each provider asks to be cited. A file with another digest is
 not kept, and a database that cannot be reached is reported with instructions for staging its files by hand;
 the script then ends with a non-zero status.
@@ -21,7 +24,9 @@ the script then ends with a non-zero status.
 | `kawamura` | Kawamura laboratory, Tokyo University of Science, http://www.rs.tus.ac.jp/~t2lab/db/poi/poi.html | 34 text files in `kawamura_poiseuille/` | uniform wall heat flux at `Re_tau` = 180, 395, 640 (heat-flux and velocity budgets) and 1020 (profiles); Prandtl numbers 0.025 to 10 at `Re_tau` = 180 and 395; three data sets of the same flow from different schemes and grids |
 | `hoyas` | Hoyas group, Universitat Politècnica de València, https://personales.upv.es/serhocal/turbdata/poiseuille/ | `hoyas_thermal_channel/Database.zip` (the whole database, 2.4 MB) | uniform mean wall heat flux at `Re_tau` = 500, 1000, 2000, 5000, `Pr` = 0.71: profiles and heat-flux budgets |
 | `rome` | Sapienza University of Rome, http://newton.dma.uniroma1.it/scalars/ | 8 files in `rome_scalars/RE550` ... `RE4000` | uniform volumetric heating at `Re_tau` = 550, 1000, 2000, 4000, `Pr` = 0.71: profiles |
-| `lee_moser` | University of Texas at Austin, https://turbulence.oden.utexas.edu/channel2015/data/ | 20 files in `lee_moser_2015/` | dissipation rate of turbulent kinetic energy and budgets of `<uu>` and `<uv>` at `Re_tau` = 180 to 5200 |
+| `lee_moser` | University of Texas at Austin, https://turbulence.oden.utexas.edu/channel2015/data/ | 21 files in `lee_moser_2015/` | dissipation rate of turbulent kinetic energy and budgets of `<uu>` and `<uv>` at `Re_tau` = 180 to 5200; mean velocity and Reynolds stresses at 180 (validation, Figure 2) |
+| `kasagi` | Kasagi laboratory (THTLAB), University of Tokyo, https://thtlab.jp/DNS/dns_database.html | 2 files in `kasagi_thtlab/` | uniform wall heat flux at `Re_tau` = 150, `Pr` = 0.71 (`CH122_PG.WL1`) and its velocity field (`CH12__PG.WL1`): profiles, budgets of the heat flux and of the Reynolds stresses; the ninth budget database |
+| `moser_kim_mansour` | University of Texas at Austin, https://turbulence.oden.utexas.edu/data/MKM/chan395/ | 2 files in `moser_kim_mansour_1999/` | mean velocity and Reynolds stresses at `Re_tau` = 395 (validation of the run at 395) |
 
 Please cite:
 
@@ -39,11 +44,17 @@ Please cite:
   F. Lluesma-Rodríguez, S. Hoyas & M. J. Pérez-Quiles (2018), *Int. J. Heat Mass Transfer* 122, 983–992;
   F. Lluesma-Rodríguez, F. Alcántara-Ávila, M. J. Pérez-Quiles & S. Hoyas (2021), *Mathematics* 9, 756.
 - Sapienza University of Rome. S. Pirozzoli, M. Bernardini & P. Orlandi (2016), *J. Fluid Mech.* 788, 614–639.
-- University of Texas at Austin. M. Lee & R. D. Moser (2015), *J. Fluid Mech.* 774, 395–415.
+- University of Texas at Austin. M. Lee & R. D. Moser (2015), *J. Fluid Mech.* 774, 395–415;
+  R. D. Moser, J. Kim & N. N. Mansour (1999), *Phys. Fluids* 11, 943–945.
+- Kasagi laboratory. N. Kasagi, Y. Tomita & A. Kuroda (1992), *ASME J. Heat Transfer* 114, 598–606; and the
+  references listed at the end of each file.
 
 The analyses do not open the downloaded files. `python3 -I src/public_databases.py` parses them once and writes
-plain arrays to `reference_data/databases_cache.npz`, which the analyses read. The cache is third-party data in
-another container and is not tracked either.
+plain arrays to `reference_data/databases_cache.npz`, which the analyses read; `python3 -I src/kasagi_database.py
+--parse` and `python3 -I src/database_budget_closure.py --parse` do the same for the files of the Kasagi laboratory
+and for the budget tables (`reference_data/kasagi_cache.npz`, `reference_data/budget_tables_cache.npz`). The caches
+are third-party data in another container and are not tracked either. Every file of the six databases is
+downloaded from the provider's own public address; none has to be obtained another way.
 
 ## Accumulated moments of the simulations
 
@@ -63,7 +74,7 @@ are kept by the authors and not distributed), and the keys of `hashes` are file 
 
 ### Runs
 
-All runs are at `Re_tau = 180`, `Pr = 0.71`, in a box `4 pi x 2 x 2 pi` (in half-heights `h`), on a grid
+All runs are at `Pr = 0.71` and, except `re_tau_395`, at `Re_tau = 180` in a box `4 pi x 2 x 2 pi` (in half-heights `h`), on a grid
 `192 x 216 x 160` unless stated, with time step 0.001 `h/u_tau`, single-precision time advancement unless stated
 and double-precision statistics. `experiment` is the argument of `src/solver/run_paired_scalars.py` that
 carries the same scalars.
@@ -78,7 +89,7 @@ carries the same scalars.
 | `timestep_base`, `timestep_fine_grid`, `timestep_half` | the same restart on the base grid, on the fine grid, and on the base grid with half the time step | as above (`--dt 0.0005` for the last) | as above |
 | `precision_double` | the same restart on the base grid, advanced in double precision | as above with `--precision double` | as above |
 | `variance_budget` | the same restart on the base grid, with the moments of the temperature-variance budget | as above | 300 samples in 6 blocks |
-| `long_waves` | realization 1 continued, 31 scalar fields: the eight profiles at `kh` = 0.25 and 1, m = 1 also at `kh` = 0.0625, 0.125, 0.75, the heated wall at `kh` = 0.0625, 0.125, 0.25, and the volumetric source at `kh` = 0.25, 1, 2 | extended driver (to be added) | 40 + 80 `h/u_tau`: 800 samples in 16 blocks |
+| `long_waves` | realization 1 continued, 31 scalar fields: the eight profiles at `kh` = 0.25 and 1, m = 1 also at `kh` = 0.0625, 0.125, 0.75, the heated wall at `kh` = 0.0625, 0.125, 0.25, and the volumetric source at `kh` = 0.25, 1, 2 | extended driver of the solver (not yet in this repository) | 40 + 80 `h/u_tau`: 800 samples in 16 blocks |
 | `wall_twelve_wavenumbers_fine_grid` | `wall_twelve_wavenumbers` on the grid `256 x 288 x 192`, realization 1 continued | extended driver | 15 + 30 `h/u_tau`: 300 samples in 6 blocks |
 | `small_box` | a new realization in a box `2 pi x 2 x pi` (`96 x 216 x 80`): m = 1, m = 6 and the heated wall at `kh` = 0.5 (a wave twice the box length, carried as an envelope), 1 and 2 | extended driver | 60 + 40 + 80 `h/u_tau`: 800 samples in 16 blocks |
 | `re_tau_395` | a new realization at `Re_tau = 395` in a box `2 pi x 2 x pi`, grid `216 x 360 x 180` (stretching 2.0), time step 0.00045: m = 1 at `kh` = 0.5, 1, 2, 4, m = 2 at `kh` = 4, the heated wall at `kh` = 0.5, 1, 2, 4, 9, 13, the volumetric source at `kh` = 2, 4 | extended driver | 25 + 12 + 72 `h/u_tau`: 1600 samples in 32 blocks of 2.25 `h/u_tau`; blocks 1 to 16 are the first 36 `h/u_tau` |
@@ -153,14 +164,34 @@ documents the conventions.
 `long_waves` and `re_tau_395` before those cases were analysed: what each closure gives for both fluxes and the wall
 heat flux, and the intervals each statistic was expected to fall in. They read only the shared velocity statistics,
 the mean temperatures and the uniform members. The files are unchanged, so their SHA-256 digests (in the manifest)
-are the ones recorded at the times below; the comparison with the simulations followed each recording.
+are the ones recorded at the times below; the comparison with the simulations followed each recording. The
+predictions for the first 16 blocks of `re_tau_395` were compared with those blocks before the averaging of the run
+was continued to 32 blocks, and the predictions for all 32 blocks were written afterwards from the uniform members of
+the full sample.
 
 | files | run | digests recorded (UTC) |
 |---|---|---|
-| `predictions_sweep180_r1.{npz,json}` | `long_waves` | 24 November 2026, 03:44 |
-| `predictions_re395_r1_planned.{npz,json}` | `re_tau_395`, blocks 1 to 16 | 24 November 2026, 06:28 |
-| `predictions_re395_r1.{npz,json}` | `re_tau_395`, blocks 1 to 32 | 24 November 2026, 21:02 |
+| `predictions_long_waves.{npz,json}` | `long_waves` | 24 November 2026, 03:44 |
+| `predictions_re_tau_395_blocks_1_16.{npz,json}` | `re_tau_395_blocks_1_16` (blocks 1 to 16, 36 `h/u_tau`) | 24 November 2026, 06:28 |
+| `predictions_re_tau_395.{npz,json}` | `re_tau_395` (blocks 1 to 32, 72 `h/u_tau`) | 24 November 2026, 21:02 |
 
-The run names inside these files are the working names of the runs (`sweep180_r1` is `long_waves`, `re395_r1` is
-`re_tau_395`).
+The files are stored in the release under the working names that the runs had when they were written; the fetcher
+gives them the names above, identifying each file by its digest. The same working names appear inside the files
+(the field `run`, and the text of `definition`, which is the description of the script that wrote them); they could
+not be changed without changing the recorded digests. `src/predictions.py` writes the same predictions again to
+`output/predictions/` from the same inputs, so that they can be compared with the recorded files
+(REPRODUCING.md); `src/prediction_scores.py` reads only the recorded files and checks their digests first.
 
+## First scoring of the recorded predictions
+
+`first_scoring/prediction_scores_long_waves.first_scoring.json` and
+`first_scoring/prediction_scores_re_tau_395_blocks_1_16.first_scoring.json` are the score files written when the
+recorded predictions of `long_waves` and of the first 16 blocks of `re_tau_395` were first compared with the
+simulations, by a version of `src/prediction_scores.py` that was corrected afterwards (the version is identified by
+the first 12 hexadecimal digits of its SHA-256, 8f8abb46e739; its source was not kept). The correction changed how
+three of the recorded statements are checked and nothing else: the case rows of the two files are identical to those
+that `src/prediction_scores.py` writes now (`src/prediction_statements.py` checks this). The statements and their
+three readings are in `results/prediction_statements_<run>.{json,md}`. The files are as written except for the field
+`run`, which held the working name of the run; the SHA-256 of the files as written were
+`4b95311f229a80608b48eb82a4ed535b63d413b367fc1408e93835c9d63efc95` (long waves) and
+`fa6810d11e74d7ea6256bb8f895335d7a17e45eee29a9467da0c37bb22d3d83f` (first 16 blocks at `Re_tau = 395`).

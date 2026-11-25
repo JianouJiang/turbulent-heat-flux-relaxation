@@ -256,7 +256,7 @@
   }
  },
  "coupled": {
-  "gate": 0.0002144087641760244,
+  "consistency_check": 0.0002144087641760244,
   "table": {
    "wall_k1|REL": {
     "kh": 0.5,

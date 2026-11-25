@@ -75,10 +75,10 @@ def total_heat_flux(y, U, re_tau, heating='flux'):
 
 
 def _diffusion(y, D, top):
-    """Matrix of d/dy(D d/dy .) on the nodes y (wall at 0 excluded, value zero there); top: 'zero' or 'symmetric'."""
+    """Matrix of d/dy(D d/dy .) on the grid points y (wall at 0 excluded, value zero there); top: 'zero' or 'symmetric'."""
     n = len(y)
     yy = np.r_[0.0, y]
-    Dh = np.r_[D[0], 0.5 * (D[1:] + D[:-1])]                  # diffusivity on the interval below each node
+    Dh = np.r_[D[0], 0.5 * (D[1:] + D[:-1])]                  # diffusivity on the interval below each grid point
     L = np.zeros((n, n))
     for j in range(n - 1):
         hm, hp = yy[j + 1] - yy[j], yy[j + 2] - yy[j + 1]

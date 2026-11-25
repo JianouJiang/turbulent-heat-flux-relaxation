@@ -382,29 +382,30 @@
   "asset_bytes": 3645440,
   "asset_sha256": "bcae83eb92161b8cee6aa809995abe07eec7dd34916ac981697cc66936a7e0c8",
   "files": {
-   "predictions_re395_r1.json": "4596e316d47459b2d31d8df217d1ec97e9f756540984436465b4dbec9b51792c",
-   "predictions_re395_r1.npz": "0cc51d3553c41a34533a4e0479aceb619dbfa88fd0ba0fea20d44c95e582779e",
-   "predictions_re395_r1_planned.json": "be0f6620d897cb60f86696e8730ac6d13c08ebbdebcd027d750beb02c0c74416",
-   "predictions_re395_r1_planned.npz": "d22022333dea9af293f01d3b380d007cbc30d14a51332ee1764dcbbf6039889a",
-   "predictions_sweep180_r1.json": "896145807459b615d2ad8307bb65b5f86f76dfce977f5676253f43b16de600ef",
-   "predictions_sweep180_r1.npz": "d2f5b6c9054c0356ab78ba4b9b72dad3a54c0289f3b084fa3ccb14eaa4366f32"
+   "predictions_re_tau_395.json": "4596e316d47459b2d31d8df217d1ec97e9f756540984436465b4dbec9b51792c",
+   "predictions_re_tau_395.npz": "0cc51d3553c41a34533a4e0479aceb619dbfa88fd0ba0fea20d44c95e582779e",
+   "predictions_re_tau_395_blocks_1_16.json": "be0f6620d897cb60f86696e8730ac6d13c08ebbdebcd027d750beb02c0c74416",
+   "predictions_re_tau_395_blocks_1_16.npz": "d22022333dea9af293f01d3b380d007cbc30d14a51332ee1764dcbbf6039889a",
+   "predictions_long_waves.json": "896145807459b615d2ad8307bb65b5f86f76dfce977f5676253f43b16de600ef",
+   "predictions_long_waves.npz": "d2f5b6c9054c0356ab78ba4b9b72dad3a54c0289f3b084fa3ccb14eaa4366f32"
   },
   "recorded_utc": {
-   "predictions_sweep180_r1": {
+   "predictions_long_waves": {
     "run": "long_waves",
     "npz_digest_recorded": "2026-11-24T03:44:45Z",
     "json_digest_recorded": "2026-11-24T03:44:50Z"
    },
-   "predictions_re395_r1_planned": {
-    "run": "re_tau_395, blocks 1-16 (the first 36 h/u_tau of averaging)",
+   "predictions_re_tau_395_blocks_1_16": {
+    "run": "re_tau_395_blocks_1_16 (blocks 1-16 of re_tau_395, the first 36 h/u_tau of averaging)",
     "npz_digest_recorded": "2026-11-24T06:28:58Z",
     "json_digest_recorded": "2026-11-24T06:28:58Z"
    },
-   "predictions_re395_r1": {
+   "predictions_re_tau_395": {
     "run": "re_tau_395, blocks 1-32",
     "npz_digest_recorded": "2026-11-24T21:02:05Z",
     "json_digest_recorded": "2026-11-24T21:02:05Z"
    }
-  }
+  },
+  "note": "The files are stored in the release under the working names of the runs; data/fetch_dns_moments.py gives them the names above, identifying each by its SHA-256."
  }
 }

@@ -1,17 +1,18 @@
 # Turbulent heat-flux relaxation in a plane channel under streamwise-periodic heating and data-driven closure calibration
 
-Code and derived records for the manuscript of this title by **Jianou Jiang** (Department of
-Engineering Science, University of Oxford), in preparation (2026). Citation details will be added
+Code and derived records for the manuscript of this title by **Jianou Jiang** and **Budimir Rosic**
+(Department of Engineering Science, University of Oxford), in preparation (2026). Citation details will be added
 on publication.
 
 ## What the study does
 
-Direct numerical simulation of plane channel flow at `Re_tau = 180`, `Pr = 0.71`, in which passive
-scalars share one velocity field and differ only in a streamwise-periodic variation of their
-heating. Because the scalars see the same turbulence, any difference between the two members of a
-pair is caused by that variation alone. For every scalar the budget of the turbulent heat flux is
-measured term by term, and the rates found under uniform heating are compared with public DNS
-databases up to `Re_tau = 5000`.
+Direct numerical simulation of plane channel flow of air (`Pr = 0.71`) at `Re_tau = 180` and `Re_tau = 395`, in
+which passive scalars share one velocity field and differ only in a streamwise-periodic variation of their
+heating. Because the scalars see the same turbulence, any difference between the two members of a pair is caused by
+that variation alone. For every scalar the budget of the turbulent heat flux is measured term by term; the rate at
+which pressure and dissipation remove each flux component under uniform heating is compared with nine DNS
+databases up to `Re_tau = 5000`; and closures calibrated on uniform heating are tested under streamwise-periodic
+heating, at both Reynolds numbers, against predictions recorded before the comparison.
 
 ## Try it in five minutes
 
@@ -59,6 +60,8 @@ streamwise       r_x F_x - d/dy(D_x dF_x/dy) = -<uv> dT/dy - F_y dU/dy
 
 `Q(y)` is the total heat flux fixed by the heating, for a uniform wall heat flux or for uniform
 volumetric heating. The code keeps one more digit of each constant (2.256, 0.968; 0.825, 0.755).
+Under heating that varies along the flow as `exp(ikx)` each flux equation gains the advection by the mean flow,
+`(ikU + r_i) F_i`; the analyses of `src/` use that form (`closure_classes.py`, `predictions.py`).
 
 ```python
 from closure.heat_flux_closure import predict, gradient_diffusion_baseline, first_order_response
@@ -77,48 +80,96 @@ small reference table for an analytic test input. The closure was calibrated and
 
 ## What the records show
 
-1. Under uniform heating the rate at which pressure and dissipation remove the streamwise heat
-   flux is 2.15–2.41 times `eps/<uu>` for `5 <= y+ <= 30` in eight DNS from `Re_tau = 180` to
-   5000 (spread 7%, against 36% in wall units).
-2. The measured rate is 0.93–1.04 times the expression `[(1 + 1/Pr)/2 eps_11 - phi_11]/<uu>`,
-   which is built from the budget of `<uu>` with no adjustable coefficient.
-3. The wall-normal rate is 0.88–1.16 of the rate at which pressure and dissipation remove the
-   Reynolds shear stress for `10 <= y+ <= 60`.
-4. Under streamwise-periodic heating prescribed in the bulk the streamwise rate stays within
-   0.99–1.13 of its uniform-heating value, and the flux rebuilt as a first-order response of its
-   production and transport carried by the mean flow has a relative error of 0.03–0.07 at
-   `kh = 2` and 0.14–0.17 at `kh = 0.5`. For a periodically heated wall this holds only for the
-   band-averaged rate at long wavelengths.
-5. With the two constants above, twelve public DNS up to `Re_tau = 5000` are reproduced with a
-   Nusselt number within −2.9 to −0.2% and a peak streamwise heat flux within +2.9 to +7.0%,
-   given each case's velocity statistics, where the gradient-diffusion baseline gives about a
-   third of the peak flux.
+1. Under uniform heating, pressure and dissipation remove the streamwise heat flux at about
+   `2.3 eps/<uu>` through the buffer layer: the coefficient `c_x = r_x <uu>/eps` is 2.14–2.41 at
+   `y+ = 5, 10, 15, 20` and 30 in nine databases from `Re_tau = 150` to 5043 (written on `eps/k`, the same
+   rate varies by 43%). In each database the measured rate is 0.92–1.04 times the rate formed
+   from the budget of `<uu>`, `[(1 + 1/Pr)/2 eps_11 − phi_11]/<uu>`, which has no adjustable coefficient.
+2. When the heating prescribed in the bulk varies periodically along the stream, the band-averaged streamwise
+   removal rate stays within 13% of its uniform-heating value, at `Re_tau = 180` and 395; at a heated wall
+   it departs from it as the waves shorten.
+3. Given the drive measured from the DNS flux budget, the flux is the first-order response of a relaxation at that
+   rate carried by the mean flow, alike at both Reynolds numbers at equal wavenumber in wall units.
+4. Fitted to uniform heating, the quadratic algebraic form of Abe & Suga gives two to six times the
+   streamwise band amplitude at wavelengths of 191–1508 wall units in the two long
+   runs; the transported relaxation closure with the two rate constants is within a fifth of the DNS
+   amplitude.
+5. Regressions of the total removal on uniform heating return coefficients far from those measured; fits to the
+   rapid pressure and to the remaining removal do not.
+6. With its two rate constants and two transport coefficients, and no function of wall distance, the closure gives
+   twelve uniformly heated public DNS up to `Re_tau = 5000` a peak streamwise flux +2.9 to
+   +7.0% and a Nusselt number −2.9 to −0.2% from the DNS, given each case's
+   velocity statistics. Beyond `y+ = 100` the measured coefficient rises above its buffer-layer values, to
+   2.73–3.52.
+7. Of the statements recorded before the comparisons, 7 of 12
+   held as worded for the long waves at `Re_tau = 180`, and 8 of
+   15 at `Re_tau = 395`, on the first 36 `h/u_tau` of averaging as on all 72
+   (8 of 15); every statement and its outcome is in
+   `results/prediction_statements_<run>.md`.
 
 ![Streamwise removal rate in units of eps/<uu> in eight DNS, measured and from the budget of <uu>](figures/rate_law.png)
 
-*Items 1 and 2. Left: the measured rate times `<uu>/eps` in the present DNS and in seven public
-DNS. Right: the expression from the budget of `<uu>`. Each case is drawn up to half its channel;
-the tables are in [results/stress_budget_similarity.md](results/stress_budget_similarity.md).*
+*Left: the measured rate times `<uu>/eps` in the present DNS at `Re_tau = 180` and in seven public DNS. Right: the
+expression from the budget of `<uu>`. Each case is drawn up to half its channel; the tables are in
+[results/stress_budget_similarity.md](results/stress_budget_similarity.md). Figure 3 of the paper adds the Kasagi
+database at `Re_tau = 150` and the present DNS at `Re_tau = 395`.*
 
-Where each number comes from: items 1 and 5 `results/rate_laws_and_prediction.md`, items 2 and 3
-`results/stress_budget_similarity.md`, item 4 `results/conventional_rate.md`.
+Every number of the paper is one entry of [results/numbers.json](results/numbers.json), with the results file and
+key it was read from and the SHA-256 of that file; [results/numbers.tex](results/numbers.tex) defines the same
+numbers as LaTeX macros under the names the manuscript uses (for example `\nClBulkPct` is the 13% above).
+
+## The paper, figure by figure
+
+Every figure, table and number of the paper and of its supplemental material is written by the scripts of this
+repository from the data release and the public databases. The commands below assume that the data are in place and
+that the steps before them have run; `python3 src/run_all.py` runs everything in order (REPRODUCING.md gives the
+inputs, the order, the run times and the memory of each step).
+
+| item of the paper | command | writes | reads (in `results/`) |
+|---|---|---|---|
+| Figure 1 | `python3 src/figures/fig01_overview.py` | `output/figures/fig01_overview.pdf` | fig01_slice.npz (tracked), fig01_waveforms.* (`src/figures/fig01_data.py`) |
+| Figure 2 | `python3 src/figures/fig02_validation.py` | `output/figures/fig02_validation.pdf` | fig02_validation_profiles.* (`src/figures/fig02_data.py`), the public databases |
+| Figure 3 | `python3 src/figures/fig03_rates.py` | `output/figures/fig03_rates.pdf` | kasagi_database.*, rate_spreads.npz, own_dissipation_rates.npz |
+| Figure 4 | `python3 src/figures/fig04_phases.py` | `output/figures/fig04_phases.pdf` | removal_relaxation.npz, response_profiles.npz |
+| Figure 5 | `python3 src/figures/fig05_response.py` | `output/figures/fig05_response.pdf` | conventional_rate.json, response_profiles.*, lag_two_term_closure.json, long_run_profiles_long_waves.*, prediction_scores_long_waves.json |
+| Figure 6 | `python3 src/figures/fig06_second_re.py` | `output/figures/fig06_second_re.pdf` | conventional_rate.json, response_profiles.json, long_run_profiles_*, prediction_scores_*, the recorded predictions |
+| Figure 7 | `python3 src/figures/fig07_closures.py` | `output/figures/fig07_closures.pdf` | closure_classes.json, quadratic_form*.json, prediction_scores_* |
+| Figure 8 | `python3 src/figures/fig08_wall_heat_flux.py` | `output/figures/fig08_wall_heat_flux.pdf` | wall_heat_flux.json, wall_heat_flux_strip_gaussian.npz, short_run_validation.json, wall_flux_phase.json |
+| Figure 9 | `python3 src/figures/fig09_calibration.py` | `output/figures/fig09_calibration.pdf` | calibration_identifiability.* |
+| Figure 10 | `python3 src/figures/fig10_higher_re.py` | `output/figures/fig10_higher_re.pdf` | rate_laws_and_prediction.*, prediction_baselines.*, the public databases |
+| Table I | `python3 src/tables/tab1_simulations.py` | `output/tables/tab1_simulations.tex`, `results/tab1_simulations.json` | the run records (`result.json`) of every run |
+| Table II | `python3 src/tables/tab2_databases.py` | `output/tables/tab2_databases.tex`, `results/tab2_databases.json` | kasagi_database.json, database_budget_closure.json |
+| Table III | `python3 src/tables/tab3_response.py` | `output/tables/tab3_response.tex`, `results/tab3_response.json` | conventional_rate.json, response_profiles.json, short_run_validation.json, long_run_profiles_*, prediction_scores_*, design_values.json, text_constants.json, tab1_simulations.json, the recorded predictions |
+| Table IV | `python3 src/tables/tab4_closures.py` | `output/tables/tab4_closures.tex`, `results/tab4_closures.json` | prediction_scores_*, quadratic_form.json, design_values.json, tab1_simulations.json |
+| Tables S1-S8 and the numbers of the supplemental material | `python3 src/tables/supplement_tables.py` | `output/tables/supp_s*.tex`, `results/supplement_tables.json` | the records of every analysis |
+| every number of the text, the captions and the tables | `python3 src/numbers/write_numbers.py` | `results/numbers.json`, `results/numbers.tex` | every results file, the recorded predictions, `data/first_scoring/` |
+
+The tables and the supplement print each numeral as a macro of `numbers.tex`, so a fragment is complete once the
+number writer has run. `python3 src/figures/check_figures.py` checks the ten figures (printed width, fonts, text
+inside the panels, no overlaps); with `--captions <folder>` it also checks the captions.
 
 ## Layout
 
 ```
 closure/heat_flux_closure.py   the closure, NumPy only
 examples/quickstart.py         the five-minute example
-data/fetch_public_data.py      downloads and verifies the public DNS statistics
+data/fetch_public_data.py      downloads and verifies the public DNS statistics (six databases)
+data/fetch_dns_moments.py      downloads and verifies the moments of the simulations (release data-v1)
+data/first_scoring/            the score files of the first comparison with the recorded predictions
 data/README.md                 what data the code needs and how the simulation output is organised
-src/                           one module per analysis, the shared module and the database readers
+src/                           one module per analysis, the shared module, the database readers, run_all.py
+src/figures/                   the ten figures of the paper and the data files they draw
+src/tables/                    Tables I-IV and the tables of the supplemental material
+src/numbers/                   the number writer and its registries (numbers.json, numbers.tex)
 src/solver/                    the DNS solver, the accumulation of moments, the driver, an example job script
 results/                       derived records (JSON, Markdown, NPZ) written by the modules in src/
 figures/                       the two figures of this page
+output/                        (not tracked) figures and table fragments of the paper, written by the scripts
 ```
 
 ## Reproducing
 
-[REPRODUCING.md](REPRODUCING.md) gives the commands, what each module needs and writes, and what
+[REPRODUCING.md](REPRODUCING.md) gives the commands, what each module needs and writes, the run times, and what
 was run to check this repository.
 
 ## Data
@@ -130,19 +181,19 @@ use their data:
 - Kawamura laboratory, Tokyo University of Science: H. Kawamura, K. Ohsaka, H. Abe & K. Yamamoto
   (1998), *Int. J. Heat Fluid Flow* 19, 482–491; H. Abe, H. Kawamura & Y. Matsuo (2004),
   *Int. J. Heat Fluid Flow* 25, 404–419; and the references listed in each file.
+- Kasagi laboratory, University of Tokyo: N. Kasagi, Y. Tomita & A. Kuroda (1992), *ASME J. Heat Transfer* 114,
+  598–606; and the references listed in each file.
 - Hoyas group, Universitat Politècnica de València: F. Alcántara-Ávila, S. Hoyas &
   M. J. Pérez-Quiles (2018), *Int. J. Heat Mass Transfer* 127, 349–361; (2021), *J. Fluid Mech.*
   916, A29.
 - Sapienza University of Rome: S. Pirozzoli, M. Bernardini & P. Orlandi (2016), *J. Fluid Mech.*
   788, 614–639.
-- University of Texas at Austin: M. Lee & R. D. Moser (2015), *J. Fluid Mech.* 774, 395–415.
+- University of Texas at Austin: M. Lee & R. D. Moser (2015), *J. Fluid Mech.* 774, 395–415;
+  R. D. Moser, J. Kim & N. N. Mansour (1999), *Phys. Fluids* 11, 943–945.
 
-The accumulated DNS moments of all 21 runs, 2.2 GB, are the assets of the release `data-v1` of this
-repository; `python3 -I data/fetch_dns_moments.py` downloads and verifies them (data/README.md). A copy will
-be deposited with a DOI when the article is submitted.
-
-The moments at the second Reynolds number (`Re_tau = 395`) and of the long-wave, fine-grid and small-box runs are in
-the same release; the analyses of these runs will be added to `src/` with the article.
+The accumulated DNS moments of all 21 runs, 2.2 GB, and the predictions recorded before the comparisons are the
+assets of the release `data-v1` of this repository; `python3 -I data/fetch_dns_moments.py` downloads and verifies
+them (data/README.md). A copy will be deposited with a DOI when the article is submitted.
 
 ## Citation
 

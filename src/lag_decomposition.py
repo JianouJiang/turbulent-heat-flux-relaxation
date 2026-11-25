@@ -8,7 +8,8 @@ production plus transport (plus the source covariance and the budget residual, b
       production            against total                                    arg(ikU + r_c)
                             production
 
-and the last bracket is what a first-order response predicts: arctan(kU/r) for a real rate r. The module reports
+and the last bracket is what a first-order response predicts: arg(r + ikU) = atan2(kU, r) for a real rate r of either
+sign (arctan(kU/r) only where r > 0). The module reports
   * the three brackets as band means with one common weight (so that they add exactly) and at y+ = 15 and 30;
   * the factor predicted with the uniform member's rate, as a local profile r0(y) and as one band value, against
     the measured one;

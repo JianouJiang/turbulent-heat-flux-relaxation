@@ -57,7 +57,7 @@ def rapid_source(s, up, wp, vf, U=None):
 
     because div u' = 0 discretely to round-off after the projection.  Assembling
     it this way, rather than from S(y) directly, is what makes the split exact
-    at the discrete level.
+    in the discrete equations.
 
     up, wp: (nx, nz, ny) real physical streamwise/spanwise velocity
     vf    : (nx, nz, ny-1) real physical wall-normal velocity on interior faces

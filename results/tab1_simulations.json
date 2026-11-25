@@ -1,0 +1,2180 @@
+{
+ "script": "src/tables/tab1_simulations.py",
+ "rows": [
+  {
+   "label": "R1--R6",
+   "runs": [
+    "realization_1",
+    "realization_2",
+    "realization_3",
+    "realization_4",
+    "realization_5",
+    "realization_6"
+   ],
+   "description": "",
+   "Re_tau": 180.0,
+   "box": [
+    12.566370614359172,
+    6.283185307179586
+   ],
+   "grid": [
+    192,
+    216,
+    160
+   ],
+   "blocks": 16,
+   "block_time": 5.0,
+   "averaging_time": 80.0,
+   "precision": "single",
+   "uniform_scalars": 6,
+   "modulated": "profiles $m = 1$--$8$ at $kh = 2$; heated wall at $kh = 2$",
+   "scalar_names": [
+    "ref1_2",
+    "ref3_4",
+    "ref5_6",
+    "ref7_8",
+    "dev1",
+    "dev2",
+    "dev3",
+    "dev4",
+    "dev5",
+    "dev6",
+    "dev7",
+    "dev8",
+    "wall_ref",
+    "wall_dev",
+    "F1"
+   ],
+   "startup": {
+    "velocity": 60.0,
+    "scalars": 40.0
+   },
+   "spacing": {
+    "dx_plus": 11.780972450961725,
+    "dz_plus": 7.0685834705770345,
+    "dy_plus_wall": 0.31013582084324476,
+    "dy_plus_centre": 3.239343199340446,
+    "stretch": 1.85
+   },
+   "dt": 0.001,
+   "dt_plus": 0.18,
+   "cfl_max": 2.357769599549943,
+   "cfl_max_by_run": {
+    "realization_1": 1.9795290757145367,
+    "realization_2": 2.126322358663282,
+    "realization_3": 2.073102980297409,
+    "realization_4": 2.0036381992643357,
+    "realization_5": 2.357769599549943,
+    "realization_6": 2.0251519714145343
+   },
+   "sources": [
+    "realization_1/result.json",
+    "realization_2/result.json",
+    "realization_3/result.json",
+    "realization_4/result.json",
+    "realization_5/result.json",
+    "realization_6/result.json"
+   ]
+  },
+  {
+   "label": "R7",
+   "runs": [
+    "realization_7_double"
+   ],
+   "description": "double precision",
+   "Re_tau": 180.0,
+   "box": [
+    12.566370614359172,
+    6.283185307179586
+   ],
+   "grid": [
+    192,
+    216,
+    160
+   ],
+   "blocks": 16,
+   "block_time": 5.0,
+   "averaging_time": 80.0,
+   "precision": "double",
+   "uniform_scalars": 6,
+   "modulated": "profiles $m = 1$--$8$ at $kh = 2$; heated wall at $kh = 2$",
+   "scalar_names": [
+    "ref1_2",
+    "ref3_4",
+    "ref5_6",
+    "ref7_8",
+    "dev1",
+    "dev2",
+    "dev3",
+    "dev4",
+    "dev5",
+    "dev6",
+    "dev7",
+    "dev8",
+    "wall_ref",
+    "wall_dev",
+    "F1"
+   ],
+   "startup": {
+    "velocity": 60.0,
+    "scalars": 40.0
+   },
+   "spacing": {
+    "dx_plus": 11.780972450961725,
+    "dz_plus": 7.0685834705770345,
+    "dy_plus_wall": 0.31013582084324476,
+    "dy_plus_centre": 3.239343199340446,
+    "stretch": 1.85
+   },
+   "dt": 0.001,
+   "dt_plus": 0.18,
+   "cfl_max": 2.151402015249029,
+   "cfl_max_by_run": {
+    "realization_7_double": 2.151402015249029
+   },
+   "sources": [
+    "realization_7_double/result.json"
+   ]
+  },
+  {
+   "label": "R1",
+   "runs": [
+    "wall_twelve_wavenumbers"
+   ],
+   "description": "dense wall set",
+   "Re_tau": 180.0,
+   "box": [
+    12.566370614359172,
+    6.283185307179586
+   ],
+   "grid": [
+    192,
+    216,
+    160
+   ],
+   "blocks": 16,
+   "block_time": 5.0,
+   "averaging_time": 80.0,
+   "precision": "single",
+   "uniform_scalars": 3,
+   "modulated": "heated wall at $kh = 0.5, 1, \\ldots, 6$",
+   "scalar_names": [
+    "ref1_6",
+    "wall_k1",
+    "wall_k2",
+    "wall_k3",
+    "wall_k4",
+    "wall_k5",
+    "wall_k6",
+    "wall_k7",
+    "wall_k8",
+    "wall_k9",
+    "wall_k10",
+    "wall_k11",
+    "wall_k12",
+    "wall_ref",
+    "F1"
+   ],
+   "startup": {
+    "velocity": 0.0,
+    "scalars": 40.0
+   },
+   "spacing": {
+    "dx_plus": 11.780972450961725,
+    "dz_plus": 7.0685834705770345,
+    "dy_plus_wall": 0.31013582084324476,
+    "dy_plus_centre": 3.239343199340446,
+    "stretch": 1.85
+   },
+   "dt": 0.001,
+   "dt_plus": 0.18,
+   "cfl_max": 2.013463222704725,
+   "cfl_max_by_run": {
+    "wall_twelve_wavenumbers": 2.013463222704725
+   },
+   "sources": [
+    "wall_twelve_wavenumbers/result.json"
+   ]
+  },
+  {
+   "label": "R1",
+   "runs": [
+    "long_waves"
+   ],
+   "description": "long waves",
+   "Re_tau": 180.0,
+   "box": [
+    12.566370614359172,
+    6.283185307179586
+   ],
+   "grid": [
+    192,
+    216,
+    160
+   ],
+   "blocks": 16,
+   "block_time": 5.0,
+   "averaging_time": 80.0,
+   "precision": "single",
+   "uniform_scalars": 6,
+   "modulated": "profiles $m = 1$ at $kh = 0.0625, 0.125, 0.25, 0.75, 1$; profiles $m = 2$--$8$ at $kh = 0.25, 1$; heated wall at $kh = 0.0625, 0.125, 0.25$; volumetric source at $kh = 0.25, 1, 2$",
+   "scalar_names": [
+    "ref1_2",
+    "ref3_4",
+    "ref5_6",
+    "ref7_8",
+    "dev1_k0p25",
+    "dev2_k0p25",
+    "dev3_k0p25",
+    "dev4_k0p25",
+    "dev5_k0p25",
+    "dev6_k0p25",
+    "dev7_k0p25",
+    "dev8_k0p25",
+    "dev1_k1",
+    "dev2_k1",
+    "dev3_k1",
+    "dev4_k1",
+    "dev5_k1",
+    "dev6_k1",
+    "dev7_k1",
+    "dev8_k1",
+    "dev1_k0p0625",
+    "dev1_k0p125",
+    "dev1_k0p75",
+    "src_k0p25",
+    "src_k1",
+    "src_k2",
+    "wall_ref",
+    "wall_dev_k0p0625",
+    "wall_dev_k0p125",
+    "wall_dev_k0p25",
+    "F1"
+   ],
+   "startup": {
+    "velocity": 0.0,
+    "scalars": 40.0
+   },
+   "spacing": {
+    "dx_plus": 11.780972450961725,
+    "dz_plus": 7.0685834705770345,
+    "dy_plus_wall": 0.31013582084324476,
+    "dy_plus_centre": 3.239343199340446,
+    "stretch": 1.85
+   },
+   "dt": 0.001,
+   "dt_plus": 0.18,
+   "cfl_max": 2.0195566896663304,
+   "cfl_max_by_run": {
+    "long_waves": 2.0195566896663304
+   },
+   "sources": [
+    "long_waves/result.json"
+   ]
+  },
+  {
+   "label": "R1",
+   "runs": [
+    "wall_twelve_wavenumbers_fine_grid"
+   ],
+   "description": "refined grid",
+   "Re_tau": 180.0,
+   "box": [
+    12.566370614359172,
+    6.283185307179586
+   ],
+   "grid": [
+    256,
+    288,
+    192
+   ],
+   "blocks": 6,
+   "block_time": 5.0,
+   "averaging_time": 30.0,
+   "precision": "single",
+   "uniform_scalars": 3,
+   "modulated": "heated wall at $kh = 0.5, 1, \\ldots, 6$",
+   "scalar_names": [
+    "ref1_6",
+    "wall_k1",
+    "wall_k2",
+    "wall_k3",
+    "wall_k4",
+    "wall_k5",
+    "wall_k6",
+    "wall_k7",
+    "wall_k8",
+    "wall_k9",
+    "wall_k10",
+    "wall_k11",
+    "wall_k12",
+    "wall_ref",
+    "F1"
+   ],
+   "startup": {
+    "velocity": 0.0,
+    "scalars": 15.0
+   },
+   "spacing": {
+    "dx_plus": 8.835729338221293,
+    "dz_plus": 5.8904862254808625,
+    "dy_plus_wall": 0.23165222906844862,
+    "dy_plus_centre": 2.4296113517347444,
+    "stretch": 1.85
+   },
+   "dt": 0.001,
+   "dt_plus": 0.18,
+   "cfl_max": 2.6809146810071924,
+   "cfl_max_by_run": {
+    "wall_twelve_wavenumbers_fine_grid": 2.6809146810071924
+   },
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json"
+   ]
+  },
+  {
+   "label": "R6",
+   "runs": [
+    "wavenumber_sweep"
+   ],
+   "description": "wavenumber sweep",
+   "Re_tau": 180.0,
+   "box": [
+    12.566370614359172,
+    6.283185307179586
+   ],
+   "grid": [
+    192,
+    216,
+    160
+   ],
+   "blocks": 16,
+   "block_time": 5.0,
+   "averaging_time": 80.0,
+   "precision": "single",
+   "uniform_scalars": 3,
+   "modulated": "profiles $m = 1, 6$ at $kh = 0.5, 1, 2, 4$; heated wall at $kh = 0.5, 1, 2, 4$",
+   "scalar_names": [
+    "ref1_6",
+    "dev1_k0p5",
+    "dev1_k1",
+    "dev1_k2",
+    "dev1_k4",
+    "dev6_k0p5",
+    "dev6_k1",
+    "dev6_k2",
+    "dev6_k4",
+    "wall_ref",
+    "wall_dev_k0p5",
+    "wall_dev_k1",
+    "wall_dev_k2",
+    "wall_dev_k4",
+    "F1"
+   ],
+   "startup": {
+    "velocity": 0.0,
+    "scalars": 40.0
+   },
+   "spacing": {
+    "dx_plus": 11.780972450961725,
+    "dz_plus": 7.0685834705770345,
+    "dy_plus_wall": 0.31013582084324476,
+    "dy_plus_centre": 3.239343199340446,
+    "stretch": 1.85
+   },
+   "dt": 0.001,
+   "dt_plus": 0.18,
+   "cfl_max": 2.2315359524796388,
+   "cfl_max_by_run": {
+    "wavenumber_sweep": 2.2315359524796388
+   },
+   "sources": [
+    "wavenumber_sweep/result.json"
+   ]
+  },
+  {
+   "label": "new",
+   "runs": [
+    "small_box"
+   ],
+   "description": "half-size box",
+   "Re_tau": 180.0,
+   "box": [
+    6.283185307179586,
+    3.141592653589793
+   ],
+   "grid": [
+    96,
+    216,
+    80
+   ],
+   "blocks": 16,
+   "block_time": 5.0,
+   "averaging_time": 80.0,
+   "precision": "single",
+   "uniform_scalars": 3,
+   "modulated": "profiles $m = 1, 6$ at $kh = 0.5, 1, 2$; heated wall at $kh = 0.5, 1, 2$",
+   "scalar_names": [
+    "ref1_6",
+    "dev1_k0p5",
+    "dev1_k1",
+    "dev1_k2",
+    "dev6_k0p5",
+    "dev6_k1",
+    "dev6_k2",
+    "wall_ref",
+    "wall_dev_k0p5",
+    "wall_dev_k1",
+    "wall_dev_k2",
+    "F1"
+   ],
+   "startup": {
+    "velocity": 60.0,
+    "scalars": 40.0
+   },
+   "spacing": {
+    "dx_plus": 11.780972450961725,
+    "dz_plus": 7.0685834705770345,
+    "dy_plus_wall": 0.31013582084324476,
+    "dy_plus_centre": 3.239343199340446,
+    "stretch": 1.85
+   },
+   "dt": 0.001,
+   "dt_plus": 0.18,
+   "cfl_max": 1.8668622710686484,
+   "cfl_max_by_run": {
+    "small_box": 1.8668622710686484
+   },
+   "sources": [
+    "small_box/result.json"
+   ]
+  },
+  {
+   "label": "new",
+   "runs": [
+    "re_tau_395"
+   ],
+   "description": "second $Re_\\tau$",
+   "Re_tau": 395.0,
+   "box": [
+    6.283185307179586,
+    3.141592653589793
+   ],
+   "grid": [
+    216,
+    360,
+    180
+   ],
+   "blocks": 32,
+   "block_time": 2.25,
+   "averaging_time": 72.0,
+   "precision": "single",
+   "uniform_scalars": 3,
+   "modulated": "profiles $m = 1$ at $kh = 0.5, 1, 2, 4$; profiles $m = 2$ at $kh = 4$; heated wall at $kh = 0.5, 1, 2, 4, 9, 13$; volumetric source at $kh = 2, 4$",
+   "scalar_names": [
+    "ref1_2",
+    "dev1_k0p5",
+    "dev1_k1",
+    "dev1_k2",
+    "dev1_k4",
+    "dev2_k4",
+    "wall_ref",
+    "wall_dev_k0p5",
+    "wall_dev_k1",
+    "wall_dev_k2",
+    "wall_dev_k4",
+    "wall_dev_k9",
+    "wall_dev_k13",
+    "src_k2",
+    "src_k4",
+    "F1"
+   ],
+   "startup": {
+    "velocity": 25.0,
+    "scalars": 12.0
+   },
+   "spacing": {
+    "dx_plus": 11.490084242296003,
+    "dz_plus": 6.894050545377602,
+    "dy_plus_wall": 0.32511821502080873,
+    "dy_plus_centre": 4.552471709109135,
+    "stretch": 2.0
+   },
+   "dt": 0.00045,
+   "dt_plus": 0.17775,
+   "cfl_max": 2.7321183779476135,
+   "cfl_max_by_run": {
+    "re_tau_395": 2.7321183779476135
+   },
+   "sources": [
+    "re_tau_395/result.json"
+   ]
+  }
+ ],
+ "cells": {
+  "nTbOneRaaLx": {
+   "value": 4.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "4",
+   "note": "Table I, row 'R1--R6' (realization_1, realization_2, realization_3, realization_4, realization_5, realization_6): L_x/(pi h)",
+   "sources": [
+    "realization_1/result.json:grid.lx"
+   ]
+  },
+  "nTbOneRaaLz": {
+   "value": 2.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I, row 'R1--R6' (realization_1, realization_2, realization_3, realization_4, realization_5, realization_6): L_z/(pi h)",
+   "sources": [
+    "realization_1/result.json:grid.lz"
+   ]
+  },
+  "nTbOneRaaNx": {
+   "value": 192,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "192",
+   "note": "Table I, row 'R1--R6' (realization_1, realization_2, realization_3, realization_4, realization_5, realization_6): grid points N_x",
+   "sources": [
+    "realization_1/result.json:grid.nx"
+   ]
+  },
+  "nTbOneRaaNy": {
+   "value": 216,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "216",
+   "note": "Table I, row 'R1--R6' (realization_1, realization_2, realization_3, realization_4, realization_5, realization_6): grid points N_y",
+   "sources": [
+    "realization_1/result.json:grid.ny"
+   ]
+  },
+  "nTbOneRaaNz": {
+   "value": 160,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "160",
+   "note": "Table I, row 'R1--R6' (realization_1, realization_2, realization_3, realization_4, realization_5, realization_6): grid points N_z",
+   "sources": [
+    "realization_1/result.json:grid.nz"
+   ]
+  },
+  "nTbOneRaaAvg": {
+   "value": 80.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "80",
+   "note": "Table I, row 'R1--R6' (realization_1, realization_2, realization_3, realization_4, realization_5, realization_6): averaging time in h/u_tau (blocks x block_time)",
+   "sources": [
+    "realization_1/result.json:blocks",
+    "realization_1/result.json:block_time"
+   ]
+  },
+  "nTbOneRaaBlocks": {
+   "value": 16,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "16",
+   "note": "Table I, row 'R1--R6' (realization_1, realization_2, realization_3, realization_4, realization_5, realization_6): blocks of the averaging",
+   "sources": [
+    "realization_1/result.json:blocks"
+   ]
+  },
+  "nTbOneRaaSuSca": {
+   "value": 40.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "40",
+   "note": "Table I, row 'R1--R6' (realization_1, realization_2, realization_3, realization_4, realization_5, realization_6): start-up, development of the scalars before averaging (h/u_tau)",
+   "sources": [
+    "realization_1/result.json:config.scalar_time or monitor[scalar_spinup]",
+    "realization_2/result.json:config.scalar_time or monitor[scalar_spinup]",
+    "realization_3/result.json:config.scalar_time or monitor[scalar_spinup]",
+    "realization_4/result.json:config.scalar_time or monitor[scalar_spinup]",
+    "realization_5/result.json:config.scalar_time or monitor[scalar_spinup]",
+    "realization_6/result.json:config.scalar_time or monitor[scalar_spinup]"
+   ]
+  },
+  "nTbOneRaaSuVel": {
+   "value": 60.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "60",
+   "note": "Table I, row 'R1--R6' (realization_1, realization_2, realization_3, realization_4, realization_5, realization_6): start-up, development of the velocity before the scalars start (h/u_tau)",
+   "sources": [
+    "realization_1/result.json:config.velocity_time or monitor[velocity_spinup]",
+    "realization_2/result.json:config.velocity_time or monitor[velocity_spinup]",
+    "realization_3/result.json:config.velocity_time or monitor[velocity_spinup]",
+    "realization_4/result.json:config.velocity_time or monitor[velocity_spinup]",
+    "realization_5/result.json:config.velocity_time or monitor[velocity_spinup]",
+    "realization_6/result.json:config.velocity_time or monitor[velocity_spinup]"
+   ]
+  },
+  "nTbOneRaaRe": {
+   "value": 180.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "180",
+   "note": "Table I, row 'R1--R6' (realization_1, realization_2, realization_3, realization_4, realization_5, realization_6): friction Reynolds number",
+   "sources": [
+    "realization_1/result.json:Re_tau"
+   ]
+  },
+  "nTbOneRaaProfAA": {
+   "value": 1,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "1",
+   "note": "Table I, row 'R1--R6' (realization_1, realization_2, realization_3, realization_4, realization_5, realization_6): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "realization_1/result.json:specs"
+   ]
+  },
+  "nTbOneRaaProfAB": {
+   "value": 8,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "8",
+   "note": "Table I, row 'R1--R6' (realization_1, realization_2, realization_3, realization_4, realization_5, realization_6): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "realization_1/result.json:specs"
+   ]
+  },
+  "nTbOneRaaProfAC": {
+   "value": [
+    2.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I, row 'R1--R6' (realization_1, realization_2, realization_3, realization_4, realization_5, realization_6): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "realization_1/result.json:specs"
+   ]
+  },
+  "nTbOneRaaWall": {
+   "value": [
+    2.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I, row 'R1--R6' (realization_1, realization_2, realization_3, realization_4, realization_5, realization_6): modulated scalars, wall (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "realization_1/result.json:specs"
+   ]
+  },
+  "nTbOneRabLx": {
+   "value": 4.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "4",
+   "note": "Table I, row 'R7, double precision' (realization_7_double): L_x/(pi h)",
+   "sources": [
+    "realization_7_double/result.json:grid.lx"
+   ]
+  },
+  "nTbOneRabLz": {
+   "value": 2.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I, row 'R7, double precision' (realization_7_double): L_z/(pi h)",
+   "sources": [
+    "realization_7_double/result.json:grid.lz"
+   ]
+  },
+  "nTbOneRabNx": {
+   "value": 192,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "192",
+   "note": "Table I, row 'R7, double precision' (realization_7_double): grid points N_x",
+   "sources": [
+    "realization_7_double/result.json:grid.nx"
+   ]
+  },
+  "nTbOneRabNy": {
+   "value": 216,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "216",
+   "note": "Table I, row 'R7, double precision' (realization_7_double): grid points N_y",
+   "sources": [
+    "realization_7_double/result.json:grid.ny"
+   ]
+  },
+  "nTbOneRabNz": {
+   "value": 160,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "160",
+   "note": "Table I, row 'R7, double precision' (realization_7_double): grid points N_z",
+   "sources": [
+    "realization_7_double/result.json:grid.nz"
+   ]
+  },
+  "nTbOneRabAvg": {
+   "value": 80.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "80",
+   "note": "Table I, row 'R7, double precision' (realization_7_double): averaging time in h/u_tau (blocks x block_time)",
+   "sources": [
+    "realization_7_double/result.json:blocks",
+    "realization_7_double/result.json:block_time"
+   ]
+  },
+  "nTbOneRabBlocks": {
+   "value": 16,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "16",
+   "note": "Table I, row 'R7, double precision' (realization_7_double): blocks of the averaging",
+   "sources": [
+    "realization_7_double/result.json:blocks"
+   ]
+  },
+  "nTbOneRabSuSca": {
+   "value": 40.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "40",
+   "note": "Table I, row 'R7, double precision' (realization_7_double): start-up, development of the scalars before averaging (h/u_tau)",
+   "sources": [
+    "realization_7_double/result.json:config.scalar_time or monitor[scalar_spinup]"
+   ]
+  },
+  "nTbOneRabSuVel": {
+   "value": 60.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "60",
+   "note": "Table I, row 'R7, double precision' (realization_7_double): start-up, development of the velocity before the scalars start (h/u_tau)",
+   "sources": [
+    "realization_7_double/result.json:config.velocity_time or monitor[velocity_spinup]"
+   ]
+  },
+  "nTbOneRabRe": {
+   "value": 180.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "180",
+   "note": "Table I, row 'R7, double precision' (realization_7_double): friction Reynolds number",
+   "sources": [
+    "realization_7_double/result.json:Re_tau"
+   ]
+  },
+  "nTbOneRabProfAA": {
+   "value": 1,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "1",
+   "note": "Table I, row 'R7, double precision' (realization_7_double): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "realization_7_double/result.json:specs"
+   ]
+  },
+  "nTbOneRabProfAB": {
+   "value": 8,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "8",
+   "note": "Table I, row 'R7, double precision' (realization_7_double): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "realization_7_double/result.json:specs"
+   ]
+  },
+  "nTbOneRabProfAC": {
+   "value": [
+    2.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I, row 'R7, double precision' (realization_7_double): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "realization_7_double/result.json:specs"
+   ]
+  },
+  "nTbOneRabWall": {
+   "value": [
+    2.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I, row 'R7, double precision' (realization_7_double): modulated scalars, wall (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "realization_7_double/result.json:specs"
+   ]
+  },
+  "nTbOneRacLx": {
+   "value": 4.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "4",
+   "note": "Table I, row 'R1, dense wall set' (wall_twelve_wavenumbers): L_x/(pi h)",
+   "sources": [
+    "wall_twelve_wavenumbers/result.json:grid.lx"
+   ]
+  },
+  "nTbOneRacLz": {
+   "value": 2.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I, row 'R1, dense wall set' (wall_twelve_wavenumbers): L_z/(pi h)",
+   "sources": [
+    "wall_twelve_wavenumbers/result.json:grid.lz"
+   ]
+  },
+  "nTbOneRacNx": {
+   "value": 192,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "192",
+   "note": "Table I, row 'R1, dense wall set' (wall_twelve_wavenumbers): grid points N_x",
+   "sources": [
+    "wall_twelve_wavenumbers/result.json:grid.nx"
+   ]
+  },
+  "nTbOneRacNy": {
+   "value": 216,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "216",
+   "note": "Table I, row 'R1, dense wall set' (wall_twelve_wavenumbers): grid points N_y",
+   "sources": [
+    "wall_twelve_wavenumbers/result.json:grid.ny"
+   ]
+  },
+  "nTbOneRacNz": {
+   "value": 160,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "160",
+   "note": "Table I, row 'R1, dense wall set' (wall_twelve_wavenumbers): grid points N_z",
+   "sources": [
+    "wall_twelve_wavenumbers/result.json:grid.nz"
+   ]
+  },
+  "nTbOneRacAvg": {
+   "value": 80.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "80",
+   "note": "Table I, row 'R1, dense wall set' (wall_twelve_wavenumbers): averaging time in h/u_tau (blocks x block_time)",
+   "sources": [
+    "wall_twelve_wavenumbers/result.json:blocks",
+    "wall_twelve_wavenumbers/result.json:block_time"
+   ]
+  },
+  "nTbOneRacBlocks": {
+   "value": 16,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "16",
+   "note": "Table I, row 'R1, dense wall set' (wall_twelve_wavenumbers): blocks of the averaging",
+   "sources": [
+    "wall_twelve_wavenumbers/result.json:blocks"
+   ]
+  },
+  "nTbOneRacSuSca": {
+   "value": 40.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "40",
+   "note": "Table I, row 'R1, dense wall set' (wall_twelve_wavenumbers): start-up, development of the scalars before averaging (h/u_tau)",
+   "sources": [
+    "wall_twelve_wavenumbers/result.json:config.scalar_time or monitor[scalar_spinup]"
+   ]
+  },
+  "nTbOneRacRe": {
+   "value": 180.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "180",
+   "note": "Table I, row 'R1, dense wall set' (wall_twelve_wavenumbers): friction Reynolds number",
+   "sources": [
+    "wall_twelve_wavenumbers/result.json:Re_tau"
+   ]
+  },
+  "nTbOneRacWall": {
+   "value": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "0.5, 1, \\ldots, 6",
+   "note": "Table I, row 'R1, dense wall set' (wall_twelve_wavenumbers): modulated scalars, wall (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "wall_twelve_wavenumbers/result.json:specs"
+   ]
+  },
+  "nTbOneRadLx": {
+   "value": 4.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "4",
+   "note": "Table I, row 'R1, long waves' (long_waves): L_x/(pi h)",
+   "sources": [
+    "long_waves/result.json:grid.lx"
+   ]
+  },
+  "nTbOneRadLz": {
+   "value": 2.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I, row 'R1, long waves' (long_waves): L_z/(pi h)",
+   "sources": [
+    "long_waves/result.json:grid.lz"
+   ]
+  },
+  "nTbOneRadNx": {
+   "value": 192,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "192",
+   "note": "Table I, row 'R1, long waves' (long_waves): grid points N_x",
+   "sources": [
+    "long_waves/result.json:grid.nx"
+   ]
+  },
+  "nTbOneRadNy": {
+   "value": 216,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "216",
+   "note": "Table I, row 'R1, long waves' (long_waves): grid points N_y",
+   "sources": [
+    "long_waves/result.json:grid.ny"
+   ]
+  },
+  "nTbOneRadNz": {
+   "value": 160,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "160",
+   "note": "Table I, row 'R1, long waves' (long_waves): grid points N_z",
+   "sources": [
+    "long_waves/result.json:grid.nz"
+   ]
+  },
+  "nTbOneRadAvg": {
+   "value": 80.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "80",
+   "note": "Table I, row 'R1, long waves' (long_waves): averaging time in h/u_tau (blocks x block_time)",
+   "sources": [
+    "long_waves/result.json:blocks",
+    "long_waves/result.json:block_time"
+   ]
+  },
+  "nTbOneRadBlocks": {
+   "value": 16,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "16",
+   "note": "Table I, row 'R1, long waves' (long_waves): blocks of the averaging",
+   "sources": [
+    "long_waves/result.json:blocks"
+   ]
+  },
+  "nTbOneRadSuSca": {
+   "value": 40.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "40",
+   "note": "Table I, row 'R1, long waves' (long_waves): start-up, development of the scalars before averaging (h/u_tau)",
+   "sources": [
+    "long_waves/result.json:config.scalar_time or monitor[scalar_spinup]"
+   ]
+  },
+  "nTbOneRadRe": {
+   "value": 180.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "180",
+   "note": "Table I, row 'R1, long waves' (long_waves): friction Reynolds number",
+   "sources": [
+    "long_waves/result.json:Re_tau"
+   ]
+  },
+  "nTbOneRadProfAA": {
+   "value": 1,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "1",
+   "note": "Table I, row 'R1, long waves' (long_waves): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "long_waves/result.json:specs"
+   ]
+  },
+  "nTbOneRadProfAB": {
+   "value": [
+    0.0625,
+    0.125,
+    0.25,
+    0.75,
+    1.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "0.0625, 0.125, 0.25, 0.75, 1",
+   "note": "Table I, row 'R1, long waves' (long_waves): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "long_waves/result.json:specs"
+   ]
+  },
+  "nTbOneRadProfBA": {
+   "value": 2,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I, row 'R1, long waves' (long_waves): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "long_waves/result.json:specs"
+   ]
+  },
+  "nTbOneRadProfBB": {
+   "value": 8,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "8",
+   "note": "Table I, row 'R1, long waves' (long_waves): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "long_waves/result.json:specs"
+   ]
+  },
+  "nTbOneRadProfBC": {
+   "value": [
+    0.25,
+    1.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "0.25, 1",
+   "note": "Table I, row 'R1, long waves' (long_waves): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "long_waves/result.json:specs"
+   ]
+  },
+  "nTbOneRadWall": {
+   "value": [
+    0.0625,
+    0.125,
+    0.25
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "0.0625, 0.125, 0.25",
+   "note": "Table I, row 'R1, long waves' (long_waves): modulated scalars, wall (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "long_waves/result.json:specs"
+   ]
+  },
+  "nTbOneRadSrc": {
+   "value": [
+    0.25,
+    1.0,
+    2.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "0.25, 1, 2",
+   "note": "Table I, row 'R1, long waves' (long_waves): modulated scalars, src (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "long_waves/result.json:specs"
+   ]
+  },
+  "nTbOneRaeLx": {
+   "value": 4.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "4",
+   "note": "Table I, row 'R1, refined grid' (wall_twelve_wavenumbers_fine_grid): L_x/(pi h)",
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json:grid.lx"
+   ]
+  },
+  "nTbOneRaeLz": {
+   "value": 2.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I, row 'R1, refined grid' (wall_twelve_wavenumbers_fine_grid): L_z/(pi h)",
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json:grid.lz"
+   ]
+  },
+  "nTbOneRaeNx": {
+   "value": 256,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "256",
+   "note": "Table I, row 'R1, refined grid' (wall_twelve_wavenumbers_fine_grid): grid points N_x",
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json:grid.nx"
+   ]
+  },
+  "nTbOneRaeNy": {
+   "value": 288,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "288",
+   "note": "Table I, row 'R1, refined grid' (wall_twelve_wavenumbers_fine_grid): grid points N_y",
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json:grid.ny"
+   ]
+  },
+  "nTbOneRaeNz": {
+   "value": 192,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "192",
+   "note": "Table I, row 'R1, refined grid' (wall_twelve_wavenumbers_fine_grid): grid points N_z",
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json:grid.nz"
+   ]
+  },
+  "nTbOneRaeAvg": {
+   "value": 30.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "30",
+   "note": "Table I, row 'R1, refined grid' (wall_twelve_wavenumbers_fine_grid): averaging time in h/u_tau (blocks x block_time)",
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json:blocks",
+    "wall_twelve_wavenumbers_fine_grid/result.json:block_time"
+   ]
+  },
+  "nTbOneRaeBlocks": {
+   "value": 6,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "6",
+   "note": "Table I, row 'R1, refined grid' (wall_twelve_wavenumbers_fine_grid): blocks of the averaging",
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json:blocks"
+   ]
+  },
+  "nTbOneRaeSuSca": {
+   "value": 15.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "15",
+   "note": "Table I, row 'R1, refined grid' (wall_twelve_wavenumbers_fine_grid): start-up, development of the scalars before averaging (h/u_tau)",
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json:config.scalar_time or monitor[scalar_spinup]"
+   ]
+  },
+  "nTbOneRaeRe": {
+   "value": 180.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "180",
+   "note": "Table I, row 'R1, refined grid' (wall_twelve_wavenumbers_fine_grid): friction Reynolds number",
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json:Re_tau"
+   ]
+  },
+  "nTbOneRaeWall": {
+   "value": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "0.5, 1, \\ldots, 6",
+   "note": "Table I, row 'R1, refined grid' (wall_twelve_wavenumbers_fine_grid): modulated scalars, wall (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json:specs"
+   ]
+  },
+  "nTbOneRafLx": {
+   "value": 4.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "4",
+   "note": "Table I, row 'R6, wavenumber sweep' (wavenumber_sweep): L_x/(pi h)",
+   "sources": [
+    "wavenumber_sweep/result.json:grid.lx"
+   ]
+  },
+  "nTbOneRafLz": {
+   "value": 2.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I, row 'R6, wavenumber sweep' (wavenumber_sweep): L_z/(pi h)",
+   "sources": [
+    "wavenumber_sweep/result.json:grid.lz"
+   ]
+  },
+  "nTbOneRafNx": {
+   "value": 192,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "192",
+   "note": "Table I, row 'R6, wavenumber sweep' (wavenumber_sweep): grid points N_x",
+   "sources": [
+    "wavenumber_sweep/result.json:grid.nx"
+   ]
+  },
+  "nTbOneRafNy": {
+   "value": 216,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "216",
+   "note": "Table I, row 'R6, wavenumber sweep' (wavenumber_sweep): grid points N_y",
+   "sources": [
+    "wavenumber_sweep/result.json:grid.ny"
+   ]
+  },
+  "nTbOneRafNz": {
+   "value": 160,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "160",
+   "note": "Table I, row 'R6, wavenumber sweep' (wavenumber_sweep): grid points N_z",
+   "sources": [
+    "wavenumber_sweep/result.json:grid.nz"
+   ]
+  },
+  "nTbOneRafAvg": {
+   "value": 80.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "80",
+   "note": "Table I, row 'R6, wavenumber sweep' (wavenumber_sweep): averaging time in h/u_tau (blocks x block_time)",
+   "sources": [
+    "wavenumber_sweep/result.json:blocks",
+    "wavenumber_sweep/result.json:block_time"
+   ]
+  },
+  "nTbOneRafBlocks": {
+   "value": 16,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "16",
+   "note": "Table I, row 'R6, wavenumber sweep' (wavenumber_sweep): blocks of the averaging",
+   "sources": [
+    "wavenumber_sweep/result.json:blocks"
+   ]
+  },
+  "nTbOneRafSuSca": {
+   "value": 40.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "40",
+   "note": "Table I, row 'R6, wavenumber sweep' (wavenumber_sweep): start-up, development of the scalars before averaging (h/u_tau)",
+   "sources": [
+    "wavenumber_sweep/result.json:config.scalar_time or monitor[scalar_spinup]"
+   ]
+  },
+  "nTbOneRafRe": {
+   "value": 180.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "180",
+   "note": "Table I, row 'R6, wavenumber sweep' (wavenumber_sweep): friction Reynolds number",
+   "sources": [
+    "wavenumber_sweep/result.json:Re_tau"
+   ]
+  },
+  "nTbOneRafProfAA": {
+   "value": [
+    1,
+    6
+   ],
+   "fmt": {
+    "kind": "str_list",
+    "args": []
+   },
+   "text": "1, 6",
+   "note": "Table I, row 'R6, wavenumber sweep' (wavenumber_sweep): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "wavenumber_sweep/result.json:specs"
+   ]
+  },
+  "nTbOneRafProfAB": {
+   "value": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "0.5, 1, 2, 4",
+   "note": "Table I, row 'R6, wavenumber sweep' (wavenumber_sweep): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "wavenumber_sweep/result.json:specs"
+   ]
+  },
+  "nTbOneRafWall": {
+   "value": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "0.5, 1, 2, 4",
+   "note": "Table I, row 'R6, wavenumber sweep' (wavenumber_sweep): modulated scalars, wall (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "wavenumber_sweep/result.json:specs"
+   ]
+  },
+  "nTbOneRagLx": {
+   "value": 2.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I, row 'new, half-size box' (small_box): L_x/(pi h)",
+   "sources": [
+    "small_box/result.json:grid.lx"
+   ]
+  },
+  "nTbOneRagNx": {
+   "value": 96,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "96",
+   "note": "Table I, row 'new, half-size box' (small_box): grid points N_x",
+   "sources": [
+    "small_box/result.json:grid.nx"
+   ]
+  },
+  "nTbOneRagNy": {
+   "value": 216,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "216",
+   "note": "Table I, row 'new, half-size box' (small_box): grid points N_y",
+   "sources": [
+    "small_box/result.json:grid.ny"
+   ]
+  },
+  "nTbOneRagNz": {
+   "value": 80,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "80",
+   "note": "Table I, row 'new, half-size box' (small_box): grid points N_z",
+   "sources": [
+    "small_box/result.json:grid.nz"
+   ]
+  },
+  "nTbOneRagAvg": {
+   "value": 80.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "80",
+   "note": "Table I, row 'new, half-size box' (small_box): averaging time in h/u_tau (blocks x block_time)",
+   "sources": [
+    "small_box/result.json:blocks",
+    "small_box/result.json:block_time"
+   ]
+  },
+  "nTbOneRagBlocks": {
+   "value": 16,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "16",
+   "note": "Table I, row 'new, half-size box' (small_box): blocks of the averaging",
+   "sources": [
+    "small_box/result.json:blocks"
+   ]
+  },
+  "nTbOneRagSuSca": {
+   "value": 40.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "40",
+   "note": "Table I, row 'new, half-size box' (small_box): start-up, development of the scalars before averaging (h/u_tau)",
+   "sources": [
+    "small_box/result.json:config.scalar_time or monitor[scalar_spinup]"
+   ]
+  },
+  "nTbOneRagSuVel": {
+   "value": 60.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "60",
+   "note": "Table I, row 'new, half-size box' (small_box): start-up, development of the velocity before the scalars start (h/u_tau)",
+   "sources": [
+    "small_box/result.json:config.velocity_time or monitor[velocity_spinup]"
+   ]
+  },
+  "nTbOneRagRe": {
+   "value": 180.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "180",
+   "note": "Table I, row 'new, half-size box' (small_box): friction Reynolds number",
+   "sources": [
+    "small_box/result.json:Re_tau"
+   ]
+  },
+  "nTbOneRagProfAA": {
+   "value": [
+    1,
+    6
+   ],
+   "fmt": {
+    "kind": "str_list",
+    "args": []
+   },
+   "text": "1, 6",
+   "note": "Table I, row 'new, half-size box' (small_box): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "small_box/result.json:specs"
+   ]
+  },
+  "nTbOneRagProfAB": {
+   "value": [
+    0.5,
+    1.0,
+    2.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "0.5, 1, 2",
+   "note": "Table I, row 'new, half-size box' (small_box): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "small_box/result.json:specs"
+   ]
+  },
+  "nTbOneRagWall": {
+   "value": [
+    0.5,
+    1.0,
+    2.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "0.5, 1, 2",
+   "note": "Table I, row 'new, half-size box' (small_box): modulated scalars, wall (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "small_box/result.json:specs"
+   ]
+  },
+  "nTbOneRahLx": {
+   "value": 2.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): L_x/(pi h)",
+   "sources": [
+    "re_tau_395/result.json:grid.lx"
+   ]
+  },
+  "nTbOneRahNx": {
+   "value": 216,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "216",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): grid points N_x",
+   "sources": [
+    "re_tau_395/result.json:grid.nx"
+   ]
+  },
+  "nTbOneRahNy": {
+   "value": 360,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "360",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): grid points N_y",
+   "sources": [
+    "re_tau_395/result.json:grid.ny"
+   ]
+  },
+  "nTbOneRahNz": {
+   "value": 180,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "180",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): grid points N_z",
+   "sources": [
+    "re_tau_395/result.json:grid.nz"
+   ]
+  },
+  "nTbOneRahAvg": {
+   "value": 72.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "72",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): averaging time in h/u_tau (blocks x block_time)",
+   "sources": [
+    "re_tau_395/result.json:blocks",
+    "re_tau_395/result.json:block_time"
+   ]
+  },
+  "nTbOneRahBlocks": {
+   "value": 32,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "32",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): blocks of the averaging",
+   "sources": [
+    "re_tau_395/result.json:blocks"
+   ]
+  },
+  "nTbOneRahSuSca": {
+   "value": 12.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "12",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): start-up, development of the scalars before averaging (h/u_tau)",
+   "sources": [
+    "re_tau_395/result.json:config.scalar_time or monitor[scalar_spinup]"
+   ]
+  },
+  "nTbOneRahSuVel": {
+   "value": 25.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "25",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): start-up, development of the velocity before the scalars start (h/u_tau)",
+   "sources": [
+    "re_tau_395/result.json:config.velocity_time or monitor[velocity_spinup]"
+   ]
+  },
+  "nTbOneRahRe": {
+   "value": 395.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "395",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): friction Reynolds number",
+   "sources": [
+    "re_tau_395/result.json:Re_tau"
+   ]
+  },
+  "nTbOneRahProfAA": {
+   "value": 1,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "1",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "re_tau_395/result.json:specs"
+   ]
+  },
+  "nTbOneRahProfAB": {
+   "value": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "0.5, 1, 2, 4",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "re_tau_395/result.json:specs"
+   ]
+  },
+  "nTbOneRahProfBA": {
+   "value": 2,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "re_tau_395/result.json:specs"
+   ]
+  },
+  "nTbOneRahProfBB": {
+   "value": [
+    4.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "4",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): modulated scalars, prof (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "re_tau_395/result.json:specs"
+   ]
+  },
+  "nTbOneRahWall": {
+   "value": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    9.0,
+    13.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "0.5, 1, 2, 4, 9, 13",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): modulated scalars, wall (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "re_tau_395/result.json:specs"
+   ]
+  },
+  "nTbOneRahSrc": {
+   "value": [
+    2.0,
+    4.0
+   ],
+   "fmt": {
+    "kind": "kh_set",
+    "args": []
+   },
+   "text": "2, 4",
+   "note": "Table I, row 'new, second $Re_\\\\tau$' (re_tau_395): modulated scalars, src (profile numbers m and wavenumbers kh)",
+   "sources": [
+    "re_tau_395/result.json:specs"
+   ]
+  },
+  "nTbOneSpADx": {
+   "value": 11.780972450961725,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "11.8",
+   "note": "Table I caption, grid a (R1--R6, R7, double precision, R1, dense wall set, R1, long waves, R6, wavenumber sweep, new, half-size box): Delta x+, collocation spacing",
+   "sources": [
+    "realization_1/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_2/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_3/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_4/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_5/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_6/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_7_double/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "wall_twelve_wavenumbers/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "long_waves/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "wavenumber_sweep/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "small_box/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)"
+   ]
+  },
+  "nTbOneSpADz": {
+   "value": 7.0685834705770345,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "7.07",
+   "note": "Table I caption, grid a (R1--R6, R7, double precision, R1, dense wall set, R1, long waves, R6, wavenumber sweep, new, half-size box): Delta z+, collocation spacing",
+   "sources": [
+    "realization_1/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_2/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_3/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_4/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_5/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_6/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_7_double/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "wall_twelve_wavenumbers/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "long_waves/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "wavenumber_sweep/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "small_box/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)"
+   ]
+  },
+  "nTbOneSpADyw": {
+   "value": 0.31013582084324476,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.31",
+   "note": "Table I caption, grid a (R1--R6, R7, double precision, R1, dense wall set, R1, long waves, R6, wavenumber sweep, new, half-size box): Delta y+ of the wall cell",
+   "sources": [
+    "realization_1/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_2/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_3/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_4/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_5/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_6/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_7_double/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "wall_twelve_wavenumbers/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "long_waves/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "wavenumber_sweep/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "small_box/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)"
+   ]
+  },
+  "nTbOneSpADyc": {
+   "value": 3.239343199340446,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "3.24",
+   "note": "Table I caption, grid a (R1--R6, R7, double precision, R1, dense wall set, R1, long waves, R6, wavenumber sweep, new, half-size box): Delta y+ of the centre cell",
+   "sources": [
+    "realization_1/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_2/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_3/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_4/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_5/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_6/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_7_double/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "wall_twelve_wavenumbers/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "long_waves/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "wavenumber_sweep/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "small_box/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)"
+   ]
+  },
+  "nTbOneSpAStr": {
+   "value": 1.85,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "1.85",
+   "note": "Table I caption, grid a (R1--R6, R7, double precision, R1, dense wall set, R1, long waves, R6, wavenumber sweep, new, half-size box): tanh stretching parameter of the cell faces",
+   "sources": [
+    "realization_1/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_2/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_3/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_4/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_5/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_6/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "realization_7_double/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "wall_twelve_wavenumbers/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "long_waves/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "wavenumber_sweep/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)",
+    "small_box/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)"
+   ]
+  },
+  "nTbOneSpBDx": {
+   "value": 8.835729338221293,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "8.84",
+   "note": "Table I caption, grid b (R1, refined grid): Delta x+, collocation spacing",
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)"
+   ]
+  },
+  "nTbOneSpBDz": {
+   "value": 5.8904862254808625,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "5.89",
+   "note": "Table I caption, grid b (R1, refined grid): Delta z+, collocation spacing",
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)"
+   ]
+  },
+  "nTbOneSpBDyw": {
+   "value": 0.23165222906844862,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.23",
+   "note": "Table I caption, grid b (R1, refined grid): Delta y+ of the wall cell",
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)"
+   ]
+  },
+  "nTbOneSpBDyc": {
+   "value": 2.4296113517347444,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.43",
+   "note": "Table I caption, grid b (R1, refined grid): Delta y+ of the centre cell",
+   "sources": [
+    "wall_twelve_wavenumbers_fine_grid/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)"
+   ]
+  },
+  "nTbOneSpCDx": {
+   "value": 11.490084242296003,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "11.5",
+   "note": "Table I caption, grid c (new, second $Re_\\tau$): Delta x+, collocation spacing",
+   "sources": [
+    "re_tau_395/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)"
+   ]
+  },
+  "nTbOneSpCDz": {
+   "value": 6.894050545377602,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "6.89",
+   "note": "Table I caption, grid c (new, second $Re_\\tau$): Delta z+, collocation spacing",
+   "sources": [
+    "re_tau_395/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)"
+   ]
+  },
+  "nTbOneSpCDyw": {
+   "value": 0.32511821502080873,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.33",
+   "note": "Table I caption, grid c (new, second $Re_\\tau$): Delta y+ of the wall cell",
+   "sources": [
+    "re_tau_395/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)"
+   ]
+  },
+  "nTbOneSpCDyc": {
+   "value": 4.552471709109135,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "4.55",
+   "note": "Table I caption, grid c (new, second $Re_\\tau$): Delta y+ of the centre cell",
+   "sources": [
+    "re_tau_395/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)"
+   ]
+  },
+  "nTbOneSpCStr": {
+   "value": 2.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "2",
+   "note": "Table I caption, grid c (new, second $Re_\\tau$): tanh stretching parameter of the cell faces",
+   "sources": [
+    "re_tau_395/result.json:grid (src/solver/channel_response.py Grid.build; raw_moments.npz:hc)"
+   ]
+  },
+  "nTbOneDtLow": {
+   "value": 0.18,
+   "fmt": {
+    "kind": "sig3",
+    "args": []
+   },
+   "text": "0.18",
+   "note": "Sec. II A: time step in wall units, Re_tau = 180 (Re_tau config.dt, every run)",
+   "sources": [
+    "realization_1/result.json:config.dt",
+    "realization_2/result.json:config.dt",
+    "realization_3/result.json:config.dt",
+    "realization_4/result.json:config.dt",
+    "realization_5/result.json:config.dt",
+    "realization_6/result.json:config.dt",
+    "realization_7_double/result.json:config.dt",
+    "wall_twelve_wavenumbers/result.json:config.dt",
+    "long_waves/result.json:config.dt",
+    "wall_twelve_wavenumbers_fine_grid/result.json:config.dt",
+    "wavenumber_sweep/result.json:config.dt",
+    "small_box/result.json:config.dt"
+   ]
+  },
+  "nTbOneDtHigh": {
+   "value": 0.17775,
+   "fmt": {
+    "kind": "sig3",
+    "args": []
+   },
+   "text": "0.178",
+   "note": "Sec. II A: time step in wall units, Re_tau = 395 (Re_tau config.dt, every run)",
+   "sources": [
+    "re_tau_395/result.json:config.dt"
+   ]
+  },
+  "nTbOneRestartT": {
+   "value": 180.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "180",
+   "note": "Sec. S1: time of the velocity field of R1 or R6 on which every continuation restarts its scalars (h/u_tau; result.json restart_time)",
+   "sources": [
+    "wall_twelve_wavenumbers/result.json:restart_time",
+    "long_waves/result.json:restart_time",
+    "wall_twelve_wavenumbers_fine_grid/result.json:restart_time",
+    "wavenumber_sweep/result.json:restart_time"
+   ]
+  },
+  "nTbOneCflMax": {
+   "value": 2.7321183779476135,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.73",
+   "note": "Sec. II A: largest Courant number recorded in any run of Table I (CFL_max over the averaging samples and every monitor record)",
+   "sources": [
+    "realization_1/result.json:CFL_max, monitor[*].CFL",
+    "realization_2/result.json:CFL_max, monitor[*].CFL",
+    "realization_3/result.json:CFL_max, monitor[*].CFL",
+    "realization_4/result.json:CFL_max, monitor[*].CFL",
+    "realization_5/result.json:CFL_max, monitor[*].CFL",
+    "realization_6/result.json:CFL_max, monitor[*].CFL",
+    "realization_7_double/result.json:CFL_max, monitor[*].CFL",
+    "wall_twelve_wavenumbers/result.json:CFL_max, monitor[*].CFL",
+    "long_waves/result.json:CFL_max, monitor[*].CFL",
+    "wall_twelve_wavenumbers_fine_grid/result.json:CFL_max, monitor[*].CFL",
+    "wavenumber_sweep/result.json:CFL_max, monitor[*].CFL",
+    "small_box/result.json:CFL_max, monitor[*].CFL",
+    "re_tau_395/result.json:CFL_max, monitor[*].CFL"
+   ]
+  }
+ }
+}

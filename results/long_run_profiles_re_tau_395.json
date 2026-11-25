@@ -1,0 +1,2466 @@
+{
+ "definition": "Profiles and band quantities of every case of the long-wave run and of the run at Re_tau = 395, beyond the scores.\n\n    python3 src/long_run_profiles.py [long_waves re_tau_395_blocks_1_16 re_tau_395]\n\nprediction_scores.py scores these runs against their recorded predictions; this module writes, with the same\ndefinitions and the same data, the per-case quantities that the scores do not store. For every modulated case of\nthe run's recorded prediction file (data/dns_moments/recorded_predictions/predictions_<run>.json: modulated_cases)\nand every uniform member:\n  * the band rate ratio R on the original weights (must equal rate_over_conventional_x/y of\n    results/prediction_scores_<run>.json, asserted);\n  * the local ratio Re r_c/r0 and the local phase on the lower half of the grid (y+ and y/h), |q| and the gap mask of\n    `response_profiles.gap_mask` (|q| below GAP_FRACTION of its band maximum, and the two ends of a segment between\n    adjacent complex samples whose point closest to zero is inside the segment and nearer to zero than that;\n    unchanged by a common phase factor); the unmasked extrema and the displayed range; the share of the band left out\n    by cell width and by flux weight w|q|^2;\n  * the band phase of the removal term relative to -q (argument of the complex band rate) and the part that no real\n    rate can represent, ||Im(r_c) q||_w/||D||_w (as in removal_relaxation.py);\n  * the budget residual in its two pressure forms (`response_profiles.residual_terms`): the stored residual (pressure\n    scrambling plus pressure diffusion) over the removal, ||res||_w/||D||_w, which must equal\n    `short_run_validation.budget_closure` (asserted), and the imbalance e = A - N - D of the force-form budget the rate\n    uses (A = storage + advection, N = production + transport + source covariance, D = force-form removal),\n    ||e||_w/||D||_w; the band rate ratio evaluated on D (measured, scored) and on A - N (the imbalance counted as\n    removal), and their difference R(A - N) - R(D) = -Re<q, e>_w / sum w|q|^2 r0 (positive: the ratio rises);\n  * the flux rebuilt from production and transport summed term by term, (P + T)/(ikU + r0), and with the source\n    covariance, (P + T + F)/(ikU + r0), beside the rebuild from the drive (must equal rebuilt_error of the scores).\nBand 5 <= y+ <= 60 of the heated-wall side; conventional rate r0 of the uniform-heat-flux scalar F1_A of the same\nrun, as in conventional_rate.py and prediction_scores.py. re_tau_395_blocks_1_16 is the first 36 h/u_tau of the run\nat Re_tau = 395 (blocks 1-16), re_tau_395 the full 72 h/u_tau (blocks 1-32).\n\nFor a run whose predictions recorded a comparison at equal k+ with Re_tau = 180 (wall_unit_collapse of the recorded\npredictions, the runs at Re_tau = 395), `collapse_sensitivity` rebuilds that Re_tau = 180 reference exactly as\npredictions.reference_curves and predictions.collapse built it (the same runs, family rule, k+ rounded to 1e-9 with\nduplicates averaged, linear interpolation in log k+), once from the measured ratios R(D), which must reproduce the\nrecorded values (asserted), and once from R(A - N); per case it writes the recorded value, the measured R(D) and\nR(A - N), the reference with the imbalance counted as removal, the measured difference R(D) - recorded and the\ndifference with the imbalance counted as removal on both sides. This is a sensitivity of the measured difference\nbetween the two Reynolds numbers; the recorded predictions and their scores use R(D) only.\n\nOutputs: results/long_run_profiles_<run>.{json,npz}.\n",
+ "run": "re_tau_395",
+ "Re_tau": 395.0,
+ "gap_fraction": 0.05,
+ "cases": {
+  "dev1_k0p5": {
+   "kh": 0.5,
+   "Re_tau": 395.0,
+   "k_plus": 0.0012658227848101266,
+   "band_ratio_x": 0.9638586047482776,
+   "band_phase_x": 13.838105828266258,
+   "quadrature_x": 0.2386220960742737,
+   "local_ratio_unmasked_x": [
+    0.8980291211059446,
+    1.0605957124560357
+   ],
+   "local_ratio_shown_x": [
+    0.8980291211059446,
+    1.0605957124560357
+   ],
+   "local_phase_shown_x": [
+    1.4811658405099817,
+    16.58492551780693
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.19997442983054753,
+   "closest_approach_to_zero_x": null,
+   "residual_over_removal_x": 0.0029961840880903057,
+   "residual_force_over_removal_x": 0.002996184088090548,
+   "rate_ratio_residual_as_removal_x": 0.9666420968160042,
+   "change_residual_as_removal_x": 0.002783492067726434,
+   "rebuilt_drive_x": {
+    "error": 0.22176814740278647,
+    "amplitude": 1.0897501562027,
+    "phase": 10.57039850307661
+   },
+   "rebuilt_production_transport_x": {
+    "error": 0.22089153680145307,
+    "amplitude": 1.092712018575868,
+    "phase": 10.429055565754789
+   },
+   "rebuilt_production_transport_source_x": {
+    "error": 0.22163214304195217,
+    "amplitude": 1.0918485476880557,
+    "phase": 10.505634536081248
+   },
+   "gap_fraction_of_band_shear_production": 0.0,
+   "gap_norm_weight_fraction_shear_production": 0.0,
+   "band_ratio_y": 1.0634306960311877,
+   "band_phase_y": 5.749388994614552,
+   "quadrature_y": 0.11489857344058138,
+   "local_ratio_unmasked_y": [
+    1.0299320782795485,
+    2.5411301163273112
+   ],
+   "local_ratio_shown_y": [
+    1.0299320782795485,
+    1.327928775381197
+   ],
+   "local_phase_shown_y": [
+    1.6808874861079548,
+    10.854965943846834
+   ],
+   "gap_heights_y": [
+    [
+     5.033397313179844,
+     "small"
+    ],
+    [
+     5.466752639979116,
+     "small"
+    ],
+    [
+     5.909360481410925,
+     "small"
+    ],
+    [
+     6.3614075333838995,
+     "small"
+    ],
+    [
+     6.823083778885626,
+     "small"
+    ],
+    [
+     7.294582524258689,
+     "small"
+    ],
+    [
+     7.776100434822335,
+     "small"
+    ],
+    [
+     8.267837569771944,
+     "small"
+    ],
+    [
+     8.76999741628743,
+     "small"
+    ]
+   ],
+   "gap_fraction_of_band_y": 0.07525521470088947,
+   "gap_norm_weight_fraction_y": 0.00018732615888173305,
+   "min_abs_q_over_band_max_y": 0.011697847503925683,
+   "closest_approach_to_zero_y": null,
+   "residual_over_removal_y": 0.0019541831702315545,
+   "residual_force_over_removal_y": 0.0017731705107665668,
+   "rate_ratio_residual_as_removal_y": 1.065283653122972,
+   "change_residual_as_removal_y": 0.0018529570917842353,
+   "rebuilt_drive_y": {
+    "error": 0.13047212244289613,
+    "amplitude": 1.0840086239286528,
+    "phase": 4.233239377046661
+   },
+   "rebuilt_production_transport_y": {
+    "error": 0.13156283564118398,
+    "amplitude": 1.0858750201023095,
+    "phase": 4.223227161701716
+   },
+   "rebuilt_production_transport_source_y": {
+    "error": 0.13156283565302695,
+    "amplitude": 1.0858750201199585,
+    "phase": 4.223227161515429
+   },
+   "budget_closure_x": 0.0029961840880903057,
+   "budget_closure_y": 0.0019541831702315545
+  },
+  "dev1_k1": {
+   "kh": 1.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.002531645569620253,
+   "band_ratio_x": 1.016304881638703,
+   "band_phase_x": 17.05040484537483,
+   "quadrature_x": 0.2923506003000236,
+   "local_ratio_unmasked_x": [
+    0.9624835295875205,
+    1.0694759209913305
+   ],
+   "local_ratio_shown_x": [
+    0.9624835295875205,
+    1.0694759209913305
+   ],
+   "local_phase_shown_x": [
+    2.042631873638379,
+    20.349761739420252
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.23530186680815235,
+   "closest_approach_to_zero_x": null,
+   "residual_over_removal_x": 0.0032783599964659295,
+   "residual_force_over_removal_x": 0.0032783599964661004,
+   "rate_ratio_residual_as_removal_x": 1.019594960632194,
+   "change_residual_as_removal_x": 0.0032900789934908747,
+   "rebuilt_drive_x": {
+    "error": 0.2229696020618057,
+    "amplitude": 1.171672143458599,
+    "phase": 7.052556130409686
+   },
+   "rebuilt_production_transport_x": {
+    "error": 0.22312369087838796,
+    "amplitude": 1.174356353053559,
+    "phase": 6.873778703131538
+   },
+   "rebuilt_production_transport_source_x": {
+    "error": 0.22317535780492806,
+    "amplitude": 1.173229628332296,
+    "phase": 6.9712626756304426
+   },
+   "gap_fraction_of_band_shear_production": 0.0,
+   "gap_norm_weight_fraction_shear_production": 0.0,
+   "band_ratio_y": 1.150647853608676,
+   "band_phase_y": -0.5122543228703257,
+   "quadrature_y": 0.0435465481239038,
+   "local_ratio_unmasked_y": [
+    1.0709891741995619,
+    2.6127473766178495
+   ],
+   "local_ratio_shown_y": [
+    1.0709891741995619,
+    1.573373213950847
+   ],
+   "local_phase_shown_y": [
+    -2.4736049822358286,
+    5.416475605312817
+   ],
+   "gap_heights_y": [
+    [
+     5.033397313179844,
+     "small"
+    ],
+    [
+     5.466752639979116,
+     "small"
+    ],
+    [
+     5.909360481410925,
+     "small"
+    ],
+    [
+     6.3614075333838995,
+     "small"
+    ],
+    [
+     6.823083778885626,
+     "small"
+    ],
+    [
+     7.294582524258689,
+     "small"
+    ],
+    [
+     7.776100434822335,
+     "small"
+    ],
+    [
+     8.267837569771944,
+     "small"
+    ]
+   ],
+   "gap_fraction_of_band_y": 0.06617342565315612,
+   "gap_norm_weight_fraction_y": 0.0001639956172352088,
+   "min_abs_q_over_band_max_y": 0.013540524322538232,
+   "closest_approach_to_zero_y": null,
+   "residual_over_removal_y": 0.0019250499324083366,
+   "residual_force_over_removal_y": 0.001924255850492748,
+   "rate_ratio_residual_as_removal_y": 1.1528699185224502,
+   "change_residual_as_removal_y": 0.002222064913774302,
+   "rebuilt_drive_y": {
+    "error": 0.1568876211106823,
+    "amplitude": 1.0990541170856403,
+    "phase": -3.3592861285322737
+   },
+   "rebuilt_production_transport_y": {
+    "error": 0.15824453988766796,
+    "amplitude": 1.1009351626259092,
+    "phase": -3.3859698670127902
+   },
+   "rebuilt_production_transport_source_y": {
+    "error": 0.15824453989982878,
+    "amplitude": 1.10093516263843,
+    "phase": -3.385969867223299
+   },
+   "budget_closure_x": 0.0032783599964659295,
+   "budget_closure_y": 0.0019250499324083366
+  },
+  "dev1_k2": {
+   "kh": 2.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.005063291139240506,
+   "band_ratio_x": 1.050995788757043,
+   "band_phase_x": 17.751139863244926,
+   "quadrature_x": 0.3025885949291157,
+   "local_ratio_unmasked_x": [
+    1.021528187825197,
+    1.0696832914957488
+   ],
+   "local_ratio_shown_x": [
+    1.021528187825197,
+    1.0696832914957488
+   ],
+   "local_phase_shown_x": [
+    4.21854402265815,
+    19.34124453710038
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.26820943798057,
+   "closest_approach_to_zero_x": {
+    "over_band_max": 0.9778205557365828,
+    "between_y_plus": [
+     52.731007059884256,
+     54.11972110519077
+    ],
+    "t": 0.14442463179004617
+   },
+   "residual_over_removal_x": 0.003780590739430087,
+   "residual_force_over_removal_x": 0.0037805907394301837,
+   "rate_ratio_residual_as_removal_x": 1.0549822030609617,
+   "change_residual_as_removal_x": 0.003986414303918773,
+   "rebuilt_drive_x": {
+    "error": 0.15467662789669062,
+    "amplitude": 1.1457610905655504,
+    "phase": 2.48797394412073
+   },
+   "rebuilt_production_transport_x": {
+    "error": 0.15634876693849303,
+    "amplitude": 1.1486255298145223,
+    "phase": 2.290358833064591
+   },
+   "rebuilt_production_transport_source_x": {
+    "error": 0.15490263536008467,
+    "amplitude": 1.1465249564925803,
+    "phase": 2.4065975790436114
+   },
+   "gap_fraction_of_band_shear_production": 0.0,
+   "gap_norm_weight_fraction_shear_production": 0.0,
+   "band_ratio_y": 1.1321327547978555,
+   "band_phase_y": -9.157911809023021,
+   "quadrature_y": 0.15364921324613878,
+   "local_ratio_unmasked_y": [
+    1.024783926689087,
+    2.690614997836023
+   ],
+   "local_ratio_shown_y": [
+    1.024783926689087,
+    1.651141859270602
+   ],
+   "local_phase_shown_y": [
+    -10.10936786494093,
+    -5.471887906511372
+   ],
+   "gap_heights_y": [
+    [
+     5.033397313179844,
+     "small"
+    ],
+    [
+     5.466752639979116,
+     "small"
+    ],
+    [
+     5.909360481410925,
+     "small"
+    ],
+    [
+     6.3614075333838995,
+     "small"
+    ],
+    [
+     6.823083778885626,
+     "small"
+    ],
+    [
+     7.294582524258689,
+     "small"
+    ],
+    [
+     7.776100434822335,
+     "small"
+    ]
+   ],
+   "gap_fraction_of_band_y": 0.05728001749510232,
+   "gap_norm_weight_fraction_y": 0.0001522060122991166,
+   "min_abs_q_over_band_max_y": 0.016495895583404932,
+   "closest_approach_to_zero_y": null,
+   "residual_over_removal_y": 0.002121033017225488,
+   "residual_force_over_removal_y": 0.0021203017757796577,
+   "rate_ratio_residual_as_removal_y": 1.1346562752136464,
+   "change_residual_as_removal_y": 0.0025235204157911806,
+   "rebuilt_drive_y": {
+    "error": 0.17349930500961125,
+    "amplitude": 0.980373665869241,
+    "phase": -7.518934848378478
+   },
+   "rebuilt_production_transport_y": {
+    "error": 0.17414676241306673,
+    "amplitude": 0.981662864672272,
+    "phase": -7.574621435389704
+   },
+   "rebuilt_production_transport_source_y": {
+    "error": 0.17414676241617383,
+    "amplitude": 0.9816628646748482,
+    "phase": -7.574621435452886
+   },
+   "budget_closure_x": 0.003780590739430087,
+   "budget_closure_y": 0.002121033017225488
+  },
+  "dev1_k4": {
+   "kh": 4.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.010126582278481013,
+   "band_ratio_x": 1.0435986108250477,
+   "band_phase_x": 12.26419110111651,
+   "quadrature_x": 0.21365480392797112,
+   "local_ratio_unmasked_x": [
+    0.9838908757567226,
+    1.081197994979293
+   ],
+   "local_ratio_shown_x": [
+    0.9838908757567226,
+    1.081197994979293
+   ],
+   "local_phase_shown_x": [
+    6.033889699966546,
+    14.021733637062564
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.25935787562403373,
+   "closest_approach_to_zero_x": null,
+   "residual_over_removal_x": 0.004234503783556092,
+   "residual_force_over_removal_x": 0.004234503783556191,
+   "rate_ratio_residual_as_removal_x": 1.047906238691712,
+   "change_residual_as_removal_x": 0.0043076278666642764,
+   "rebuilt_drive_x": {
+    "error": 0.061642873318677203,
+    "amplitude": 1.0582599527573917,
+    "phase": 0.23842027153943868
+   },
+   "rebuilt_production_transport_x": {
+    "error": 0.06450855547489934,
+    "amplitude": 1.061612742740512,
+    "phase": 0.07795437760018903
+   },
+   "rebuilt_production_transport_source_x": {
+    "error": 0.06176778531198104,
+    "amplitude": 1.0583986375087722,
+    "phase": 0.17919254485156635
+   },
+   "gap_fraction_of_band_shear_production": 0.0,
+   "gap_norm_weight_fraction_shear_production": 0.0,
+   "band_ratio_y": 1.0220722136436704,
+   "band_phase_y": -18.35720259691484,
+   "quadrature_y": 0.3081702763632094,
+   "local_ratio_unmasked_y": [
+    0.8852932933628547,
+    2.671855427026313
+   ],
+   "local_ratio_shown_y": [
+    0.8852932933628547,
+    1.6780021429907372
+   ],
+   "local_phase_shown_y": [
+    -19.76847711581451,
+    -14.554199794183189
+   ],
+   "gap_heights_y": [
+    [
+     5.033397313179844,
+     "small"
+    ],
+    [
+     5.466752639979116,
+     "small"
+    ],
+    [
+     5.909360481410925,
+     "small"
+    ],
+    [
+     6.3614075333838995,
+     "small"
+    ],
+    [
+     6.823083778885626,
+     "small"
+    ]
+   ],
+   "gap_fraction_of_band_y": 0.040043714233183855,
+   "gap_norm_weight_fraction_y": 9.501015541707591e-05,
+   "min_abs_q_over_band_max_y": 0.02076684106512293,
+   "closest_approach_to_zero_y": null,
+   "residual_over_removal_y": 0.002390549422279351,
+   "residual_force_over_removal_y": 0.002192137512292067,
+   "rate_ratio_residual_as_removal_y": 1.0245320778345555,
+   "change_residual_as_removal_y": 0.002459864190885064,
+   "rebuilt_drive_y": {
+    "error": 0.15287927156830075,
+    "amplitude": 0.8923757757195316,
+    "phase": -3.9532397985587493
+   },
+   "rebuilt_production_transport_y": {
+    "error": 0.1530904836506937,
+    "amplitude": 0.892732221925427,
+    "phase": -4.010694022058509
+   },
+   "rebuilt_production_transport_source_y": {
+    "error": 0.1530904836532934,
+    "amplitude": 0.8927322219185759,
+    "phase": -4.0106940215596785
+   },
+   "budget_closure_x": 0.004234503783556092,
+   "budget_closure_y": 0.002390549422279351
+  },
+  "dev2_k4": {
+   "kh": 4.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.010126582278481013,
+   "band_ratio_x": 1.0432939632418488,
+   "band_phase_x": 12.135541486673407,
+   "quadrature_x": 0.21209101685140608,
+   "local_ratio_unmasked_x": [
+    0.9823748833435695,
+    1.080432373434111
+   ],
+   "local_ratio_shown_x": [
+    0.9823748833435695,
+    1.080432373434111
+   ],
+   "local_phase_shown_x": [
+    6.03350916215191,
+    14.05030662023172
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.2670418144712841,
+   "closest_approach_to_zero_x": {
+    "over_band_max": 0.9822944136936795,
+    "between_y_plus": [
+     35.80438204030337,
+     36.86861380050552
+    ],
+    "t": 0.15140382752065298
+   },
+   "residual_over_removal_x": 0.004236452963455394,
+   "residual_force_over_removal_x": 0.00423645296345547,
+   "rate_ratio_residual_as_removal_x": 1.0476088475512204,
+   "change_residual_as_removal_x": 0.004314884309371658,
+   "rebuilt_drive_x": {
+    "error": 0.06156666201066538,
+    "amplitude": 1.0579142528759582,
+    "phase": 0.2409941696536536
+   },
+   "rebuilt_production_transport_x": {
+    "error": 0.06442378325089052,
+    "amplitude": 1.0612904840701383,
+    "phase": 0.08156377602067741
+   },
+   "rebuilt_production_transport_source_x": {
+    "error": 0.06170549479613935,
+    "amplitude": 1.0580687924876415,
+    "phase": 0.18162293462508194
+   },
+   "gap_fraction_of_band_shear_production": 0.0,
+   "gap_norm_weight_fraction_shear_production": 0.0,
+   "band_ratio_y": 1.0266680453653478,
+   "band_phase_y": -18.10018232685252,
+   "quadrature_y": 0.30419166914428686,
+   "local_ratio_unmasked_y": [
+    0.8881577315876034,
+    2.6674716145043833
+   ],
+   "local_ratio_shown_y": [
+    0.8881577315876034,
+    1.674233082414057
+   ],
+   "local_phase_shown_y": [
+    -19.39934304487774,
+    -14.518556702528512
+   ],
+   "gap_heights_y": [
+    [
+     5.033397313179844,
+     "small"
+    ],
+    [
+     5.466752639979116,
+     "small"
+    ],
+    [
+     5.909360481410925,
+     "small"
+    ],
+    [
+     6.3614075333838995,
+     "small"
+    ],
+    [
+     6.823083778885626,
+     "small"
+    ]
+   ],
+   "gap_fraction_of_band_y": 0.040043714233183855,
+   "gap_norm_weight_fraction_y": 0.0001028240728571136,
+   "min_abs_q_over_band_max_y": 0.022214653778568585,
+   "closest_approach_to_zero_y": null,
+   "residual_over_removal_y": 0.0023828586656049846,
+   "residual_force_over_removal_y": 0.0021547062397562298,
+   "rate_ratio_residual_as_removal_y": 1.0290968333173083,
+   "change_residual_as_removal_y": 0.0024287879519604427,
+   "rebuilt_drive_y": {
+    "error": 0.15292877970291066,
+    "amplitude": 0.8941340963779258,
+    "phase": -4.055678296363242
+   },
+   "rebuilt_production_transport_y": {
+    "error": 0.15313611984430628,
+    "amplitude": 0.894511398293566,
+    "phase": -4.111939545273355
+   },
+   "rebuilt_production_transport_source_y": {
+    "error": 0.15313611984698342,
+    "amplitude": 0.8945113982861382,
+    "phase": -4.11193954474986
+   },
+   "budget_closure_x": 0.004236452963455394,
+   "budget_closure_y": 0.0023828586656049846
+  },
+  "src_k2": {
+   "kh": 2.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.005063291139240506,
+   "band_ratio_x": 1.0394171554413592,
+   "band_phase_x": 8.929837167975512,
+   "quadrature_x": 0.1687535822919506,
+   "local_ratio_unmasked_x": [
+    0.9396629603091554,
+    1.210902786666484
+   ],
+   "local_ratio_shown_x": [
+    0.9396629603091554,
+    1.210902786666484
+   ],
+   "local_phase_shown_x": [
+    -5.434434990142624,
+    12.737553243855096
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.26012818451889697,
+   "closest_approach_to_zero_x": {
+    "over_band_max": 0.9997134115941629,
+    "between_y_plus": [
+     15.04337804169553,
+     15.687772355919359
+    ],
+    "t": 0.3752582893812553
+   },
+   "residual_over_removal_x": 0.00532476351739568,
+   "residual_force_over_removal_x": 0.005324763517395747,
+   "rate_ratio_residual_as_removal_x": 1.0438085811994382,
+   "change_residual_as_removal_x": 0.00439142575807927,
+   "rebuilt_drive_x": {
+    "error": 0.10752250351950073,
+    "amplitude": 1.0814550427154463,
+    "phase": 1.6068724053169718
+   },
+   "rebuilt_production_transport_x": {
+    "error": 0.10764704124886226,
+    "amplitude": 1.0832622395200135,
+    "phase": 1.5273087870347761
+   },
+   "rebuilt_production_transport_source_x": {
+    "error": 0.10764704124886212,
+    "amplitude": 1.0832622395200133,
+    "phase": 1.5273087870347772
+   },
+   "gap_fraction_of_band_shear_production": 0.0,
+   "gap_norm_weight_fraction_shear_production": 0.0,
+   "band_ratio_y": 1.081531816676804,
+   "band_phase_y": -6.970863670890254,
+   "quadrature_y": 0.23637554748245873,
+   "local_ratio_unmasked_y": [
+    0.9965517428453975,
+    1.8726286126970166
+   ],
+   "local_ratio_shown_y": [
+    0.9965517428453975,
+    1.8726286126970166
+   ],
+   "local_phase_shown_y": [
+    -32.790754094227786,
+    -1.028100507080701
+   ],
+   "gap_heights_y": [],
+   "gap_fraction_of_band_y": 0.0,
+   "gap_norm_weight_fraction_y": 0.0,
+   "min_abs_q_over_band_max_y": 0.11020675519714473,
+   "closest_approach_to_zero_y": {
+    "over_band_max": 0.9994279297812517,
+    "between_y_plus": [
+     27.110307000313185,
+     28.00165548194665
+    ],
+    "t": 0.8898553449965736
+   },
+   "residual_over_removal_y": 0.003032030620571752,
+   "residual_force_over_removal_y": 0.0025449562269012757,
+   "rate_ratio_residual_as_removal_y": 1.0836824211606735,
+   "change_residual_as_removal_y": 0.0021506044838692784,
+   "rebuilt_drive_y": {
+    "error": 0.14847151955587706,
+    "amplitude": 1.0021165568065091,
+    "phase": -6.072806300050476
+   },
+   "rebuilt_production_transport_y": {
+    "error": 0.14839169374300382,
+    "amplitude": 1.0034156921083899,
+    "phase": -6.108815914118369
+   },
+   "rebuilt_production_transport_source_y": {
+    "error": 0.14839169374300382,
+    "amplitude": 1.0034156921083899,
+    "phase": -6.108815914118369
+   },
+   "budget_closure_x": 0.00532476351739568,
+   "budget_closure_y": 0.003032030620571752
+  },
+  "src_k4": {
+   "kh": 4.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.010126582278481013,
+   "band_ratio_x": 1.0697649232483668,
+   "band_phase_x": 3.156882765567433,
+   "quadrature_x": 0.10810433678858168,
+   "local_ratio_unmasked_x": [
+    0.9413235064367733,
+    1.233910250588539
+   ],
+   "local_ratio_shown_x": [
+    0.9413235064367733,
+    1.233910250588539
+   ],
+   "local_phase_shown_x": [
+    -15.512690692743412,
+    7.760249117255125
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.15475565222797538,
+   "closest_approach_to_zero_x": null,
+   "residual_over_removal_x": 0.006491080602671424,
+   "residual_force_over_removal_x": 0.006491080602671506,
+   "rate_ratio_residual_as_removal_x": 1.0750273454978836,
+   "change_residual_as_removal_x": 0.005262422249517007,
+   "rebuilt_drive_x": {
+    "error": 0.05442431679674069,
+    "amplitude": 1.0241679364585528,
+    "phase": -0.8500908277739567
+   },
+   "rebuilt_production_transport_x": {
+    "error": 0.05370014783024336,
+    "amplitude": 1.0252055282105175,
+    "phase": -0.9326082157871789
+   },
+   "rebuilt_production_transport_source_x": {
+    "error": 0.0537001478302433,
+    "amplitude": 1.0252055282105175,
+    "phase": -0.9326082157871787
+   },
+   "gap_fraction_of_band_shear_production": 0.026993814234161723,
+   "gap_norm_weight_fraction_shear_production": 0.0002752943043190876,
+   "band_ratio_y": 0.9917932658189073,
+   "band_phase_y": -15.566954434362614,
+   "quadrature_y": 0.3437595386138426,
+   "local_ratio_unmasked_y": [
+    0.8383734635471896,
+    2.074853185587215
+   ],
+   "local_ratio_shown_y": [
+    0.8383734635471896,
+    2.074853185587215
+   ],
+   "local_phase_shown_y": [
+    -34.19518131160141,
+    -7.280354974491981
+   ],
+   "gap_heights_y": [],
+   "gap_fraction_of_band_y": 0.0,
+   "gap_norm_weight_fraction_y": 0.0,
+   "min_abs_q_over_band_max_y": 0.11933061381167191,
+   "closest_approach_to_zero_y": {
+    "over_band_max": 0.9994146429338068,
+    "between_y_plus": [
+     19.844441068906356,
+     20.58806620958327
+    ],
+    "t": 0.245573211576243
+   },
+   "residual_over_removal_y": 0.0038649881388335395,
+   "residual_force_over_removal_y": 0.003137410034506915,
+   "rate_ratio_residual_as_removal_y": 0.9940283777197859,
+   "change_residual_as_removal_y": 0.0022351119008784393,
+   "rebuilt_drive_y": {
+    "error": 0.18671488034706274,
+    "amplitude": 0.8937412400479684,
+    "phase": -5.3086223643926065
+   },
+   "rebuilt_production_transport_y": {
+    "error": 0.1858792160341049,
+    "amplitude": 0.8945391093538715,
+    "phase": -5.353531884554723
+   },
+   "rebuilt_production_transport_source_y": {
+    "error": 0.1858792160341049,
+    "amplitude": 0.8945391093538715,
+    "phase": -5.353531884554723
+   },
+   "budget_closure_x": 0.006491080602671424,
+   "budget_closure_y": 0.0038649881388335395
+  },
+  "wall_dev_k0p5": {
+   "kh": 0.5,
+   "Re_tau": 395.0,
+   "k_plus": 0.0012658227848101266,
+   "band_ratio_x": 1.1018271421945873,
+   "band_phase_x": 5.5581300541032235,
+   "quadrature_x": 0.11568400736362384,
+   "local_ratio_unmasked_x": [
+    0.9866374139481093,
+    1.232971480793529
+   ],
+   "local_ratio_shown_x": [
+    0.9866374139481093,
+    1.232971480793529
+   ],
+   "local_phase_shown_x": [
+    -3.9705758538039575,
+    12.366402361665804
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.20967976327506146,
+   "closest_approach_to_zero_x": null,
+   "residual_over_removal_x": 0.005600218589517546,
+   "residual_force_over_removal_x": 0.005600218589517582,
+   "rate_ratio_residual_as_removal_x": 1.1069817155764494,
+   "change_residual_as_removal_x": 0.005154573381862093,
+   "rebuilt_drive_x": {
+    "error": 0.17330966232268197,
+    "amplitude": 1.1404727651505302,
+    "phase": 3.0584328586939598
+   },
+   "rebuilt_production_transport_x": {
+    "error": 0.17582031704801798,
+    "amplitude": 1.1449097064209208,
+    "phase": 3.0033527694045903
+   },
+   "rebuilt_production_transport_source_x": {
+    "error": 0.17582031704801798,
+    "amplitude": 1.1449097064209208,
+    "phase": 3.0033527694045903
+   },
+   "gap_fraction_of_band_shear_production": 0.0,
+   "gap_norm_weight_fraction_shear_production": 0.0,
+   "band_ratio_y": 1.0807784746384324,
+   "band_phase_y": 2.251635964512266,
+   "quadrature_y": 0.08901980607057187,
+   "local_ratio_unmasked_y": [
+    0.9148009722740941,
+    2.0163750473397397
+   ],
+   "local_ratio_shown_y": [
+    0.9148009722740941,
+    2.0163750473397397
+   ],
+   "local_phase_shown_y": [
+    -6.467183517359496,
+    8.419988518356957
+   ],
+   "gap_heights_y": [],
+   "gap_fraction_of_band_y": 0.0,
+   "gap_norm_weight_fraction_y": 0.0,
+   "min_abs_q_over_band_max_y": 0.16210765305139815,
+   "closest_approach_to_zero_y": null,
+   "residual_over_removal_y": 0.0025661537620544276,
+   "residual_force_over_removal_y": 0.0021983871894021966,
+   "rate_ratio_residual_as_removal_y": 1.0830706342034446,
+   "change_residual_as_removal_y": 0.002292159565012053,
+   "rebuilt_drive_y": {
+    "error": 0.1713773668252347,
+    "amplitude": 1.1161060486557846,
+    "phase": 1.7327533601150296
+   },
+   "rebuilt_production_transport_y": {
+    "error": 0.1728635989423175,
+    "amplitude": 1.1184261664078405,
+    "phase": 1.729031712275675
+   },
+   "rebuilt_production_transport_source_y": {
+    "error": 0.1728635989423175,
+    "amplitude": 1.1184261664078405,
+    "phase": 1.729031712275675
+   },
+   "budget_closure_x": 0.005600218589517546,
+   "budget_closure_y": 0.0025661537620544276
+  },
+  "wall_dev_k1": {
+   "kh": 1.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.002531645569620253,
+   "band_ratio_x": 1.1413199243057794,
+   "band_phase_x": 5.317284561675429,
+   "quadrature_x": 0.13312840140160956,
+   "local_ratio_unmasked_x": [
+    0.9719438766413792,
+    1.3632172831654192
+   ],
+   "local_ratio_shown_x": [
+    0.9719438766413792,
+    1.3632172831654192
+   ],
+   "local_phase_shown_x": [
+    -7.049988304607938,
+    14.573550382948568
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.12625629422919288,
+   "closest_approach_to_zero_x": null,
+   "residual_over_removal_x": 0.0064944937110620864,
+   "residual_force_over_removal_x": 0.006494493711062185,
+   "rate_ratio_residual_as_removal_x": 1.1473881872087524,
+   "change_residual_as_removal_x": 0.0060682629029726876,
+   "rebuilt_drive_x": {
+    "error": 0.1881547193005991,
+    "amplitude": 1.1596108744273608,
+    "phase": -0.19475946189898577
+   },
+   "rebuilt_production_transport_x": {
+    "error": 0.19048498642315687,
+    "amplitude": 1.1639645980625881,
+    "phase": -0.2844304512486142
+   },
+   "rebuilt_production_transport_source_x": {
+    "error": 0.19048498642315687,
+    "amplitude": 1.1639645980625881,
+    "phase": -0.2844304512486142
+   },
+   "gap_fraction_of_band_shear_production": 0.10507896238265887,
+   "gap_norm_weight_fraction_shear_production": 0.0009798797516733008,
+   "band_ratio_y": 1.0743663617638053,
+   "band_phase_y": -1.6867228934796978,
+   "quadrature_y": 0.12313649228874488,
+   "local_ratio_unmasked_y": [
+    0.878791155100946,
+    1.951556289593671
+   ],
+   "local_ratio_shown_y": [
+    0.878791155100946,
+    1.951556289593671
+   ],
+   "local_phase_shown_y": [
+    -11.008100933474218,
+    7.727215610350917
+   ],
+   "gap_heights_y": [],
+   "gap_fraction_of_band_y": 0.0,
+   "gap_norm_weight_fraction_y": 0.0,
+   "min_abs_q_over_band_max_y": 0.19808358215535346,
+   "closest_approach_to_zero_y": null,
+   "residual_over_removal_y": 0.0030112470998634373,
+   "residual_force_over_removal_y": 0.00256448155545549,
+   "rate_ratio_residual_as_removal_y": 1.0769339226453378,
+   "change_residual_as_removal_y": 0.002567560881532538,
+   "rebuilt_drive_y": {
+    "error": 0.18172951568024454,
+    "amplitude": 1.0933364894633206,
+    "phase": -2.87326933249084
+   },
+   "rebuilt_production_transport_y": {
+    "error": 0.1826989537473781,
+    "amplitude": 1.0957354615538215,
+    "phase": -2.8845146904638623
+   },
+   "rebuilt_production_transport_source_y": {
+    "error": 0.1826989537473781,
+    "amplitude": 1.0957354615538215,
+    "phase": -2.8845146904638623
+   },
+   "budget_closure_x": 0.0064944937110620864,
+   "budget_closure_y": 0.0030112470998634373
+  },
+  "wall_dev_k13": {
+   "kh": 13.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.03291139240506329,
+   "band_ratio_x": 0.7568480812962048,
+   "band_phase_x": -38.37448368820522,
+   "quadrature_x": 0.6982575838010608,
+   "local_ratio_unmasked_x": [
+    0.4755936195352012,
+    2.066098105864778
+   ],
+   "local_ratio_shown_x": [
+    0.4755936195352012,
+    1.768207176925718
+   ],
+   "local_phase_shown_x": [
+    -61.00598684216707,
+    11.003124906910474
+   ],
+   "gap_heights_x": [
+    [
+     28.00165548194665,
+     "small"
+    ],
+    [
+     28.91092288494804,
+     "small"
+    ],
+    [
+     29.838423689640212,
+     "small"
+    ],
+    [
+     30.78447593037859,
+     "small"
+    ],
+    [
+     31.74940114649385,
+     "small"
+    ],
+    [
+     32.73352432810522,
+     "small"
+    ],
+    [
+     33.73717385660805,
+     "small"
+    ],
+    [
+     34.76068143963684,
+     "small"
+    ],
+    [
+     35.80438204030337,
+     "small"
+    ],
+    [
+     36.86861380050552,
+     "small"
+    ],
+    [
+     37.95371795810221,
+     "small"
+    ],
+    [
+     39.060038757745424,
+     "small"
+    ],
+    [
+     40.18792335516186,
+     "small"
+    ],
+    [
+     41.33772171467342,
+     "small"
+    ],
+    [
+     42.509786499745225,
+     "small"
+    ],
+    [
+     43.70447295635079,
+     "small"
+    ],
+    [
+     44.922138788942206,
+     "small"
+    ],
+    [
+     46.163144028815715,
+     "small"
+    ],
+    [
+     47.427850894661724,
+     "small"
+    ],
+    [
+     48.716623645092234,
+     "small"
+    ],
+    [
+     50.02982842293976,
+     "small"
+    ],
+    [
+     51.36783309112359,
+     "small"
+    ],
+    [
+     52.731007059884256,
+     "small"
+    ],
+    [
+     54.11972110519077,
+     "small"
+    ],
+    [
+     55.534347178128556,
+     "small"
+    ],
+    [
+     56.975258205083485,
+     "small"
+    ],
+    [
+     58.44282787854212,
+     "small"
+    ],
+    [
+     59.937430438336385,
+     "small"
+    ]
+   ],
+   "gap_fraction_of_band_x": 0.5931358016025493,
+   "gap_norm_weight_fraction_x": 0.001131826979738904,
+   "min_abs_q_over_band_max_x": 0.0006755161348132657,
+   "closest_approach_to_zero_x": {
+    "over_band_max": 0.9958081531663134,
+    "between_y_plus": [
+     6.823083778885626,
+     7.294582524258689
+    ],
+    "t": 0.8119206881442059
+   },
+   "residual_over_removal_x": 0.03973328816326146,
+   "residual_force_over_removal_x": 0.039733288163261334,
+   "rate_ratio_residual_as_removal_x": 0.7846403157941259,
+   "change_residual_as_removal_x": 0.02779223449792101,
+   "rebuilt_drive_x": {
+    "error": 0.23690731926307357,
+    "amplitude": 0.8272868598659494,
+    "phase": 0.8977736678095383
+   },
+   "rebuilt_production_transport_x": {
+    "error": 0.23296442190794966,
+    "amplitude": 0.8263484374020198,
+    "phase": 0.395450601885846
+   },
+   "rebuilt_production_transport_source_x": {
+    "error": 0.23296442190794966,
+    "amplitude": 0.8263484374020198,
+    "phase": 0.395450601885846
+   },
+   "gap_fraction_of_band_shear_production": 0.654460497547737,
+   "gap_norm_weight_fraction_shear_production": 0.0010416222903423269,
+   "band_ratio_y": 0.4478299598901096,
+   "band_phase_y": -50.77097441605962,
+   "quadrature_y": 0.7798228940101982,
+   "local_ratio_unmasked_y": [
+    0.31632249015767244,
+    1.5749160184055586
+   ],
+   "local_ratio_shown_y": [
+    0.31632249015767244,
+    1.322077736454509
+   ],
+   "local_phase_shown_y": [
+    -60.192228198940604,
+    13.083077884612427
+   ],
+   "gap_heights_y": [
+    [
+     36.86861380050552,
+     "small"
+    ],
+    [
+     37.95371795810221,
+     "small"
+    ],
+    [
+     39.060038757745424,
+     "small"
+    ],
+    [
+     40.18792335516186,
+     "small"
+    ],
+    [
+     41.33772171467342,
+     "small"
+    ],
+    [
+     42.509786499745225,
+     "small"
+    ],
+    [
+     43.70447295635079,
+     "small"
+    ],
+    [
+     44.922138788942206,
+     "small"
+    ],
+    [
+     46.163144028815715,
+     "small"
+    ],
+    [
+     47.427850894661724,
+     "small"
+    ],
+    [
+     48.716623645092234,
+     "small"
+    ],
+    [
+     50.02982842293976,
+     "small"
+    ],
+    [
+     51.36783309112359,
+     "small"
+    ],
+    [
+     52.731007059884256,
+     "small"
+    ],
+    [
+     54.11972110519077,
+     "small"
+    ],
+    [
+     55.534347178128556,
+     "small"
+    ],
+    [
+     56.975258205083485,
+     "small"
+    ],
+    [
+     58.44282787854212,
+     "small"
+    ],
+    [
+     59.937430438336385,
+     "small"
+    ]
+   ],
+   "gap_fraction_of_band_y": 0.435996281969948,
+   "gap_norm_weight_fraction_y": 0.001104423302757522,
+   "min_abs_q_over_band_max_y": 0.0036637433420093385,
+   "closest_approach_to_zero_y": {
+    "over_band_max": 0.9964626459751041,
+    "between_y_plus": [
+     9.282786922778328,
+     9.806416531188797
+    ],
+    "t": 0.7204614816737501
+   },
+   "residual_over_removal_y": 0.018994061132043157,
+   "residual_force_over_removal_y": 0.014214934191146852,
+   "rate_ratio_residual_as_removal_y": 0.4551887792748157,
+   "change_residual_as_removal_y": 0.007358819384706172,
+   "rebuilt_drive_y": {
+    "error": 0.4280734481516736,
+    "amplitude": 0.65625394401803,
+    "phase": 5.3250517875141385
+   },
+   "rebuilt_production_transport_y": {
+    "error": 0.4235991332434996,
+    "amplitude": 0.6586464171119308,
+    "phase": 5.132251955756106
+   },
+   "rebuilt_production_transport_source_y": {
+    "error": 0.4235991332434996,
+    "amplitude": 0.6586464171119308,
+    "phase": 5.132251955756106
+   },
+   "budget_closure_x": 0.03973328816326146,
+   "budget_closure_y": 0.018994061132043157
+  },
+  "wall_dev_k2": {
+   "kh": 2.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.005063291139240506,
+   "band_ratio_x": 1.1711764141649497,
+   "band_phase_x": 2.6933227725297693,
+   "quadrature_x": 0.15245466926898715,
+   "local_ratio_unmasked_x": [
+    0.9459265924242755,
+    1.5268377248841687
+   ],
+   "local_ratio_shown_x": [
+    0.9459265924242755,
+    1.5268377248841687
+   ],
+   "local_phase_shown_x": [
+    -12.950790105073878,
+    16.198476679898782
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.06066790823806429,
+   "closest_approach_to_zero_x": {
+    "over_band_max": 0.9996577680040418,
+    "between_y_plus": [
+     10.341100208285239,
+     10.887055475843349
+    ],
+    "t": 0.6080465843286287
+   },
+   "residual_over_removal_x": 0.008257705144473297,
+   "residual_force_over_removal_x": 0.008257705144473325,
+   "rate_ratio_residual_as_removal_x": 1.1788766992471305,
+   "change_residual_as_removal_x": 0.007700285082180791,
+   "rebuilt_drive_x": {
+    "error": 0.16745828601595958,
+    "amplitude": 1.1044152505804248,
+    "phase": -4.230906862820535
+   },
+   "rebuilt_production_transport_x": {
+    "error": 0.1687248522092077,
+    "amplitude": 1.1082707649832895,
+    "phase": -4.366504768409325
+   },
+   "rebuilt_production_transport_source_x": {
+    "error": 0.1687248522092077,
+    "amplitude": 1.1082707649832895,
+    "phase": -4.366504768409325
+   },
+   "gap_fraction_of_band_shear_production": 0.3148256918532897,
+   "gap_norm_weight_fraction_shear_production": 0.001804627008474832,
+   "band_ratio_y": 0.9839430903496338,
+   "band_phase_y": -8.843750649017453,
+   "quadrature_y": 0.2303538899520683,
+   "local_ratio_unmasked_y": [
+    0.7994192888871968,
+    1.8347684827181296
+   ],
+   "local_ratio_shown_y": [
+    0.7994192888871968,
+    1.8347684827181296
+   ],
+   "local_phase_shown_y": [
+    -18.829619851905992,
+    6.717184054898317
+   ],
+   "gap_heights_y": [],
+   "gap_fraction_of_band_y": 0.0,
+   "gap_norm_weight_fraction_y": 0.0,
+   "min_abs_q_over_band_max_y": 0.2043336426929695,
+   "closest_approach_to_zero_y": {
+    "over_band_max": 0.9993125439602921,
+    "between_y_plus": [
+     15.04337804169553,
+     15.687772355919359
+    ],
+    "t": 0.20380740489376903
+   },
+   "residual_over_removal_y": 0.0040511755504674014,
+   "residual_force_over_removal_y": 0.003325842130702751,
+   "rate_ratio_residual_as_removal_y": 0.9868633782611402,
+   "change_residual_as_removal_y": 0.0029202879115064473,
+   "rebuilt_drive_y": {
+    "error": 0.20881789117064886,
+    "amplitude": 0.9612604172341538,
+    "phase": -7.026420401132006
+   },
+   "rebuilt_production_transport_y": {
+    "error": 0.20791807545290295,
+    "amplitude": 0.963543327516194,
+    "phase": -7.051784716343131
+   },
+   "rebuilt_production_transport_source_y": {
+    "error": 0.20791807545290295,
+    "amplitude": 0.963543327516194,
+    "phase": -7.051784716343131
+   },
+   "budget_closure_x": 0.008257705144473297,
+   "budget_closure_y": 0.0040511755504674014
+  },
+  "wall_dev_k4": {
+   "kh": 4.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.010126582278481013,
+   "band_ratio_x": 1.1467957788237557,
+   "band_phase_x": -4.286149983692115,
+   "quadrature_x": 0.23624803454557103,
+   "local_ratio_unmasked_x": [
+    0.8747365722951069,
+    1.715518211054421
+   ],
+   "local_ratio_shown_x": [
+    0.8747365722951069,
+    1.645082248434921
+   ],
+   "local_phase_shown_x": [
+    -24.340945582337522,
+    15.5927454547982
+   ],
+   "gap_heights_x": [
+    [
+     48.716623645092234,
+     "small"
+    ],
+    [
+     50.02982842293976,
+     "small"
+    ],
+    [
+     51.36783309112359,
+     "small"
+    ],
+    [
+     52.731007059884256,
+     "small"
+    ],
+    [
+     54.11972110519077,
+     "small"
+    ],
+    [
+     55.534347178128556,
+     "small"
+    ],
+    [
+     56.975258205083485,
+     "small"
+    ],
+    [
+     58.44282787854212,
+     "small"
+    ],
+    [
+     59.937430438336385,
+     "small"
+    ]
+   ],
+   "gap_fraction_of_band_x": 0.22596725543647625,
+   "gap_norm_weight_fraction_x": 0.0011824252769808443,
+   "min_abs_q_over_band_max_x": 0.021114149670395783,
+   "closest_approach_to_zero_x": null,
+   "residual_over_removal_x": 0.012429969905640574,
+   "residual_force_over_removal_x": 0.012429969905640664,
+   "rate_ratio_residual_as_removal_x": 1.157778388209266,
+   "change_residual_as_removal_x": 0.010982609385510322,
+   "rebuilt_drive_x": {
+    "error": 0.16206255944433298,
+    "amplitude": 0.9893472402500643,
+    "phase": -5.768383123858036
+   },
+   "rebuilt_production_transport_x": {
+    "error": 0.16059727479357055,
+    "amplitude": 0.9923586119054497,
+    "phase": -5.9789073354945454
+   },
+   "rebuilt_production_transport_source_x": {
+    "error": 0.16059727479357055,
+    "amplitude": 0.9923586119054497,
+    "phase": -5.9789073354945454
+   },
+   "gap_fraction_of_band_shear_production": 0.45485852621179224,
+   "gap_norm_weight_fraction_shear_production": 0.0014619267432477252,
+   "band_ratio_y": 0.8112856435840717,
+   "band_phase_y": -19.220097596475508,
+   "quadrature_y": 0.3992383719343832,
+   "local_ratio_unmasked_y": [
+    0.656574854814347,
+    1.6355575363600436
+   ],
+   "local_ratio_shown_y": [
+    0.656574854814347,
+    1.6355575363600436
+   ],
+   "local_phase_shown_y": [
+    -30.266667085112886,
+    7.677968707613263
+   ],
+   "gap_heights_y": [],
+   "gap_fraction_of_band_y": 0.0,
+   "gap_norm_weight_fraction_y": 0.0,
+   "min_abs_q_over_band_max_y": 0.07897568711314079,
+   "closest_approach_to_zero_y": {
+    "over_band_max": 0.9981178310618644,
+    "between_y_plus": [
+     12.5947799642029,
+     13.188068899192833
+    ],
+    "t": 0.057874555220146603
+   },
+   "residual_over_removal_y": 0.006455323456460751,
+   "residual_force_over_removal_y": 0.005065617084541704,
+   "rate_ratio_residual_as_removal_y": 0.814791119461997,
+   "change_residual_as_removal_y": 0.003505475877925157,
+   "rebuilt_drive_y": {
+    "error": 0.30055040520681964,
+    "amplitude": 0.7973763839855186,
+    "phase": -5.447672010702767
+   },
+   "rebuilt_production_transport_y": {
+    "error": 0.2981792349999144,
+    "amplitude": 0.7994806889729916,
+    "phase": -5.4965666550555214
+   },
+   "rebuilt_production_transport_source_y": {
+    "error": 0.2981792349999144,
+    "amplitude": 0.7994806889729916,
+    "phase": -5.4965666550555214
+   },
+   "budget_closure_x": 0.012429969905640574,
+   "budget_closure_y": 0.006455323456460751
+  },
+  "wall_dev_k9": {
+   "kh": 9.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.02278481012658228,
+   "band_ratio_x": 0.9395009671090486,
+   "band_phase_x": -23.34963516442062,
+   "quadrature_x": 0.5172787502479298,
+   "local_ratio_unmasked_x": [
+    0.642933241710268,
+    1.9782408603862047
+   ],
+   "local_ratio_shown_x": [
+    0.642933241710268,
+    1.7338334376945217
+   ],
+   "local_phase_shown_x": [
+    -47.6069055805653,
+    12.980975158716532
+   ],
+   "gap_heights_x": [
+    [
+     32.73352432810522,
+     "small"
+    ],
+    [
+     33.73717385660805,
+     "small"
+    ],
+    [
+     34.76068143963684,
+     "small"
+    ],
+    [
+     35.80438204030337,
+     "small"
+    ],
+    [
+     36.86861380050552,
+     "small"
+    ],
+    [
+     37.95371795810221,
+     "small"
+    ],
+    [
+     39.060038757745424,
+     "small"
+    ],
+    [
+     40.18792335516186,
+     "small"
+    ],
+    [
+     41.33772171467342,
+     "small"
+    ],
+    [
+     42.509786499745225,
+     "small"
+    ],
+    [
+     43.70447295635079,
+     "small"
+    ],
+    [
+     44.922138788942206,
+     "small"
+    ],
+    [
+     46.163144028815715,
+     "small"
+    ],
+    [
+     47.427850894661724,
+     "small"
+    ],
+    [
+     48.716623645092234,
+     "small"
+    ],
+    [
+     50.02982842293976,
+     "small"
+    ],
+    [
+     51.36783309112359,
+     "small"
+    ],
+    [
+     52.731007059884256,
+     "small"
+    ],
+    [
+     54.11972110519077,
+     "small"
+    ],
+    [
+     55.534347178128556,
+     "small"
+    ],
+    [
+     56.975258205083485,
+     "small"
+    ],
+    [
+     58.44282787854212,
+     "small"
+    ],
+    [
+     59.937430438336385,
+     "small"
+    ]
+   ],
+   "gap_fraction_of_band_x": 0.5092827515602159,
+   "gap_norm_weight_fraction_x": 0.0014632362242595366,
+   "min_abs_q_over_band_max_x": 0.002725521441421544,
+   "closest_approach_to_zero_x": {
+    "over_band_max": 0.9957885122222131,
+    "between_y_plus": [
+     7.294582524258689,
+     7.776100434822335
+    ],
+    "t": 0.025504952612710307
+   },
+   "residual_over_removal_x": 0.026758406735923446,
+   "residual_force_over_removal_x": 0.02675840673592357,
+   "rate_ratio_residual_as_removal_x": 0.9599094379863679,
+   "change_residual_as_removal_x": 0.020408470877319007,
+   "rebuilt_drive_x": {
+    "error": 0.21564736643588758,
+    "amplitude": 0.8608204510594585,
+    "phase": -2.1606890438869586
+   },
+   "rebuilt_production_transport_x": {
+    "error": 0.21169871590814482,
+    "amplitude": 0.8618596386935716,
+    "phase": -2.555267244691728
+   },
+   "rebuilt_production_transport_source_x": {
+    "error": 0.21169871590814482,
+    "amplitude": 0.8618596386935716,
+    "phase": -2.555267244691728
+   },
+   "gap_fraction_of_band_shear_production": 0.5931358016025493,
+   "gap_norm_weight_fraction_shear_production": 0.0010481704364692526,
+   "band_ratio_y": 0.5633488212886372,
+   "band_phase_y": -38.743567719174884,
+   "quadrature_y": 0.6577371916404718,
+   "local_ratio_unmasked_y": [
+    0.4293995157842047,
+    1.5236798943342502
+   ],
+   "local_ratio_shown_y": [
+    0.4293995157842047,
+    1.3635665266665096
+   ],
+   "local_phase_shown_y": [
+    -49.22421962800366,
+    11.204827224975716
+   ],
+   "gap_heights_y": [
+    [
+     44.922138788942206,
+     "small"
+    ],
+    [
+     46.163144028815715,
+     "small"
+    ],
+    [
+     47.427850894661724,
+     "small"
+    ],
+    [
+     48.716623645092234,
+     "small"
+    ],
+    [
+     50.02982842293976,
+     "small"
+    ],
+    [
+     51.36783309112359,
+     "small"
+    ],
+    [
+     52.731007059884256,
+     "small"
+    ],
+    [
+     54.11972110519077,
+     "small"
+    ],
+    [
+     55.534347178128556,
+     "small"
+    ],
+    [
+     56.975258205083485,
+     "small"
+    ],
+    [
+     58.44282787854212,
+     "small"
+    ],
+    [
+     59.937430438336385,
+     "small"
+    ]
+   ],
+   "gap_fraction_of_band_y": 0.293239297220095,
+   "gap_norm_weight_fraction_y": 0.00114692649860869,
+   "min_abs_q_over_band_max_y": 0.012730068530823441,
+   "closest_approach_to_zero_y": {
+    "over_band_max": 0.9978491568979894,
+    "between_y_plus": [
+     10.341100208285239,
+     10.887055475843349
+    ],
+    "t": 0.6681192096424244
+   },
+   "residual_over_removal_y": 0.013394875432603093,
+   "residual_force_over_removal_y": 0.010181882637344139,
+   "rate_ratio_residual_as_removal_y": 0.568800206876946,
+   "change_residual_as_removal_y": 0.00545138558830871,
+   "rebuilt_drive_y": {
+    "error": 0.40135486169817497,
+    "amplitude": 0.6821200685726165,
+    "phase": 1.7865480952637833
+   },
+   "rebuilt_production_transport_y": {
+    "error": 0.3976109430885948,
+    "amplitude": 0.684410896811476,
+    "phase": 1.6721385705208145
+   },
+   "rebuilt_production_transport_source_y": {
+    "error": 0.3976109430885948,
+    "amplitude": 0.684410896811476,
+    "phase": 1.6721385705208145
+   },
+   "budget_closure_x": 0.026758406735923446,
+   "budget_closure_y": 0.013394875432603093
+  }
+ },
+ "uniform": {
+  "F1_A": {
+   "kh": 0.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.0,
+   "band_ratio_x": 1.0000000000000002,
+   "band_phase_x": -0.0,
+   "quadrature_x": 0.0,
+   "local_ratio_unmasked_x": [
+    1.0,
+    1.0
+   ],
+   "local_ratio_shown_x": [
+    1.0,
+    1.0
+   ],
+   "local_phase_shown_x": [
+    0.0,
+    0.0
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.3969230352675856,
+   "closest_approach_to_zero_x": null,
+   "residual_over_removal_x": 0.004606906789449835,
+   "residual_force_over_removal_x": 0.004606906789449899,
+   "rate_ratio_residual_as_removal_x": 1.0039497673494366,
+   "change_residual_as_removal_x": 0.003949767349436417,
+   "band_ratio_y": 1.0030896922865922,
+   "band_phase_y": -0.0,
+   "quadrature_y": 0.0,
+   "local_ratio_unmasked_y": [
+    1.0,
+    2.1624837964055943
+   ],
+   "local_ratio_shown_y": [
+    1.0,
+    2.1624837964055943
+   ],
+   "local_phase_shown_y": [
+    0.0,
+    0.0
+   ],
+   "gap_heights_y": [],
+   "gap_fraction_of_band_y": 0.0,
+   "gap_norm_weight_fraction_y": 0.0,
+   "min_abs_q_over_band_max_y": 0.10234748093871517,
+   "closest_approach_to_zero_y": null,
+   "residual_over_removal_y": 0.0021926540943542606,
+   "residual_force_over_removal_y": 0.0018020327816608759,
+   "rate_ratio_residual_as_removal_y": 1.0049454058954186,
+   "change_residual_as_removal_y": 0.0018557136088266368,
+   "budget_closure_x": 0.004606906789449835,
+   "budget_closure_y": 0.0021926540943542606
+  },
+  "F1_B": {
+   "kh": 0.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.0,
+   "band_ratio_x": 1.0072119670942448,
+   "band_phase_x": -0.0,
+   "quadrature_x": 0.0,
+   "local_ratio_unmasked_x": [
+    1.0003359420916869,
+    1.0121325209436718
+   ],
+   "local_ratio_shown_x": [
+    1.0003359420916869,
+    1.0121325209436718
+   ],
+   "local_phase_shown_x": [
+    0.0,
+    0.0
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.40062092710651254,
+   "closest_approach_to_zero_x": null,
+   "residual_over_removal_x": 0.004650290425351465,
+   "residual_force_over_removal_x": 0.004650290425351538,
+   "rate_ratio_residual_as_removal_x": 1.0112227420277304,
+   "change_residual_as_removal_x": 0.004010774933485672,
+   "band_ratio_y": 1.0063925871736292,
+   "band_phase_y": -0.0,
+   "quadrature_y": 0.0,
+   "local_ratio_unmasked_y": [
+    0.9931046389808633,
+    2.150511370892658
+   ],
+   "local_ratio_shown_y": [
+    0.9931046389808633,
+    2.150511370892658
+   ],
+   "local_phase_shown_y": [
+    0.0,
+    0.0
+   ],
+   "gap_heights_y": [],
+   "gap_fraction_of_band_y": 0.0,
+   "gap_norm_weight_fraction_y": 0.0,
+   "min_abs_q_over_band_max_y": 0.10596053902170396,
+   "closest_approach_to_zero_y": null,
+   "residual_over_removal_y": 0.0022043776421333578,
+   "residual_force_over_removal_y": 0.0018154626522986082,
+   "rate_ratio_residual_as_removal_y": 1.0082662562558111,
+   "change_residual_as_removal_y": 0.0018736690821818947,
+   "budget_closure_x": 0.004650290425351465,
+   "budget_closure_y": 0.0022043776421333578
+  },
+  "ref1": {
+   "kh": 0.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.0,
+   "band_ratio_x": 0.7997534539154668,
+   "band_phase_x": -0.0,
+   "quadrature_x": 0.0,
+   "local_ratio_unmasked_x": [
+    0.7497996579966636,
+    0.9934673228947102
+   ],
+   "local_ratio_shown_x": [
+    0.7497996579966636,
+    0.9934673228947102
+   ],
+   "local_phase_shown_x": [
+    0.0,
+    0.0
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.17669531366456634,
+   "closest_approach_to_zero_x": null,
+   "residual_over_removal_x": 0.0028227850443795326,
+   "residual_force_over_removal_x": 0.002822785044379647,
+   "rate_ratio_residual_as_removal_x": 0.8018670607166661,
+   "change_residual_as_removal_x": 0.002113606801199319,
+   "band_ratio_y": 0.8566089686219021,
+   "band_phase_y": -0.0,
+   "quadrature_y": 0.0,
+   "local_ratio_unmasked_y": [
+    0.8219942643927669,
+    3.1950543823891526
+   ],
+   "local_ratio_shown_y": [
+    0.8219942643927669,
+    1.6089424135070334
+   ],
+   "local_phase_shown_y": [
+    0.0,
+    0.0
+   ],
+   "gap_heights_y": [
+    [
+     5.033397313179844,
+     "small"
+    ],
+    [
+     5.466752639979116,
+     "small"
+    ],
+    [
+     5.909360481410925,
+     "small"
+    ],
+    [
+     6.3614075333838995,
+     "small"
+    ],
+    [
+     6.823083778885626,
+     "small"
+    ],
+    [
+     7.294582524258689,
+     "small"
+    ],
+    [
+     7.776100434822335,
+     "small"
+    ],
+    [
+     8.267837569771944,
+     "small"
+    ],
+    [
+     8.76999741628743,
+     "small"
+    ],
+    [
+     9.282786922778328,
+     "small"
+    ]
+   ],
+   "gap_fraction_of_band_y": 0.08452911969797483,
+   "gap_norm_weight_fraction_y": 0.00023319887358880202,
+   "min_abs_q_over_band_max_y": 0.01099713988965613,
+   "closest_approach_to_zero_y": null,
+   "residual_over_removal_y": 0.002091183933778644,
+   "residual_force_over_removal_y": 0.001555637199468448,
+   "rate_ratio_residual_as_removal_y": 0.8579824380618776,
+   "change_residual_as_removal_y": 0.0013734694399752945,
+   "budget_closure_x": 0.0028227850443795326,
+   "budget_closure_y": 0.002091183933778644
+  },
+  "ref2": {
+   "kh": 0.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.0,
+   "band_ratio_x": 0.857826283400016,
+   "band_phase_x": -0.0,
+   "quadrature_x": 0.0,
+   "local_ratio_unmasked_x": [
+    0.7922472751925514,
+    1.011800462479501
+   ],
+   "local_ratio_shown_x": [
+    0.7922472751925514,
+    1.011800462479501
+   ],
+   "local_phase_shown_x": [
+    0.0,
+    0.0
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.1963837049730912,
+   "closest_approach_to_zero_x": null,
+   "residual_over_removal_x": 0.0028726163901046826,
+   "residual_force_over_removal_x": 0.002872616390104812,
+   "rate_ratio_residual_as_removal_x": 0.8601351588040943,
+   "change_residual_as_removal_x": 0.0023088754040783144,
+   "band_ratio_y": 0.8901947028546995,
+   "band_phase_y": -0.0,
+   "quadrature_y": 0.0,
+   "local_ratio_unmasked_y": [
+    0.861834694636392,
+    2.941461845092147
+   ],
+   "local_ratio_shown_y": [
+    0.861834694636392,
+    1.4530289983536675
+   ],
+   "local_phase_shown_y": [
+    0.0,
+    0.0
+   ],
+   "gap_heights_y": [
+    [
+     5.033397313179844,
+     "small"
+    ],
+    [
+     5.466752639979116,
+     "small"
+    ],
+    [
+     5.909360481410925,
+     "small"
+    ],
+    [
+     6.3614075333838995,
+     "small"
+    ],
+    [
+     6.823083778885626,
+     "small"
+    ],
+    [
+     7.294582524258689,
+     "small"
+    ],
+    [
+     7.776100434822335,
+     "small"
+    ],
+    [
+     8.267837569771944,
+     "small"
+    ]
+   ],
+   "gap_fraction_of_band_y": 0.06617342565315612,
+   "gap_norm_weight_fraction_y": 0.00014119963955130585,
+   "min_abs_q_over_band_max_y": 0.012443706281163244,
+   "closest_approach_to_zero_y": null,
+   "residual_over_removal_y": 0.0021214829412563654,
+   "residual_force_over_removal_y": 0.0016331069859209688,
+   "rate_ratio_residual_as_removal_y": 0.8916807855144919,
+   "change_residual_as_removal_y": 0.0014860826597924426,
+   "budget_closure_x": 0.0028726163901046826,
+   "budget_closure_y": 0.0021214829412563654
+  },
+  "wall_ref": {
+   "kh": 0.0,
+   "Re_tau": 395.0,
+   "k_plus": 0.0,
+   "band_ratio_x": 0.9767149569019044,
+   "band_phase_x": -2.354823054273835e-06,
+   "quadrature_x": 4.1051863332667527e-08,
+   "local_ratio_unmasked_x": [
+    0.9475858603079085,
+    0.9995240731404833
+   ],
+   "local_ratio_shown_x": [
+    0.9475858603079085,
+    0.9995240731404833
+   ],
+   "local_phase_shown_x": [
+    -4.071507814934516e-06,
+    -4.113563945514049e-07
+   ],
+   "gap_heights_x": [],
+   "gap_fraction_of_band_x": 0.0,
+   "gap_norm_weight_fraction_x": 0.0,
+   "min_abs_q_over_band_max_x": 0.39087496978206887,
+   "closest_approach_to_zero_x": null,
+   "residual_over_removal_x": 0.004538869652031413,
+   "residual_force_over_removal_x": 0.004538869652031505,
+   "rate_ratio_residual_as_removal_x": 0.9805052255724066,
+   "change_residual_as_removal_x": 0.0037902686705022504,
+   "band_ratio_y": 0.9950236153361264,
+   "band_phase_y": -1.2284508637269355e-06,
+   "quadrature_y": 2.150878479051008e-08,
+   "local_ratio_unmasked_y": [
+    0.9686676693256279,
+    2.1807788657684015
+   ],
+   "local_ratio_shown_y": [
+    0.9686676693256279,
+    2.1807788657684015
+   ],
+   "local_phase_shown_y": [
+    -2.2045825555544546e-06,
+    -2.822548482988904e-07
+   ],
+   "gap_heights_y": [],
+   "gap_fraction_of_band_y": 0.0,
+   "gap_norm_weight_fraction_y": 0.0,
+   "min_abs_q_over_band_max_y": 0.0931494826956946,
+   "closest_approach_to_zero_y": null,
+   "residual_over_removal_y": 0.0021668497457397583,
+   "residual_force_over_removal_y": 0.0017734528652110476,
+   "rate_ratio_residual_as_removal_y": 0.9968398060425722,
+   "change_residual_as_removal_y": 0.001816190706445786,
+   "budget_closure_x": 0.004538869652031413,
+   "budget_closure_y": 0.0021668497457397583
+  }
+ },
+ "collapse_sensitivity": {
+  "definition": "Recorded: predictions_<run>.json:wall_unit_collapse.cases.<case>.rate_<c> (the Re_tau = 180 reference at the same k+, recorded before the comparison). reference_rebuilt: the same reference rebuilt here from the measured ratios R(D) (must equal recorded). reference_residual_as_removal: the reference built from R(A - N). difference_measured = R(D) - recorded (what was scored); difference_residual_as_removal_both = R(A - N) - reference_residual_as_removal (the force-form imbalance counted as removal at both Reynolds numbers): a sensitivity, not a score.",
+  "reference_runs": [
+   "wall_twelve_wavenumbers",
+   "wavenumber_sweep",
+   "long_waves",
+   "realization_1"
+  ],
+  "largest_difference_rebuilt_minus_recorded": 4.440892098500626e-16,
+  "tolerance_rate": 0.05,
+  "cases": {
+   "dev1_k0p5": {
+    "kh": 0.5,
+    "kplus": 0.0012658227848101266,
+    "family_used": "dev1",
+    "inside_range": true,
+    "x": {
+     "recorded": 0.9625670664464379,
+     "reference_rebuilt": 0.9625670664464377,
+     "reference_residual_as_removal": 0.9673920764635479,
+     "reference_change": 0.00482501001711011,
+     "measured": 0.9638586047482776,
+     "measured_residual_as_removal": 0.9666420968160042,
+     "measured_change": 0.002783492067726656,
+     "difference_measured": 0.0012915383018397009,
+     "difference_residual_as_removal_both": -0.0007499796475436415
+    },
+    "y": {
+     "recorded": 1.0510402220128001,
+     "reference_rebuilt": 1.0510402220128001,
+     "reference_residual_as_removal": 1.0539474480931539,
+     "reference_change": 0.002907226080353764,
+     "measured": 1.0634306960311877,
+     "measured_residual_as_removal": 1.065283653122972,
+     "measured_change": 0.0018529570917842353,
+     "difference_measured": 0.012390474018387554,
+     "difference_residual_as_removal_both": 0.011336205029818025
+    }
+   },
+   "dev1_k1": {
+    "kh": 1.0,
+    "kplus": 0.002531645569620253,
+    "family_used": "dev1",
+    "inside_range": true,
+    "x": {
+     "recorded": 1.01532379690922,
+     "reference_rebuilt": 1.0153237969092197,
+     "reference_residual_as_removal": 1.0209502490073867,
+     "reference_change": 0.005626452098167034,
+     "measured": 1.016304881638703,
+     "measured_residual_as_removal": 1.019594960632194,
+     "measured_change": 0.0032900789934908747,
+     "difference_measured": 0.000981084729483106,
+     "difference_residual_as_removal_both": -0.0013552883751928313
+    },
+    "y": {
+     "recorded": 1.1309992034549667,
+     "reference_rebuilt": 1.1309992034549665,
+     "reference_residual_as_removal": 1.1344714004598688,
+     "reference_change": 0.003472197004902311,
+     "measured": 1.150647853608676,
+     "measured_residual_as_removal": 1.1528699185224502,
+     "measured_change": 0.002222064913774302,
+     "difference_measured": 0.019648650153709202,
+     "difference_residual_as_removal_both": 0.018398518062581415
+    }
+   },
+   "dev1_k2": {
+    "kh": 2.0,
+    "kplus": 0.005063291139240506,
+    "family_used": "dev1",
+    "inside_range": true,
+    "x": {
+     "recorded": 1.055879493433224,
+     "reference_rebuilt": 1.0558794934332238,
+     "reference_residual_as_removal": 1.0625311757091573,
+     "reference_change": 0.00665168227593349,
+     "measured": 1.050995788757043,
+     "measured_residual_as_removal": 1.0549822030609617,
+     "measured_change": 0.003986414303918773,
+     "difference_measured": -0.004883704676181155,
+     "difference_residual_as_removal_both": -0.007548972648195651
+    },
+    "y": {
+     "recorded": 1.1155742643288251,
+     "reference_rebuilt": 1.1155742643288247,
+     "reference_residual_as_removal": 1.1194236682608596,
+     "reference_change": 0.0038494039320349227,
+     "measured": 1.1321327547978555,
+     "measured_residual_as_removal": 1.1346562752136464,
+     "measured_change": 0.0025235204157909585,
+     "difference_measured": 0.01655849046903035,
+     "difference_residual_as_removal_both": 0.015232606952786831
+    }
+   },
+   "dev1_k4": {
+    "kh": 4.0,
+    "kplus": 0.010126582278481013,
+    "family_used": "dev1",
+    "inside_range": true,
+    "x": {
+     "recorded": 1.056649766977455,
+     "reference_rebuilt": 1.0566497669774555,
+     "reference_residual_as_removal": 1.0637401390356733,
+     "reference_change": 0.007090372058217831,
+     "measured": 1.0435986108250477,
+     "measured_residual_as_removal": 1.047906238691712,
+     "measured_change": 0.0043076278666642764,
+     "difference_measured": -0.013051156152407373,
+     "difference_residual_as_removal_both": -0.01583390034396137
+    },
+    "y": {
+     "recorded": 1.0145397332230761,
+     "reference_rebuilt": 1.0145397332230761,
+     "reference_residual_as_removal": 1.0181256626632378,
+     "reference_change": 0.0035859294401616726,
+     "measured": 1.0220722136436704,
+     "measured_residual_as_removal": 1.0245320778345555,
+     "measured_change": 0.002459864190885064,
+     "difference_measured": 0.00753248042059429,
+     "difference_residual_as_removal_both": 0.006406415171317681
+    }
+   },
+   "dev2_k4": {
+    "kh": 4.0,
+    "kplus": 0.010126582278481013,
+    "family_used": "dev2",
+    "inside_range": true,
+    "x": {
+     "recorded": 1.0605247945475096,
+     "reference_rebuilt": 1.0605247945475096,
+     "reference_residual_as_removal": 1.0676688064060995,
+     "reference_change": 0.007144011858589927,
+     "measured": 1.0432939632418488,
+     "measured_residual_as_removal": 1.0476088475512204,
+     "measured_change": 0.004314884309371658,
+     "difference_measured": -0.017230831305660832,
+     "difference_residual_as_removal_both": -0.0200599588548791
+    },
+    "y": {
+     "recorded": 1.0460719454274807,
+     "reference_rebuilt": 1.0460719454274807,
+     "reference_residual_as_removal": 1.0494489904458426,
+     "reference_change": 0.0033770450183618905,
+     "measured": 1.0266680453653478,
+     "measured_residual_as_removal": 1.0290968333173083,
+     "measured_change": 0.0024287879519604427,
+     "difference_measured": -0.019403900062132884,
+     "difference_residual_as_removal_both": -0.02035215712853433
+    }
+   },
+   "src_k2": {
+    "kh": 2.0,
+    "kplus": 0.005063291139240506,
+    "family_used": "src",
+    "inside_range": true,
+    "x": {
+     "recorded": 1.0485774377672794,
+     "reference_rebuilt": 1.0485774377672794,
+     "reference_residual_as_removal": 1.0555682532728274,
+     "reference_change": 0.0069908155055480314,
+     "measured": 1.0394171554413592,
+     "measured_residual_as_removal": 1.0438085811994382,
+     "measured_change": 0.004391425758079048,
+     "difference_measured": -0.009160282325920255,
+     "difference_residual_as_removal_both": -0.011759672073389238
+    },
+    "y": {
+     "recorded": 1.0851776655009133,
+     "reference_rebuilt": 1.085177665500913,
+     "reference_residual_as_removal": 1.0884582506486826,
+     "reference_change": 0.0032805851477695214,
+     "measured": 1.081531816676804,
+     "measured_residual_as_removal": 1.0836824211606735,
+     "measured_change": 0.0021506044838695004,
+     "difference_measured": -0.0036458488241093434,
+     "difference_residual_as_removal_both": -0.004775829488009142
+    }
+   },
+   "src_k4": {
+    "kh": 4.0,
+    "kplus": 0.010126582278481013,
+    "family_used": "src",
+    "inside_range": true,
+    "x": {
+     "recorded": 1.0692278764387464,
+     "reference_rebuilt": 1.0692278764387464,
+     "reference_residual_as_removal": 1.0773032888907708,
+     "reference_change": 0.008075412452024366,
+     "measured": 1.0697649232483668,
+     "measured_residual_as_removal": 1.0750273454978836,
+     "measured_change": 0.005262422249516785,
+     "difference_measured": 0.0005370468096204117,
+     "difference_residual_as_removal_both": -0.0022759433928871697
+    },
+    "y": {
+     "recorded": 0.9903763092295207,
+     "reference_rebuilt": 0.9903763092295209,
+     "reference_residual_as_removal": 0.9938344138543949,
+     "reference_change": 0.0034581046248739478,
+     "measured": 0.9917932658189073,
+     "measured_residual_as_removal": 0.9940283777197859,
+     "measured_change": 0.0022351119008786613,
+     "difference_measured": 0.0014169565893865643,
+     "difference_residual_as_removal_both": 0.0001939638653910558
+    }
+   },
+   "wall_dev_k0p5": {
+    "kh": 0.5,
+    "kplus": 0.0012658227848101266,
+    "family_used": "wall",
+    "inside_range": true,
+    "x": {
+     "recorded": 1.0648536671024509,
+     "reference_rebuilt": 1.0648536671024509,
+     "reference_residual_as_removal": 1.072321690591646,
+     "reference_change": 0.007468023489195064,
+     "measured": 1.1018271421945873,
+     "measured_residual_as_removal": 1.1069817155764494,
+     "measured_change": 0.005154573381862093,
+     "difference_measured": 0.03697347509213644,
+     "difference_residual_as_removal_both": 0.03466002498480347
+    },
+    "y": {
+     "recorded": 1.0832676708214695,
+     "reference_rebuilt": 1.0832676708214695,
+     "reference_residual_as_removal": 1.0867893828806712,
+     "reference_change": 0.0035217120592017093,
+     "measured": 1.0807784746384324,
+     "measured_residual_as_removal": 1.0830706342034446,
+     "measured_change": 0.002292159565012275,
+     "difference_measured": -0.0024891961830371123,
+     "difference_residual_as_removal_both": -0.0037187486772265466
+    }
+   },
+   "wall_dev_k1": {
+    "kh": 1.0,
+    "kplus": 0.002531645569620253,
+    "family_used": "wall",
+    "inside_range": true,
+    "x": {
+     "recorded": 1.1039601609202345,
+     "reference_rebuilt": 1.1039601609202347,
+     "reference_residual_as_removal": 1.11264577906778,
+     "reference_change": 0.008685618147545204,
+     "measured": 1.1413199243057794,
+     "measured_residual_as_removal": 1.1473881872087524,
+     "measured_change": 0.00606826290297291,
+     "difference_measured": 0.03735976338554492,
+     "difference_residual_as_removal_both": 0.0347424081409724
+    },
+    "y": {
+     "recorded": 1.0769329118845532,
+     "reference_rebuilt": 1.0769329118845532,
+     "reference_residual_as_removal": 1.0808955863430219,
+     "reference_change": 0.003962674458468651,
+     "measured": 1.0743663617638053,
+     "measured_residual_as_removal": 1.0769339226453378,
+     "measured_change": 0.002567560881532538,
+     "difference_measured": -0.0025665501207479124,
+     "difference_residual_as_removal_both": -0.003961663697684026
+    }
+   },
+   "wall_dev_k13": {
+    "kh": 13.0,
+    "kplus": 0.03291139240506329,
+    "family_used": "wall",
+    "inside_range": true,
+    "x": {
+     "recorded": 0.6770685326601641,
+     "reference_rebuilt": 0.6770685326601641,
+     "reference_residual_as_removal": 0.7164759787661443,
+     "reference_change": 0.03940744610598024,
+     "measured": 0.7568480812962048,
+     "measured_residual_as_removal": 0.7846403157941259,
+     "measured_change": 0.02779223449792101,
+     "difference_measured": 0.07977954863604075,
+     "difference_residual_as_removal_both": 0.06816433702798153
+    },
+    "y": {
+     "recorded": 0.4185368039874901,
+     "reference_rebuilt": 0.41853680398749005,
+     "reference_residual_as_removal": 0.4298659029500877,
+     "reference_change": 0.01132909896259765,
+     "measured": 0.4478299598901096,
+     "measured_residual_as_removal": 0.4551887792748157,
+     "measured_change": 0.007358819384706117,
+     "difference_measured": 0.029293155902619494,
+     "difference_residual_as_removal_both": 0.025322876324728016
+    }
+   },
+   "wall_dev_k2": {
+    "kh": 2.0,
+    "kplus": 0.005063291139240506,
+    "family_used": "wall",
+    "inside_range": true,
+    "x": {
+     "recorded": 1.1293071538739858,
+     "reference_rebuilt": 1.1293071538739858,
+     "reference_residual_as_removal": 1.1402630379632268,
+     "reference_change": 0.010955884089240975,
+     "measured": 1.1711764141649497,
+     "measured_residual_as_removal": 1.1788766992471305,
+     "measured_change": 0.007700285082180791,
+     "difference_measured": 0.04186926029096383,
+     "difference_residual_as_removal_both": 0.038613661283903644
+    },
+    "y": {
+     "recorded": 0.9782931628611251,
+     "reference_rebuilt": 0.9782931628611252,
+     "reference_residual_as_removal": 0.9827721663278023,
+     "reference_change": 0.004479003466677067,
+     "measured": 0.9839430903496338,
+     "measured_residual_as_removal": 0.9868633782611402,
+     "measured_change": 0.0029202879115064473,
+     "difference_measured": 0.005649927488508677,
+     "difference_residual_as_removal_both": 0.004091211933337946
+    }
+   },
+   "wall_dev_k4": {
+    "kh": 4.0,
+    "kplus": 0.010126582278481013,
+    "family_used": "wall",
+    "inside_range": true,
+    "x": {
+     "recorded": 1.0966418372035585,
+     "reference_rebuilt": 1.0966418372035587,
+     "reference_residual_as_removal": 1.1123637572775642,
+     "reference_change": 0.015721920074005524,
+     "measured": 1.1467957788237557,
+     "measured_residual_as_removal": 1.157778388209266,
+     "measured_change": 0.010982609385510322,
+     "difference_measured": 0.05015394162019726,
+     "difference_residual_as_removal_both": 0.04541463093170184
+    },
+    "y": {
+     "recorded": 0.7996709048286449,
+     "reference_rebuilt": 0.7996709048286449,
+     "reference_residual_as_removal": 0.8050455176155816,
+     "reference_change": 0.005374612786936739,
+     "measured": 0.8112856435840717,
+     "measured_residual_as_removal": 0.814791119461997,
+     "measured_change": 0.003505475877925268,
+     "difference_measured": 0.011614738755426846,
+     "difference_residual_as_removal_both": 0.009745601846415375
+    }
+   },
+   "wall_dev_k9": {
+    "kh": 9.0,
+    "kplus": 0.02278481012658228,
+    "family_used": "wall",
+    "inside_range": true,
+    "x": {
+     "recorded": 0.8697331628947628,
+     "reference_rebuilt": 0.8697331628947627,
+     "reference_residual_as_removal": 0.8989771663445862,
+     "reference_change": 0.029244003449823586,
+     "measured": 0.9395009671090486,
+     "measured_residual_as_removal": 0.9599094379863679,
+     "measured_change": 0.02040847087731923,
+     "difference_measured": 0.06976780421428586,
+     "difference_residual_as_removal_both": 0.06093227164178161
+    },
+    "y": {
+     "recorded": 0.539347594321306,
+     "reference_rebuilt": 0.539347594321306,
+     "reference_residual_as_removal": 0.5477835937837243,
+     "reference_change": 0.008435999462418353,
+     "measured": 0.5633488212886372,
+     "measured_residual_as_removal": 0.568800206876946,
+     "measured_change": 0.005451385588308821,
+     "difference_measured": 0.024001226967331202,
+     "difference_residual_as_removal_both": 0.02101661309322167
+    }
+   }
+  }
+ },
+ "consistency_with_prediction_scores": {
+  "n": 26,
+  "largest_band_ratio_difference": 4.440892098500626e-16,
+  "largest_rebuilt_difference": 0.0
+ }
+}

@@ -1,5 +1,5 @@
 {
- "definition": "What sets the streamwise lag of each heat-flux component?\n\nWith r_c = -D_i/q_i the exact budget of the complex amplitude reads (ikU + r_c) q_i = drive_i, where drive_i is\nproduction plus transport (plus the source covariance and the budget residual, both small). Hence, at every height,\n\n    arg p_S - arg q_x  =  [arg p_S - arg P_x]  +  [arg P_x - arg drive_x]  +  [arg drive_x - arg q_x]\n      lag behind shear      shear production       effect of transport        relaxation-advection factor,\n      production            against total                                    arg(ikU + r_c)\n                            production\n\nand the last bracket is what a first-order response predicts: arctan(kU/r) for a real rate r. The module reports\n  * the three brackets as band means with one common weight (so that they add exactly) and at y+ = 15 and 30;\n  * the factor predicted with the uniform member's rate, as a local profile r0(y) and as one band value, against\n    the measured one;\n  * the gain: flux amplitude relative to its equilibrium value ||P||/r0, measured and for a first-order response;\n  * the flux obtained from the measured drive and the uniform member's local rate, q = drive/(ikU + r0);\n  * the same for the wall-normal flux (two brackets: transport and factor), and across the heating wavenumber.\n\nUncertainty as in removal_relaxation.py. Outputs: results/lag_decomposition.{json,md,npz}.\n",
+ "definition": "What sets the streamwise lag of each heat-flux component?\n\nWith r_c = -D_i/q_i the exact budget of the complex amplitude reads (ikU + r_c) q_i = drive_i, where drive_i is\nproduction plus transport (plus the source covariance and the budget residual, both small). Hence, at every height,\n\n    arg p_S - arg q_x  =  [arg p_S - arg P_x]  +  [arg P_x - arg drive_x]  +  [arg drive_x - arg q_x]\n      lag behind shear      shear production       effect of transport        relaxation-advection factor,\n      production            against total                                    arg(ikU + r_c)\n                            production\n\nand the last bracket is what a first-order response predicts: arg(r + ikU) = atan2(kU, r) for a real rate r of either\nsign (arctan(kU/r) only where r > 0). The module reports\n  * the three brackets as band means with one common weight (so that they add exactly) and at y+ = 15 and 30;\n  * the factor predicted with the uniform member's rate, as a local profile r0(y) and as one band value, against\n    the measured one;\n  * the gain: flux amplitude relative to its equilibrium value ||P||/r0, measured and for a first-order response;\n  * the flux obtained from the measured drive and the uniform member's local rate, q = drive/(ikU + r0);\n  * the same for the wall-normal flux (two brackets: transport and factor), and across the heating wavenumber.\n\nUncertainty as in removal_relaxation.py. Outputs: results/lag_decomposition.{json,md,npz}.\n",
  "kh2": {
   "dev1": {
    "lag_behind_production_x": {
@@ -466,7 +466,7 @@
     "max": -0.9990013007525277,
     "n": 6,
     "r7": -1.107958072104769,
-    "bootstrap": 0.09955557167025197
+    "bootstrap": 0.09955557167025209
    },
    "lag_wall_units_x": {
     "median": 108.13398338375822,
@@ -2734,7 +2734,7 @@
     "max": -1.7660249118509546,
     "n": 6,
     "r7": -1.9078829125970858,
-    "bootstrap": 0.09943535071231946
+    "bootstrap": 0.09943535071231968
    },
    "lag_wall_units_x": {
     "median": 87.29072245940881,
@@ -3450,7 +3450,7 @@
     },
     "first_order_phase_error_x": {
      "value": 0.709786162195199,
-     "bootstrap": 0.2246637870838626
+     "bootstrap": 0.2246637870838627
     },
     "lag_wall_units_x": {
      "value": 285.5032441463222,
@@ -3641,7 +3641,7 @@
     },
     "first_order_phase_error_x": {
      "value": -1.9569595306123566,
-     "bootstrap": 0.12343936728055016
+     "bootstrap": 0.12343936728055027
     },
     "lag_wall_units_x": {
      "value": 183.69778798762536,
@@ -3753,7 +3753,7 @@
     },
     "transport_part_shear_weight": {
      "value": -6.378830511565463,
-     "bootstrap": 0.11096216997378461
+     "bootstrap": 0.11096216997378416
     },
     "factor_shear_weight": {
      "value": 63.77472525222925,
@@ -4405,7 +4405,7 @@
     },
     "first_order_phase_error_x": {
      "value": 0.5458118565629649,
-     "bootstrap": 0.1706849171128879
+     "bootstrap": 0.17068491711288797
     },
     "lag_wall_units_x": {
      "value": 137.03428166526473,
@@ -5360,7 +5360,7 @@
     },
     "first_order_phase_error_x": {
      "value": -4.855289574606101,
-     "bootstrap": 0.08036885970229424
+     "bootstrap": 0.08036885970229468
     },
     "lag_wall_units_x": {
      "value": 49.24559742821126,

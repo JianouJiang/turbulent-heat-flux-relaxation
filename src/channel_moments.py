@@ -36,9 +36,27 @@ if str(HERE) not in sys.path:
 import public_databases  # noqa: E402
 
 DATA = Path(os.environ.get('HEATFLUX_DNS_MOMENTS', ROOT / 'data' / 'dns_moments'))   # one directory per run
-OUT = ROOT / 'results'
+DERIVED = Path(os.environ.get('HEATFLUX_DERIVED_MOMENTS', ROOT / 'data' / 'derived_moments'))   # block subsets of runs
+OUT = Path(os.environ.get('HEATFLUX_RESULTS', ROOT / 'results'))           # derived records
+OUTPUT = Path(os.environ.get('HEATFLUX_OUTPUT', ROOT / 'output'))            # figures and table fragments
+RECORDED = DATA / 'recorded_predictions'                                      # predictions recorded before analysis
 PR = 0.71
 REALIZATIONS = (1, 2, 3, 4, 5, 6)
+SEEDS = (707101, 707102, 707103, 707104, 707105, 707106)     # random seeds of realizations 1-6 (data/README.md)
+
+
+class RunDirectories:
+    """`RUNS / name` is the directory of the run `name`: data/dns_moments/<name> for a run of the data release,
+    data/derived_moments/<name> for a range of blocks of a run written by block_subset.py."""
+
+    def __truediv__(self, name):
+        for base in (DATA, DERIVED):
+            if (base / name).is_dir():
+                return base / name
+        return DATA / name
+
+
+RUNS = RunDirectories()
 PROFILES = tuple(range(1, 9))
 UNIFORM = tuple(f'ref{m}' for m in PROFILES) + ('wall_ref',)
 MODULATED = tuple(f'dev{m}' for m in PROFILES) + ('wall_dev',)
@@ -313,7 +331,10 @@ def band_rate(w, f, i, form='force'):
 # runs and uncertainty
 # ---------------------------------------------------------------------------------------------------------------
 def realization(number):
-    """One of the independent velocity realizations R1 ... R6 (single precision)."""
+    """One of the independent velocity realizations R1 ... R6 (single precision), given by its number 1-6 or by its
+    random seed 707101-707106."""
+    if number in SEEDS:
+        number = SEEDS.index(number) + 1
     return Run(DATA / f'realization_{number}')
 
 

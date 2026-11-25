@@ -6,7 +6,9 @@ __pycache__/
 # location as a directory or as a symbolic link, so the patterns carry no trailing slash.
 reference_data
 data/dns_moments
+data/derived_moments
 
-# Output of the example and of solver test runs
+# Output of the example, of the figure and table scripts (output/) and of solver test runs
 examples/output
+output
 runs

@@ -146,10 +146,10 @@ def rate_laws(D, own):
 # prediction from velocity statistics
 # ---------------------------------------------------------------------------------------------------------------
 def diffusion(y, D, top):
-    """d/dy(D d/dy .) on the nodes y (wall at 0 excluded, value zero there); top: 'zero' or 'symmetric'."""
+    """d/dy(D d/dy .) on the grid points y (wall at 0 excluded, value zero there); top: 'zero' or 'symmetric'."""
     n = len(y)
     yy = np.r_[0.0, y]
-    Dh = np.r_[D[0], 0.5 * (D[1:] + D[:-1])]                  # diffusivity on the interval below each node
+    Dh = np.r_[D[0], 0.5 * (D[1:] + D[:-1])]                  # diffusivity on the interval below each grid point
     L = np.zeros((n, n))
     for j in range(n - 1):
         hm, hp = yy[j + 1] - yy[j], yy[j + 2] - yy[j + 1]
@@ -230,7 +230,7 @@ def predict(d, cal, form='SHEAR'):
     return T, Fx, Fy
 
 
-def gate(d):
+def heat_balance_residual(d):
     """Residual of the mean heat balance of a database with the total flux assumed here,
     (1/Pr) dT/dy - <v theta> - Q, in units of the wall heat flux, over 5 <= y+ <= 0.9 Re_tau."""
     y = d['y']
@@ -277,7 +277,7 @@ def prediction(D, own):
         profiles[f'{name}__y'] = d['y']              # the grid only: the DNS profiles are third-party data
     grid = (5, 10, 15, 20, 30, 40, 60, 90, 150)
     describe = lambda v, key, scale=1.0: {str(p): float(scale * np.interp(p, v['y'], v[key])) for p in grid if p <= v['top'] * 1.01}
-    return dict(gate={name: gate(d) for name, d in D.items()},
+    return dict(consistency_check={name: heat_balance_residual(d) for name, d in D.items()},
                 calibrations={k: dict(sigma=v['sigma'], cperp=v['cperp'], top=v['top'], cx=describe(v, 'cx'), cy_shear=describe(v, 'cyS'),
                                      cy_shear_e=describe(v, 'cyE'), ry_x1e3=describe(v, 'ry', 1e3)) for k, v in cals.items()}, table=table), profiles
 
@@ -344,7 +344,7 @@ def main():
               f"  - c_x = r_x <uu>/eps: {f(c['cx'])}", f"  - c_y = r_y nu_t/<vv>: {f(c['cy_shear'])}",
               f"  - r_y <uv>^2/(eps <vv>): {f(c['cy_shear_e'])}", f"  - r_y+ x 1e3: {f(c['ry_x1e3'])}; r_y <vv>/eps at y+ = 60: {c['cperp']:.2f}"]
     L += ['', 'Residual of the mean heat balance of each database with the total heat flux assumed here, in units of the wall heat flux (rms, largest; 5 <= y+ <= 0.9 Re_tau): ' +
-          '; '.join(f"{n} {100 * v['rms']:.2f}%, {100 * v['max']:.2f}%" for n, v in pred['gate'].items())]
+          '; '.join(f"{n} {100 * v['rms']:.2f}%, {100 * v['max']:.2f}%" for n, v in pred['consistency_check'].items())]
     t = lambda name, key, k: pred['table'][f'{name}|{key}'][k]
     pc = lambda v: f'{100 * v:+.1f}'
     L += ['', '## Nusselt number: error (%) for each form of the wall-normal rate', '',

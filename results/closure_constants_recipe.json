@@ -1,0 +1,72 @@
+{
+ "definition": "Recipe of the constants of the recommended closure, and an example of the band phase.\n\nThe paper prints how the four constants of the recommended closure are obtained, so that a reader can repeat the\ncalibration. This module derives them again from the moments with the functions the analyses use and writes the\nrecipe, with the samples, heights and weights, beside the values, so that the paper prints the recipe through\ngenerated macros:\n\n  * rate constants c_x and c_y (as in prediction_baselines.py): the uniform-heat-flux scalar of the present DNS at\n    Re_tau = 180, mean of the six realizations R1-R6, lower wall, in wall units, with the dissipation rate of Lee &\n    Moser (2015) at Re_tau = 180 (rate_laws_and_prediction.own_dns); its removal rates r_i = -D_i/<u_i theta>\n    (public_databases.rates); c_x is the mean of r_x <uu>/eps at 40 equally spaced heights of 5 <= y+ <= 30, c_y the\n    mean of r_y nu_t/<vv> at 40 equally spaced heights of 20 <= y+ <= min(90, Re_tau/2), the profiles linearly\n    interpolated;\n  * transport coefficients sigma_x and sigma_y: the uniform-heat-flux scalar of realization R1 alone;\n    sigma_i = sum w M_i^2 / sum w M_i T_t,i over the cells of the lower half-channel, w their widths, T_t,i the\n    measured turbulent transport and M_i = d/dy(nu_t d<u_i theta>/dy) by second-order finite volumes on the cell\n    centres of the whole channel with zero value at both walls (closure_input_checks.fv_diffusion_matrix), where in\n    the channel\n        nu_t = max[0, -<uv> S/(S^2 + 1e-3)],  S = dU/dy in units of u_tau/h;\n    the result is checked against closure_classes.Calibration, which the analyses use (with nu_t = -<uv>/S the same\n    fit gives sigma_y = 0.971, results/closure_input_checks.json);\n  * the complex band quotient Z = -<q, D>_w/<q, q>_w of the streamwise flux of profile m = 1 at kh = 2 in R1\n    (channel_moments.band_rate), its real part (the band removal rate) and its argument (the band phase), both in the\n    units of the simulation (u_tau/h), to show that the phase is taken of Z, not of its real part.\n\nReads the moments and results/prediction_baselines.json, lag_two_term_closure.json and removal_relaxation.json.\nOutput: results/closure_constants_recipe.json. Usage (from the repository root):\n\n    python3 src/closure_constants_recipe.py\n",
+ "rate_constants": {
+  "sample": "present DNS, Re_tau = 180, uniform-heat-flux scalar (F1_A), mean of the six realizations R1-R6, lower wall",
+  "dissipation": "Lee & Moser (2015) 0180",
+  "n_points": 40,
+  "c_x": {
+   "value": 2.2561702901644933,
+   "interval_y_plus": [
+    5.0,
+    30.0
+   ],
+   "profile": "r_x <uu>/eps"
+  },
+  "c_y": {
+   "value": 0.9680512585159387,
+   "interval_y_plus": [
+    20.0,
+    90.0
+   ],
+   "profile": "r_y nu_t/<vv>, nu_t = -<uv>/S"
+  },
+  "re_tau": 180.0,
+  "half_channel_y_plus": 90.0
+ },
+ "transport_coefficients": {
+  "sample": "present DNS, Re_tau = 180, uniform-heat-flux scalar (F1_A) of realization R1, lower half-channel",
+  "weights": "cell widths of the lower half-channel",
+  "eddy_viscosity": "nu_t = max[0, -<uv> S/(S^2 + 1e-3)], S = dU/dy in u_tau/h, nu_t in u_tau h",
+  "regression": "sigma_i = sum w M_i^2 / sum w M_i T_t,i, M_i = d/dy(nu_t d<u_i theta>/dy) by second-order finite volumes on the cell centres, zero value at both walls; T_t,i the measured turbulent transport",
+  "agreement_with_calibration_class": 1.1102230246251565e-16,
+  "sigma_x": 0.8250341786708567,
+  "sigma_y": 0.7552651836513852
+ },
+ "agreement_with_prediction_baselines": {
+  "cx": 0.0,
+  "cy": 0.0,
+  "sigma_x": 1.1102230246251565e-16,
+  "sigma_y": 0.0
+ },
+ "printed": {
+  "cx": 2.256,
+  "cy": 0.968,
+  "sigma_x": 0.825,
+  "sigma_y": 0.755
+ },
+ "band_quotient_example": {
+  "case": "R1, profile m = 1 (dev1), kh = 2, streamwise flux, 5 <= y+ <= 60, lower wall, cell-width weights",
+  "kh": 2.0,
+  "Z_real": 6.767856885898866,
+  "Z_imag": 0.5961206438943915,
+  "Z_arg_deg": 5.0336875934922105,
+  "arg_of_real_part_deg": 0.0,
+  "units": "u_tau/h (simulation units)",
+  "six_realization_band_phase": {
+   "median": 5.074146760434658,
+   "min": 4.986073061720951,
+   "max": 5.214558624243298,
+   "n": 6,
+   "r7": 5.249052746277659,
+   "bootstrap": 0.5246830046916631
+  }
+ },
+ "lag_sums_example": {
+  "case": "R1, profile m = 1, kh = 2, weight w|q_x||G_x| (lag_decomposition.py)",
+  "lag_behind_total_production": 69.50005340086344,
+  "total_production_relative_to_drive": -6.560455201971181,
+  "drive_relative_to_flux": 76.06050860283463,
+  "sum_minus_lag": 1.4210854715202004e-14,
+  "drive_relative_to_flux_with_uniform_local_rate": 77.9391179237703
+ }
+}

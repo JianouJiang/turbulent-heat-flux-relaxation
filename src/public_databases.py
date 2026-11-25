@@ -47,6 +47,8 @@ HOYAS_FILES = {500: ('Re500/profiles/heatMBC_21pi_500P07.txt', 'Re500/balances/h
 ROME = REFERENCE / 'rome_scalars'
 ROME_FILES = {550: ('RE550', '0550', 548.0), 1000: ('RE1000', '1000', 995.0), 2000: ('RE2000', '2000', 2017.0), 4000: ('RE4000', '5200', 4088.0)}
 LEE_MOSER = REFERENCE / 'lee_moser_2015'
+KASAGI = REFERENCE / 'kasagi_thtlab'                 # Kasagi, Tomita & Kuroda (1992), THTLAB database
+MOSER_KIM_MANSOUR = REFERENCE / 'moser_kim_mansour_1999'
 LEE_MOSER_RE = {'0180': 182.088, '0550': 543.496, '1000': 1000.512, '2000': 1994.756, '5200': 5185.897}
 
 
@@ -111,9 +113,9 @@ def kawamura_files(thermal, velocity, re, pr):
     th, ve = (kawamura_format.parse(KAWAMURA / f) for f in (thermal, velocity))
     c, a = _table(th, 'stats:j,y+,t_mean+'); y = a[:, c.index('y+')]
     g = lambda cols, arr, name: np.interp(y, arr[:, cols.index('y+')], arr[:, cols.index(name)])
-    c2, a2 = _table(th, 'stats:j,y+,-vt+'); cv, av = _table(ve, 'stats:j,y+,u_mean'); cw, aw = _table(ve, 'stats:j,y+,vv+')
+    c2, arr2 = _table(th, 'stats:j,y+,-vt+'); cv, av = _table(ve, 'stats:j,y+,u_mean'); cw, aw = _table(ve, 'stats:j,y+,vv+')
     ck, ak = _table(ve, 'budget:k')
-    d = dict(re=float(re), pr=float(pr), y=y, T=a[:, c.index('t_mean+')], qx=a[:, c.index('ut+')], qy=-g(c2, a2, '-vt+'),
+    d = dict(re=float(re), pr=float(pr), y=y, T=a[:, c.index('t_mean+')], qx=a[:, c.index('ut+')], qy=-g(c2, arr2, '-vt+'),
              U=g(cv, av, 'u_mean'), uu=g(cv, av, 'uu+'), ww=g(cv, av, 'ww+'), vv=g(cw, aw, 'vv+'), uv=-g(cw, aw, '-uv+'),
              eps=np.abs(g(ck, ak, 'Diss')), heating='flux', source='Kawamura database', eps_source='own k budget')
     d['k'] = 0.5 * (d['uu'] + d['vv'] + d['ww'])

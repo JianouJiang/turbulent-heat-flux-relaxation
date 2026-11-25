@@ -3,7 +3,7 @@
 #SBATCH --account=YOUR_ACCOUNT            # EDIT
 #SBATCH --partition=YOUR_GPU_PARTITION    # EDIT
 #SBATCH --gres=gpu:1
-#SBATCH --nodes=1
+#SBATCH -N 1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=11:55:00
