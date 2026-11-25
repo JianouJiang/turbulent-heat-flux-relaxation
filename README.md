@@ -1,8 +1,8 @@
 # Turbulent heat-flux relaxation in a plane channel under streamwise-periodic heating and data-driven closure calibration
 
 Code and derived records for the manuscript of this title by **Jianou Jiang** and **Budimir Rosic**
-(Department of Engineering Science, University of Oxford), in preparation (2026). Citation details will be added
-on publication.
+(Department of Engineering Science, University of Oxford), submitted (2026). Data and code are archived at
+[doi:10.5281/zenodo.24539809](https://doi.org/10.5281/zenodo.24539809).
 
 ## What the study does
 
@@ -193,12 +193,15 @@ use their data:
 
 The accumulated DNS moments of all 21 runs, 2.2 GB, and the predictions recorded before the comparisons are the
 assets of the release `data-v1` of this repository; `python3 -I data/fetch_dns_moments.py` downloads and verifies
-them (data/README.md). A copy will be deposited with a DOI when the article is submitted.
+them (data/README.md). The same files and a snapshot of this code are archived on Zenodo,
+[doi:10.5281/zenodo.24539809](https://doi.org/10.5281/zenodo.24539809).
 
 ## Citation
 
-Manuscript in preparation (2026); citation details will be added on publication. Until then
-please cite this repository ([CITATION.cff](CITATION.cff)).
+Manuscript submitted (2026); citation details will be added on publication. Until then please cite the archived
+data and code: J. Jiang and B. Rosic, *Turbulent heat-flux relaxation in a plane channel: solver, analyses and
+derived statistics*, version 1.0, Zenodo (2026), [doi:10.5281/zenodo.24539809](https://doi.org/10.5281/zenodo.24539809)
+([CITATION.cff](CITATION.cff)).
 
 ## Licence
 

@@ -1,7 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this code or these records, please cite this repository. The article is in preparation; its citation details will be added on publication."
+message: "If you use this code or these records, please cite the archived version below. The article is submitted; its citation details will be added on publication."
 title: "Turbulent heat-flux relaxation in a plane channel under streamwise-periodic heating and data-driven closure calibration"
 type: software
+doi: "10.5281/zenodo.24539809"
+version: "1.0"
 authors:
   - family-names: Jiang
     given-names: Jianou
