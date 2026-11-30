@@ -1,0 +1,114 @@
+{
+ "n": 15,
+ "n_pass": 15,
+ "all_pass": true,
+ "checks": [
+  {
+   "check": "A1_split_is_exact",
+   "pass_": true,
+   "value": 2.738355910879867e-16,
+   "target": "< 1e-12",
+   "note": "p^r + p^s equals the projection pressure"
+  },
+  {
+   "check": "A2_rapid_vanishes_without_shear",
+   "pass_": true,
+   "value": 0.0,
+   "target": "== 0",
+   "note": ""
+  },
+  {
+   "check": "A3_rapid_linear_in_mean",
+   "pass_": true,
+   "value": 0.0,
+   "target": "< 1e-13",
+   "note": ""
+  },
+  {
+   "check": "A4_rapid_forms_agree_and_converge",
+   "pass_": true,
+   "value": 0.011780212932373264,
+   "target": "monotone decreasing, finest < 0.25",
+   "note": "gaps=[0.16732393206790638, 0.049120813418615544, 0.011780212932373264]"
+  },
+  {
+   "check": "A5_wall_second_derivative_exact",
+   "pass_": true,
+   "value": 1.2002411077028718e-16,
+   "target": "< 1e-9",
+   "note": "recovers 2a for v = a s^2 + b s^3"
+  },
+  {
+   "check": "A6_stokes_is_harmonic",
+   "pass_": true,
+   "value": 5.332368259441734e-15,
+   "target": "< 1e-11",
+   "note": ""
+  },
+  {
+   "check": "A7_stokes_wall_flux_lower",
+   "pass_": true,
+   "value": 4.2819421324292913e-16,
+   "target": "< 1e-10",
+   "note": ""
+  },
+  {
+   "check": "A7_stokes_wall_flux_upper",
+   "pass_": true,
+   "value": 9.056864618852154e-16,
+   "target": "< 1e-10",
+   "note": ""
+  },
+  {
+   "check": "A8_stokes_vanishes_without_wall_flux",
+   "pass_": true,
+   "value": 0.0,
+   "target": "== 0",
+   "note": ""
+  },
+  {
+   "check": "A9_stokes_gradient_divergence_free",
+   "pass_": true,
+   "value": 5.0412041981006225e-15,
+   "target": "< 1e-11",
+   "note": ""
+  },
+  {
+   "check": "A10_neumann_laplacian_second_order",
+   "pass_": true,
+   "value": 1.9989676332089055,
+   "target": "order in (1.7, 2.3)",
+   "note": "errs=[0.0019787700474598324, 0.0004952592575921955, 0.00012385025124306281]"
+  },
+  {
+   "check": "A11_parts_are_real",
+   "pass_": true,
+   "value": 0.0,
+   "target": "== 0",
+   "note": "to_phys(...).real is taken inside split_pressure"
+  },
+  {
+   "check": "A12_plane_mean_removal_commutes",
+   "pass_": true,
+   "value": 3.040712610219672e-17,
+   "target": "< 1e-12",
+   "note": ""
+  },
+  {
+   "check": "A13_solve_preserves_rhs",
+   "pass_": true,
+   "value": 0.0,
+   "target": "< 1e-14",
+   "note": "y-major right-hand side present in this build: True"
+  },
+  {
+   "check": "A14_dense_independent_solve_agrees",
+   "pass_": true,
+   "value": 1.0421441877283001e-14,
+   "target": "< 1e-10",
+   "note": "5 (kx, kz) planes, numpy dense solve versus batched Thomas"
+  }
+ ],
+ "precision": "double",
+ "device": "cpu"
+}

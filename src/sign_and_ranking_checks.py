@@ -27,7 +27,7 @@ the definitions of the analyses (nothing typed in).
    six realizations (removal_relaxation.npz <case>__phase_slow_x__min/max): the heights at which every profile
    supplies streamwise flux in every realization (beyond +90 degrees), the lowest height from which every profile
    removes it at every retained height up to the top of the band, and the heated wall.
-4. fig7_selection. The short-wave sample of Fig. 7(a) and of its macros (src/numbers/numbers_fig07.py: RUNS, SHORT,
+4. fig7_selection. The short-wave sample of Fig. 10(a) and of its macros (src/numbers/numbers_fig07.py: RUNS, SHORT,
    lam): the cases of the two runs with lambda+ <= SHORT, joined by run and scalar between the quadratic form
    (quadratic_form.json) and the two-constant closure (prediction_scores_<run>.json), the key sets asserted equal;
    the extrema of both amplitude ratios on the joined sample; the other runs of Table I with cases at the same
@@ -271,7 +271,7 @@ def slow_supply():
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# 4. the sample of Fig. 7(a) and the R6 control
+# 4. the sample of Fig. 10(a) and the R6 control
 # ---------------------------------------------------------------------------------------------------------------
 def fig7_selection():
     import numbers_fig07 as F7

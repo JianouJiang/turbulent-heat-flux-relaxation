@@ -1,7 +1,7 @@
 # Derived records
 
-Every file here is written by a script of `src/` from the data release and the public databases, and was
-regenerated from this repository (REPRODUCING.md); the one exception is `fig01_slice.{npz,json}`, below. The `.md`
+The scripts in `src/` regenerate these records using the DNS moments, public databases and tracked measurements
+described in [data/README.md](../data/README.md). The Figure 1 velocity slice is a tracked input. The `.md`
 file of a record is the readable summary, the `.json` file holds every number with the definitions used (key
 `definition`, the docstring of the script that wrote it), and the `.npz` file holds the profiles behind it.
 `numbers.json` and `numbers.tex` hold every number printed in the paper and its supplemental material.
@@ -23,7 +23,7 @@ file of a record is the readable summary, the `.json` file holds every number wi
 | `conventional_rate.{json,md}` | `src/conventional_rate.py` | the rate under streamwise-periodic heating against the rate under conventional heating, and the flux rebuilt as a first-order response |
 | `response_profiles.{json,npz}` | `src/response_profiles.py` | wall-normal profiles of the local removal rate over the conventional rate, with the heights near a zero of the flux left out, and the flux rebuilt from production and transport |
 | `response_profile_checks.{json,md}` | `src/response_profile_checks.py` | checks of the rule that leaves those heights out, and of the streamwise phase statistics the figures print |
-| `removal_time_scales.json` | `src/removal_time_scales.py` | local two-term models of the streamwise removal term with a mechanical, a mixed and a thermal time scale, calibrated on the uniform members of R1 (Table S7) |
+| `removal_time_scales.json` | `src/removal_time_scales.py` | local two-term models of the streamwise removal term with a mechanical, a mixed and a thermal time scale, calibrated on the uniform members of R1 (Table S13) |
 | `partner_rate_checks.json` | `src/partner_rate_checks.py` | which rate of a pair's own uniform member gives which reconstruction error |
 | `conventional_rate_checks.json` | `src/conventional_rate_checks.py` | where the bound of the conventional rate profile acts in each run, and the populations behind four printed statements |
 | `rate_laws_and_prediction.{json,md,npz}` | `src/rate_laws_and_prediction.py` | removal rates in seven public DNS and the present DNS in several scalings, and the heat transfer of twelve public DNS predicted from their velocity statistics |
@@ -34,7 +34,7 @@ file of a record is the readable summary, the `.json` file holds every number wi
 | `rate_spreads.{json,npz}` | `src/rate_spreads.py` | spread between the nine databases of the two removal rates on their local scales and in wall units |
 | `closure_constants_recipe.json` | `src/closure_constants_recipe.py` | how the four constants of the recommended closure are obtained, with the samples, heights and weights |
 | `closure_input_checks.json` | `src/closure_input_checks.py` | the transport fit as printed, the sensitivity to the wall-normal transport coefficient, the eddy viscosity of the external targets, correlation of the calibration inputs, the rate-law change, the outer coefficient, residual ceilings and the breaches of a recorded interval |
-| `sign_and_ranking_checks.json` | `src/sign_and_ranking_checks.py` | the sign of the departure of every bulk-heated band rate ratio with its uncertainty, local extrema, where the slow pressure supplies flux, the short-wave sample of Figure 7, the ranking of the closures and the budget pairs |
+| `sign_and_ranking_checks.json` | `src/sign_and_ranking_checks.py` | the sign of the departure of every bulk-heated band rate ratio with its uncertainty, local extrema, where the slow pressure supplies flux, the short-wave sample of Figure 10, the ranking of the closures and the budget pairs |
 
 ## The run at `Re_tau = 395`, the long waves and the short runs
 
@@ -49,14 +49,26 @@ file of a record is the readable summary, the `.json` file holds every number wi
 | `long_run_profiles_<run>.{json,npz}` | `src/long_run_profiles.py` | per-case profiles and band quantities of the two long runs that the scores do not store |
 | `wall_flux_phase.{json,md}` | `src/wall_flux_phase.py` | wall heat flux of the heated wall in every run that Figure 8 draws, with the uncertainty of its phase |
 
+## Closure comparisons and verification
+
+| Record | How it is produced |
+|---|---|
+| `wavelength_comparison.{json,md}` | `src/wavelength_comparison.py` compares all 38 modulated cases and the uniform controls used in Figure 10. |
+| `closure_classes_extended.{json,md}` and `closure_regression.json` | `src/closure_classes.py` adds the two-constant closure at matched conditions. `src/closure_regression.py` verifies all 6,698 earlier numerical entries and independently recomputes the heated-wall case. |
+| `calibration_sensitivity.{json,md}` | `src/calibration_sensitivity.py` compares the baseline and eight changes to its calibration on the same sweeps and twelve independent targets (Table S15). |
+| `published_closures.{json,md}` | `src/published_closures.py` compares the fitted quadratic coefficient with readings of Abe and Suga's Fig. 8 and evaluates the published gradient-diffusion form. |
+| `target_profile_errors.{json,md}` | `src/target_profile_errors.py` tabulates the inner-layer error, peak flux error and Nusselt error for Figure 7 and Table S14. |
+| `solver_verification.{json,md}` | `src/solver_verification.py` recounts archived CPU and GPU measurements and evaluates flux recovery using measured terms (Table S1). |
+| `rate_imbalance.json` | `src/figures/rate_imbalance.py` gives the range of changes across the points of Figure 6(a) when budget imbalance counts as removal. |
+
 ## Figures, tables and numbers
 
 | record | written by | content |
 |---|---|---|
-| `fig01_waveforms.{json,npz}` | `src/figures/fig01_data.py` | the profiles of Figure 1(b-d) |
+| `fig01_waveforms.{json,npz}` | `src/figures/fig01_data.py` | the profiles of Figure 1(b,c) |
 | `fig01_slice.{npz,json}` | (tracked record) | the instantaneous streamwise velocity fluctuation of Figure 1(a): a plane extracted from the final flow state of realization 1, which is not distributed |
 | `fig02_validation_profiles.{json,npz}` | `src/figures/fig02_data.py` | the profiles of the present DNS behind the validation of Figure 2 (the reference profiles are read from the public databases when the figure is drawn) |
-| `tab1_simulations.json` ... `tab4_closures.json` | `src/tables/tab1_simulations.py` ... `tab4_closures.py` | the cells of Tables I-IV, each with its unrounded value, format and source |
+| `tab1_simulations.json` ... `tab4_closures.json` | `src/tables/tab1_simulations.py` ... `tab4_closures.py` | the cells of Tables I, II, III and V, each with its unrounded value, format and source |
 | `supplement_tables.json` | `src/tables/supplement_tables.py` | the cells of the tables and numbers of the supplemental material |
 | `design_values.json`, `text_constants.json` | `src/design_values.py`, `src/text_constants.py` | design values of the simulations read from the run records, and the presentation constants of the text, each with its source |
 | `numbers.json`, `numbers.tex` | `src/numbers/write_numbers.py` | every number of the paper: value, printed text, the results file and key it comes from and the SHA-256 of that file; `numbers.tex` defines each as a LaTeX macro under the name the manuscript uses |
@@ -69,7 +81,7 @@ modulated members (`_k0p5` and the like give the heating wavenumber `kh`, `wall_
 volumetric heating. `R1` ... `R6` are the six velocity realizations and `R7` the realization advanced in double
 precision. `K`, `H`, `R` followed by a Reynolds number are the Kawamura, Hoyas-group and Sapienza DNS, `Kasagi150` the DNS of Kasagi,
 Tomita & Kuroda, and `present` the DNS of this study. The closures: `REL-CONV`
-relaxation with the conventional rate profiles of the same run, `REL-CONST` relaxation with the two rate constants,
+relaxation with the rate profiles r₀(y) of the uniform-heat-flux scalar of the same run, `REL-CONST` relaxation with the two rate constants,
 `ALG` the same without advection, `GGDH-PUB` gradient diffusion with `C_theta = 0.3`, `EDD-PRT` an eddy diffusivity
 with `Pr_t = 0.85`, `QUAD` the quadratic form of Abe & Suga, `LAM` the solution without turbulent flux. Run names
 are those of `data/README.md`.

@@ -6,7 +6,7 @@
 |---|---|---|
 | the closure and the five-minute example | yes, `closure/`, `examples/` | run from a fresh clone, no staging needed |
 | analysis code, figures, tables, number writer | yes, `src/`, `src/figures/`, `src/tables/`, `src/numbers/` | NumPy, SciPy and Matplotlib only |
-| the DNS solver and its driver | yes, `src/solver/` | PyTorch |
+| the DNS solver, driver and verification suites | yes, `src/solver/` and `tests/solver/` | PyTorch |
 | derived records behind every number | yes, `results/` | regenerated from this repository |
 | the numbers of the paper as LaTeX macros | yes, `results/numbers.tex`, `results/numbers.json` | regenerated from `results/` |
 | the figures and table fragments of the paper | written to `output/` (not tracked) | `python3 src/run_all.py` |
@@ -75,7 +75,7 @@ each step to `output/run_all.log`. Each command can also be run on its own once 
 | stress_budget_similarity | `python3 src/stress_budget_similarity.py` | databases cache, realizations 1-6 | `results/stress_budget_similarity.*` | 9 s | 272 MB |
 | rate_laws_and_prediction | `python3 src/rate_laws_and_prediction.py` | databases cache, realizations 1-6 | `results/rate_laws_and_prediction.*` | 17 s | 278 MB |
 | conventional_rate | `python3 src/conventional_rate.py` | realizations 1-6, wavenumber_sweep, wall_twelve_wavenumbers | `results/conventional_rate.*` | 12 s | 286 MB |
-| closure_classes | `python3 src/closure_classes.py` | realizations 1-6, the two wavenumber runs, Lee & Moser | `results/closure_classes.*` | 15 s | 409 MB |
+| closure_classes | `python3 src/closure_classes.py` | realizations 1-6, the two wavenumber runs, Lee & Moser | `results/closure_classes.*, closure_classes_extended.*` | 15 s | 409 MB |
 | calibration_identifiability | `python3 src/calibration_identifiability.py` | realizations 1-6, the two wavenumber runs | `results/calibration_identifiability.*` | 27 s | 413 MB |
 | wall_heat_flux | `python3 src/wall_heat_flux.py` | realizations 1-7, wall_twelve_wavenumbers, the seven grid, time-step and precision runs | `results/wall_heat_flux*` | 21 s | 571 MB |
 | removal_relaxation | `python3 src/removal_relaxation.py` | realizations 1-7, the two wavenumber runs | `results/removal_relaxation.*` | 118 s | 320 MB |
@@ -120,8 +120,15 @@ each step to `output/run_all.log`. Each command can also be run on its own once 
 | text_constants | `python3 src/text_constants.py` | conventional_rate.json, wall_flux_phase.json, prediction_scores_*.json | `results/text_constants.json` | 0 s | 27 MB |
 | tab2_databases | `python3 src/tables/tab2_databases.py` | kasagi_database.json, database_budget_closure.json | `results/tab2_databases.json, output/tables/tab2_databases.tex` | 0 s | 28 MB |
 | tab3_response | `python3 src/tables/tab3_response.py` | records of the response analyses and the recorded predictions | `results/tab3_response.json, output/tables/tab3_response.tex` | 0 s | 35 MB |
-| tab4_closures | `python3 src/tables/tab4_closures.py` | prediction_scores_*.json, quadratic_form.json, design_values.json | `results/tab4_closures.json, output/tables/tab4_closures.tex` | 0 s | 28 MB |
+| tab4_closures | `python3 src/tables/tab4_closures.py` | prediction_scores_*.json, quadratic_form.json, design_values.json | `results/tab4_closures.json, output/tables/tab4_closures.tex, output/tables/tab_closuredefs.tex` | 0 s | 28 MB |
 | removal_time_scales | `python3 src/removal_time_scales.py` | realizations 1-6 | `results/removal_time_scales.json` | 13 s | 760 MB |
+| wavelength_comparison | `python3 src/wavelength_comparison.py` | prediction scores and fitted quadratic coefficients | `results/wavelength_comparison.*` | 0 s | 31 MB |
+| closure_regression | `python3 src/closure_regression.py` | baseline and extended classes, calibration recipe and R2–R6 | `results/closure_regression.json` | 7 s | 309 MB |
+| calibration_sensitivity | `python3 src/calibration_sensitivity.py` | uniform-heating calibration sample, wavelength sweeps and the twelve targets | `results/calibration_sensitivity.*` | 20 s | 772 MB |
+| published_closures | `python3 src/published_closures.py` | quadratic coefficients, target predictions and the digitized numerical readings | `results/published_closures.*` | 0 s | 32 MB |
+| solver_verification | `python3 src/solver_verification.py` | dated test records, run-source hashes, closure recovery and wall flux | `results/solver_verification.*` | 0 s | 31 MB |
+| target_profile_errors | `python3 src/target_profile_errors.py` | uniform-target prediction scores | `results/target_profile_errors.*` | 0 s | 30 MB |
+| rate_imbalance | `python3 src/figures/rate_imbalance.py` | the Figure 6 panel data | `results/rate_imbalance.json` | 1 s | 60 MB |
 | supplement_tables | `python3 src/tables/supplement_tables.py` | the records of every analysis, databases cache | `results/supplement_tables.json, output/tables/supp_*.tex` | 0 s | 41 MB |
 | numbers | `python3 src/numbers/write_numbers.py` | every results file, the recorded predictions, data/first_scoring/ | `results/numbers.json, results/numbers.tex` | 5 s | 60 MB |
 | fig01_overview | `python3 src/figures/fig01_overview.py` | records of `results/` (README.md) | `output/figures/fig01_overview.pdf` | 27 s | 220 MB |
@@ -136,10 +143,23 @@ each step to `output/run_all.log`. Each command can also be run on its own once 
 | fig10_higher_re | `python3 src/figures/fig10_higher_re.py` | records of `results/` (README.md) | `output/figures/fig10_higher_re.pdf` | 6 s | 128 MB |
 | check_figures | `python3 src/figures/check_figures.py` | the ten figures and their records | `output/figures/figure_checks.{json,md}` | 3 s | 66 MB |
 
-Times are wall-clock times on a 10-core workstation shared with other jobs, with `OMP_NUM_THREADS=4` and
-`nice -n 19`; the whole run took about 16 minutes. Peak memory is the largest resident set of the step; no step
-needs more than about 1.4 GB. Most of the time of the
-longest steps goes into resampling, which gains little from more threads.
+Times and peak resident memory are representative workstation measurements. `output/run_all.log` records each
+step on the current machine. The bootstrap stages take the most time.
+
+Figure filenames retain the analysis numbering. `fig10_higher_re.pdf` is printed Figure 7 and
+`fig07_closures.pdf` is printed Figure 10. Table IV is `tab_closuredefs.tex` and Table V is `tab4_closures.tex`.
+The 16 supplemental table fragments below are in `output/tables/`.
+
+| Printed table | Fragment | Printed table | Fragment |
+|---|---|---|---|
+| S1 | `supp_s1_verification.tex` | S9 | `supp_s5_prandtl.tex` |
+| S2 | `supp_s1_sensitivity.tex` | S10 | `supp_s5_datasets.tex` |
+| S3 | `supp_s1_refined.tex` | S11 | `supp_s6_box.tex` |
+| S4 | `supp_s2_validation.tex` | S12 | `supp_s6_statements.tex` |
+| S5 | `supp_s3_signs.tex` | S13 | `supp_s7_timescales.tex` |
+| S6 | `supp_s3_balance.tex` | S14 | `supp_s7_targets.tex` |
+| S7 | `supp_s4_pairs.tex` | S15 | `supp_s7_rcsens.tex` |
+| S8 | `supp_s4_cases.tex` | S16 | `supp_s8_strip.tex` |
 
 Shared code: `channel_moments.py` (loading of the moments, the heat-flux budget, band averages, resampling, the
 locations of data and results), `public_databases.py`, `kawamura_format.py` and `kasagi_format.py` (readers of the
@@ -171,31 +191,23 @@ whose output is kept in `data/first_scoring/` (data/README.md); `prediction_stat
 
 ## 6. What was checked
 
-What was run for this repository, and what was not:
-
-- **Everything from the data.** `python3 src/run_all.py` was run from empty `results/` and `output/` folders
-  (only the tracked record `results/fig01_slice.*` in place), after the three data steps above, and wrote every
-  file of `results/`, every table fragment and the ten figures. The same was done in a fresh clone of the
-  repository, in the same Python environment, with the public data downloaded there by `data/fetch_public_data.py`
-  and the moments of the release in place: every step ended without error (the data steps in 2.5 minutes,
-  `run_all.py` in 17 minutes), and afterwards `git status` showed no change: every regenerated file of `results/`
-  is identical byte for byte to the committed one. Its numbers, tables and figures were compared as below.
-- **The numbers of the paper.** Each of the 3223 macros of `results/numbers.tex` was compared with the number
-  file of the manuscript at the time of the comparison: all 3223 have the same text.
-- **The records.** Every file of `results/` was compared number by number with the records from which the
-  manuscript was written (relative tolerance 1e-9): of the 72 records that have a counterpart there, 63 agree in every number and every key.
-  The other nine agree in every number they share and differ only in keys that were changed or left out on purpose:
-  the public profiles that `rate_laws_and_prediction.npz` (36 arrays) and `fig02_validation_profiles.npz`
-  (38 arrays) do not redistribute; two cross-checks against intermediate files that are not part of the repository
-  (`response_profile_checks.json`, `quadratic_form.json`); the field that names where the digests of the recorded
-  predictions are recorded (`prediction_statements_*.json`: `recorded_digests`); the list of inputs of
-  `supplement_tables.json`; and the source of the block range 1-16 (`validation_re_tau_395_blocks_1_16.json`:
-  the range is cut from the complete 32-block run, whose first 16 blocks are identical bit for bit to the 16-block
-  sample of the first comparison). `numbers.json` agrees in every entry; `removal_time_scales.json` reproduces the
-  earlier record of these models to 3e-16. A second run of the analyses wrote byte-identical records.
-- **Tables and figures.** The 18 table fragments are identical, line for line, to those of the manuscript apart from
-  the comment lines that name the generator. The ten figures have the page size of the manuscript's figures and the
-  same text (`pdftotext`); `src/figures/check_figures.py` passes on all ten.
+- **Rebuild from released inputs.** Starting with the Figure 1 velocity slice, the verified inputs and
+  empty results and output directories, the pipeline regenerates the paper. The 82 JSON/NPZ records
+  agree with the repository within relative tolerance 1e-9 and absolute tolerance 1e-12. All ten figure
+  pages match the numbered manuscript archive pixel for pixel at 144 dpi.
+- **Manuscript comparison.** The number registry contains 3,594 definitions. Their names and rendered
+  values were compared with the PRF manuscript and supplement. After building the analyses, run
+  `python3 src/numbers/write_numbers.py --check` to verify the two registry files.
+- **Figures and tables.** The comparison covers ten rendered figure pages and all 21 LaTeX table fragments
+  (five main and sixteen supplemental). PDF rendering metadata and TeX generator comments are excluded.
+- **The 36-unit average at `Re_tau = 395`.** The release extracts the first 16 blocks from the
+  completed 32-block run. The original first-scoring record was made when 16 blocks were available.
+  The two source-status fields describe that difference. The blocks and scored values agree.
+- **Baseline closure.** The original closure result and table retain their release digests. The regression
+  checks all 6,698 numerical leaves against the expanded comparison and recomputes the heated-wall case.
+- **Dated measurements.** The tests and the comparison with digitized literature data are documented in
+  [data/README.md](data/README.md). The tests use small grids. The supplied numerical readings permit
+  regeneration of the published closure comparison without redistributing the article.
 - **Recorded predictions.** `src/prediction_scores.py` reproduces the recorded scores of the three comparisons,
   including the first comparison on the first 36 `h/u_tau` of `re_tau_395`, and its case rows equal those of the
   first scoring in `data/first_scoring/`; the digests of the recorded files are unchanged before and after.
@@ -212,40 +224,21 @@ What was run for this repository, and what was not:
   returns the predictions recorded in `results/rate_laws_and_prediction.json` (form CONST) for the twelve public
   cases to within 0.01 percentage point (checked when the closure was added; neither has changed since).
 - **Solver.** See the next section: the files were checked on small grids on a CPU, and the installation test
-  below was run again with the files of this repository. The production grids were not rerun with them.
-- **Checksums.** `SHA256SUMS.txt` holds the SHA-256 digest of every tracked file; `sha256sum -c SHA256SUMS.txt`
-  verifies a copy of the repository.
-
-## 7. The simulations
-
-`src/solver/run_paired_scalars.py` is the driver; its docstring lists the experiments and the arguments, and
-`src/solver/example_job.slurm` is a job script for a resumable run. PyTorch is the only extra requirement
-(install the build for your device from pytorch.org).
+  below was run again with the files of this repository. The following command runs the five small-grid CPU suites on the repository solver. Install PyTorch for the
+active Python environment first. The runner writes a JSON for each suite in `output/verification/` and
+exits with an error if a suite fails. Expected counts are 12 operator and velocity checks, 10 multiscalar
+checks, 15 pressure-split checks, and 3 controlled-step checks in each precision.
 
 ```bash
-# a test of the installation: a few steps on a small grid on the CPU, a minute or two
-python3 src/solver/run_paired_scalars.py --experiment pairs --seed 1 --mode short --tag test \
-    --seconds 3000 --nx 16 --ny 32 --nz 16 --dt 0.0005 --device cpu
-python3 -c "import sys; sys.path.insert(0, 'src'); import channel_moments as C; print(sorted(C.Run('runs/test').cases()))"
+python3 tests/solver/run_checks.py
 ```
 
-The second command loads the moments just written with the module the analyses use. A production run of the
-nine pairs (`192 x 216 x 160`, 180 `h/u_tau`) needs a GPU: about 27 GiB of memory in single precision and
-about 12 hours in the study.
+The measurements used in Table S1 are dated 29 November 2026. The five suites ran on each CPU solver
+build (43 checks per build). The production solver ran the multiscalar and two controlled-step suites
+on an NVIDIA A100 (16 executions). In total the 13 records contain 102 check executions.
+The packaged solver also has the small-grid restart comparisons above.
 
-The runs of `data/README.md` up to `wall_twelve_wavenumbers` were made with this driver before the solver files were
-renamed and gathered here, so the files of this repository were compared with the version that made the runs, on a
-`16 x 32 x 16` grid on a CPU:
-
-- a short run of a new realization, a complete run in production mode with its final checkpoint, and a
-  continuation of that checkpoint on a `20 x 40 x 16` grid give moments that are identical bit for bit in the two
-  versions;
-- a run interrupted twice and resumed gives the moments of the uninterrupted run bit for bit;
-- the scalar sets of the six experiments are identical in the two versions;
-- the nine pairs were run in short mode and in production mode, and restarted on another grid with their scalar
-  fields (`--transfer-scalars`); the moments load with `src/channel_moments.py`.
-
-The production grids were not rerun with the files of this repository, and no GPU run was made with them. The four
+The four
 later runs (`long_waves`, `wall_twelve_wavenumbers_fine_grid`, `small_box`, `re_tau_395`) were made with an extended
 version of the driver (other Reynolds numbers and boxes, sampling interval in time units, waves longer than the box
 carried as envelopes); that driver is not yet part of this repository.

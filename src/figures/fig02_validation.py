@@ -1,17 +1,4 @@
-"""Figure 2: validation of the simulations against independent DNS.
-
-(a) mean velocity; (b, c) Reynolds stresses at Re_tau = 180 (six-realization mean on the production grid, fine grid)
-and 395 against Lee & Moser (2015), Moser, Kim & Mansour (1999) and Kawamura, with a band of 3% of the reference peak
-(the tolerance of the validation metric, the largest profile difference over the reference peak); (d, e) the
-uniform-heat-flux scalar against Kawamura at both Reynolds numbers, at 395 the run mean of the full 72 h/u_tau
-(blocks 1-32), its last block and its extrapolation to the stationary state with one decay time; (f) the <u theta>
-budget of the present DNS at Re_tau = 180 against Kawamura, with its residual; (g) the late profiles at 395, blocks
-17-32 and 25-32 (re_tau_395_blocks_17_32 and re_tau_395_blocks_25_32), both still drifting by the stationarity test
-of the late blocks (late_stationarity.py).
-
-Reads results/fig02_validation_profiles.npz (src/figures/fig02_data.py) and the reference profiles from the public
-databases (fig02_data.reference_profiles). Writes output/figures/fig02_validation.pdf.
-"""
+"""Figure 2. DNS validation against independent channel data and checks on the averaging interval."""
 from pathlib import Path
 import sys
 
@@ -113,10 +100,9 @@ def main():
     ax[3].set_ylabel(r'scalar, $Re_\tau=180$')
     ax[3].legend(handles=[Line2D([], [], color=TCOL[k], lw=1.0, label=TLAB[k]) for k in ('T', 'qx', 'qy')] + [ref('o', 'Kawamura')],
                  loc='upper left', handlelength=1.4)
-    scalar(ax[4], 'K395', 395, (('p395', ':'), ('last395', '--'), ('fit395', '-')))
+    scalar(ax[4], 'K395', 395, (('p395', ':'), ('fit395', '-')))      # last block: within a line width of fit395 (caption)
     ax[4].set_ylabel(r'scalar, $Re_\tau=395$')
     ax[4].legend(handles=[Line2D([], [], color=S.INK2, lw=1.0, label='extrapolated,\none decay time'),
-                          Line2D([], [], color=S.INK2, lw=1.0, ls='--', label='last of 32 blocks'),
                           Line2D([], [], color=S.INK2, lw=1.0, ls=':', label='mean of 32 blocks')],
                  loc='upper left', handlelength=1.4)
     # (f) <u theta> budget at 180
@@ -138,11 +124,10 @@ def main():
     b.set_xlim(0, 60); b.set_ylim(-0.3, 1.75); b.set_yticks([0.0, 0.5, 1.0, 1.5]); b.set_xlabel(r'$y^+$')
     b.set_ylabel(r'$\langle u\theta\rangle$ budget, $Re_\tau=180$')
     b.legend(handles=handles, loc='upper right', ncol=1, handlelength=1.4)
-    # (g) late profiles of the uniform-heat-flux scalar at 395, still drifting (stationarity test of the late blocks)
-    scalar(ax[6], 'K395', 395, (('late395', '-'), ('late2395', '--')))
+    # (g) Late profiles at 395. Blocks 25–32 lie within a line width of blocks 17–32.
+    scalar(ax[6], 'K395', 395, (('late395', '-'),))
     ax[6].set_ylabel(r'scalar, $Re_\tau=395$, late blocks')
-    ax[6].legend(handles=[Line2D([], [], color=S.INK2, lw=1.0, label='17–32'),
-                          Line2D([], [], color=S.INK2, lw=1.0, ls='--', label='25–32')],
+    ax[6].legend(handles=[Line2D([], [], color=S.INK2, lw=1.0, label='17–32')],
                  loc='upper left', handlelength=1.4, title='drifting blocks', title_fontsize=S.FONT, alignment='left',
                  borderaxespad=0.1)
     for axx, letter in zip(ax, 'abcdefg'):

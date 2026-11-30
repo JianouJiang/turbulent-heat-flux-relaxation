@@ -1,0 +1,98 @@
+{
+ "passed": 10,
+ "total": 10,
+ "all_passed": true,
+ "device": "cuda",
+ "checks": [
+  {
+   "check": "V1_velocity_bit_identical",
+   "passed": true,
+   "value": 0.0,
+   "limit": 0.0,
+   "note": "12 steps, no scalars"
+  },
+  {
+   "check": "V2_packing_exact",
+   "passed": true,
+   "value": 5.550524109697623e-16,
+   "limit": 1e-12,
+   "note": "{\"A\": \"3.21e-16\", \"B\": \"5.55e-16\", \"C\": \"2.03e-16\", \"E\": \"2.63e-16\", \"D\": \"3.39e-16\", \"F\": \"1.42e-16\"}"
+  },
+  {
+   "check": "V3_equal_members_equal",
+   "passed": true,
+   "value": 1.7347166136840855e-16,
+   "limit": 1e-13,
+   "note": ""
+  },
+  {
+   "check": "V4_dirichlet_conduction",
+   "passed": true,
+   "value": 1.2656542480726785e-14,
+   "limit": 0.002,
+   "note": "second-order stencil on a stretched grid"
+  },
+  {
+   "check": "V5_uniform_source_profile",
+   "passed": true,
+   "value": 0.0008447053048890915,
+   "limit": 0.002,
+   "note": ""
+  },
+  {
+   "check": "V6_neumann_antisymmetric",
+   "passed": true,
+   "value": 0.00043375588882216124,
+   "limit": 0.003,
+   "note": ""
+  },
+  {
+   "check": "V7_neumann_volume_mean",
+   "passed": true,
+   "value": 6.483310542752368e-16,
+   "limit": 1e-11,
+   "note": "turbulent, 60 steps"
+  },
+  {
+   "check": "V8_velocity_source",
+   "passed": true,
+   "value": {
+    "profile": 0.0008595732452300394,
+    "source_value": 0.0,
+    "source_offmode": 0.0,
+    "bulk_removed": 0.0
+   },
+   "limit": {
+    "profile": 0.002,
+    "algebraic": 1e-13
+   },
+   "note": ""
+  },
+  {
+   "check": "V9_psi_dy_wall_rule",
+   "passed": true,
+   "value": {
+    "neumann": 0.0,
+    "dirichlet_first": 34.23135676363162,
+    "want": 34.23135676363162
+   },
+   "limit": "neumann exactly 0, dirichlet one-sided",
+   "note": ""
+  },
+  {
+   "check": "V10_designed_members",
+   "passed": true,
+   "value": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "D",
+    "F",
+    "G"
+   ],
+   "limit": "A,B,C,E,D,F developed + G developing",
+   "note": ""
+  }
+ ]
+}

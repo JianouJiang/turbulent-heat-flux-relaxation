@@ -1,9 +1,9 @@
-"""Table IV: matched comparison of four closures on the streamwise flux.
+"""Table V: matched comparison of four closures on the streamwise flux.
 
 The quadratic algebraic form of Abe & Suga (2001) with one coefficient fitted per run (results/quadratic_form.json,
 written by src/quadratic_form.py) beside three relaxation closures scored against the predictions recorded before
 analysis (results/prediction_scores_<run>.json: REL-CONST, the two rate constants and two transport coefficients;
-REL-CONV, the conventional rate profiles of the uniform-heat-flux scalar of the same run; ALG, the relaxation without
+REL-CONV, the rate profiles r0(y) of the uniform-heat-flux scalar of the same run; ALG, the relaxation without
 advection of the flux). Same cases, same velocity statistics, same band 5 <= y+ <= 60, streamwise component:
   * uniform heating (the uniform-heat-flux scalar of each run; quadratic_form.json:runs.<run>.uniform_control):
     amplitude ratio and relative profile error (no streamwise phase);
@@ -95,7 +95,7 @@ def main():
 
     def head_new(r, j):
         cc = 'C' + letters(j, 1).upper()
-        where = f"Table IV, column group {j + 1} ({r['label'].replace('$', '')}, {r['run']})"
+        where = f"Table V, column group {j + 1} ({r['label'].replace('$', '')}, {r['run']})"
         if r['kind'] == 'uniform':
             return 'Uniform heating'
         kh = scores[r['run']]['cases'][r['case']]['kh']
@@ -107,7 +107,7 @@ def main():
 
     def sub_new(r, j):
         cc = 'C' + letters(j, 1).upper()
-        where = f"Table IV, column group {j + 1} ({r['label'].replace('$', '')}, {r['run']})"
+        where = f"Table V, column group {j + 1} ({r['label'].replace('$', '')}, {r['run']})"
         i, re_tau = re_of[r['run']]
         t = '$Re_\\tau = ' + T.put(cc + 'Re', re_tau, 'g', note=f'{where}: friction Reynolds number', sources=[f'tab1_simulations.json:rows.{i}.Re_tau']) + '$'
         if r['wavelength_plus'] is None:
@@ -130,13 +130,17 @@ def main():
     short = {'QUAD': 'quadratic form', 'REL-CONST': 'two rate constants', 'REL-CONV': 'rate profiles',
              'ALG': 'without advection'}               # the caption in main.tex names each closure in full
     word = {'QUAD': 'Quad', 'REL-CONST': 'Const', 'REL-CONV': 'Conv', 'ALG': 'Alg'}
+
+    # "rate profiles $r_0(y)$" (the table is Table V of the reordered paper). The cell notes keep the short names, and the
+    # assertion below compares each printed row with the row printed before, with this one recorded difference.
+    printed = dict(short, **{'REL-CONV': 'rate profiles $r_0(y)$'})
     for c, name in CLOSURES:
         name = short[c]
         cells, cells_old = [], []
         for j, r in enumerate(rows):
             v = r['closures'][c]
             cc = word[c] + 'C' + letters(j, 1).upper()
-            where = f"Table IV, {short[c]}, column group {j + 1} ({r['label'].replace('$', '')}, {r['run']})"
+            where = f"Table V, {short[c]}, column group {j + 1} ({r['label'].replace('$', '')}, {r['run']})"
             cells_old.append(f"{v['amplitude']:.2f}")
             cells.append(T.put(cc + 'Amp', v['amplitude'], 'f', 2, note=f'{where}: band amplitude ratio ||q_model||/||q_DNS||, streamwise', sources=[v['key']]))
             if r['kind'] != 'uniform':
@@ -144,14 +148,16 @@ def main():
                 cells.append('$' + T.put(cc + 'Phase', v['phase'], 'signed', 1, note=f'{where}: phase relative to the DNS, degrees (positive: the closure leads)', sources=[v['key']]) + '$')
             cells_old.append(f"{v['error']:.2f}")
             cells.append(T.put(cc + 'Err', v['error'], 'f', 2, note=f'{where}: relative profile error over the band, streamwise', sources=[v['key']]))
-        pairs.append((f"{name} & " + ' & '.join(cells) + ' \\\\', f"{name} & " + ' & '.join(cells_old) + ' \\\\'))
+        pairs.append((f"{printed[c]} & " + ' & '.join(cells) + ' \\\\', f"{printed[c]} & " + ' & '.join(cells_old) + ' \\\\'))
         L.append(pairs[-1][0])
     L += ['\\hline\\hline', '\\end{tabular}']
     texts = {k: v['text'] for k, v in T.cells.items()}
     for new, old in pairs:                      # the macros print exactly the text of the table
         assert expand(new, texts) == old, (new, old)
+    assert [k for k in short if printed[k] != short[k]] == ['REL-CONV']   # the one recorded difference of the printed text
     OUT_JSON.write_text(json.dumps(dict(script='src/tables/tab4_closures.py', rows=rows, cells=T.cells), indent=1) + '\n')
     args.tex_out.parent.mkdir(parents=True, exist_ok=True)
+    (args.tex_out.parent / 'tab_closuredefs.tex').write_bytes((HERE / 'tab_closuredefs.tex').read_bytes())
     args.tex_out.write_text('\n'.join(L) + '\n')
     print(f'wrote {OUT_JSON} and {args.tex_out}: {len(rows)} cases x {len(CLOSURES)} closures, {len(T.cells)} macros')
 

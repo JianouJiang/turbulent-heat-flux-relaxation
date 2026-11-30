@@ -1,23 +1,4 @@
-"""Figure 10: the uniformly heated channel predicted to Re_tau = 5000 from each target's velocity statistics
-(rate_laws_and_prediction.py), with the closures calibrated on the present DNS at Re_tau = 180.
-
-(a, b) <u theta>+ against y+ for Kawamura's Re_tau = 395 and the Hoyas group's Re_tau = 5043: DNS; relaxation with
-two rate constants (form 'CONST'), with the coefficient profiles (form 'SHEAR', held beyond y+ = 90) and with rates
-from the velocity budgets (form 'BUDGET'); gradient diffusion with C_theta = 0.3 (the streamwise flux of the baseline
-of rate_laws_and_prediction.py, temperature from Pr_t = 0.85); the quadratic algebraic form (Abe & Suga, C from the
-present DNS; prediction_baselines.py).
-(c) error of the peak <u theta> against Re_tau on the twelve targets, each at its own Re_tau (closure: colour and
-marker; source group: fill, filled Kawamura, open Hoyas group (Alcantara-Avila et al. 2018 for 500-2000, 2021 for
-5043), lower half Sapienza), with the range of the 24 variants of the robustness test (eight calibration cases, three
-holding heights) as a grey bar per target; the gradient-diffusion points sit on a lower axis segment. (d) error of
-the Nusselt number, beside the eddy diffusivity with Pr_t = 0.85 and with the Pr_t profile of the present
-Re_tau = 180 DNS (prediction_baselines.py).
-
-Reads results/rate_laws_and_prediction.{json,npz} and prediction_baselines.{json,npz}; the DNS profiles of the targets
-are third-party data and are read from the parsed public databases (reference_data/databases_cache.npz, written by
-`python3 -I src/public_databases.py`), on the grid stored in rate_laws_and_prediction.npz.
-Writes output/figures/fig10_higher_re.pdf.
-"""
+"""Figure 7. Mean heat transfer, peak flux and profile errors on twelve uniformly heated DNS targets. The coefficient profiles c(y+) and the uniform-heating rate profiles r0(y) describe different closures."""
 from pathlib import Path
 import sys
 
@@ -43,12 +24,12 @@ PRT_PROFILE_LABEL = r'eddy diffusivity, $Pr_t$ profile'
 # key: (label, colour, marker, line style in (a,b), unused index; every point is drawn at its own Re_tau)
 STYLE = {
     'CONST': (S.CLOSURES['REL-CONST'][0], S.CLOSURES['REL-CONST'][1], 'o', '-', -2),
-    'SHEAR': (S.CLOSURES['REL-CONV'][0], S.CLOSURES['REL-CONV'][1], 's', '--', -1),
-    'BUDGET': (BUDGET_LABEL, S.SERIES[2], '^', '-.', 0),
+    'SHEAR': (S.CLOSURES['COEF-PROF'][0], S.CLOSURES['COEF-PROF'][1], S.CLOSURES['COEF-PROF'][2], '--', -1),
+    'BUDGET': (BUDGET_LABEL, S.CLOSURES['REL-BUDGET'][1], '^', '-.', 0),
     'GGDH': (S.CLOSURES['GGDH-0.3'][0], S.CLOSURES['GGDH-0.3'][1], 'P', ':', 1),
     'QUAD': (S.CLOSURES['QUAD'][0], S.CLOSURES['QUAD'][1], 'X', (0, (5, 1.5, 1, 1.5)), 2),
     'PRT': (S.CLOSURES['EDD-PRT'][0], S.CLOSURES['EDD-PRT'][1], '>', '-', 1),
-    'PRTP': (PRT_PROFILE_LABEL, S.SERIES[4], '<', '-', 2),
+    'PRTP': (PRT_PROFILE_LABEL, S.CLOSURES['EDD-PRTPROF'][1], '<', '-', 2),
 }
 
 
@@ -133,7 +114,7 @@ def main():
         kw = dict(transform=ax.transAxes, color=S.INK2, lw=0.6, clip_on=False)
         for xx in (0.0, 1.0):
             ax.plot([xx - 0.012, xx + 0.012], [yy - 0.03 * (3.2 if yy == 1.0 else 1), yy + 0.03 * (3.2 if yy == 1.0 else 1)], **kw)
-    pc.set_ylabel(r'error of the peak $\langle u\theta\rangle$ (%)'); pc2.set_xlabel(r'$Re_\tau$')
+    pc.set_ylabel('error of the peak value\n' r'of $\langle u\theta\rangle^+$ (%)'); pc2.set_xlabel(r'$Re_\tau$')
     # (d) Nusselt-number error
     points(pd, ('CONST', 'SHEAR', 'BUDGET', 'PRT', 'PRTP'), nusselt_error, 'nusselt_error')
     S.background(pd.axhline(0, color=S.GRID, lw=0.6, zorder=0))

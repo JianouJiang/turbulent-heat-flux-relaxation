@@ -9,8 +9,16 @@ Neither is stored in this repository.
 | accumulated moments of the simulations of this study | `data/dns_moments/<run>/`, or the directory named by `HEATFLUX_DNS_MOMENTS` | `python3 -I data/fetch_dns_moments.py` (release `data-v1` of this repository, below) |
 | ranges of blocks of the run at `Re_tau = 395` | `data/derived_moments/<run>/`, or the directory named by `HEATFLUX_DERIVED_MOMENTS` | `python3 src/block_subset.py --all` (from the release, 1 minute, 0.7 GB) |
 
-These locations are ignored by git. They may be directories or symbolic links. Two small records of this study are
-tracked here: `first_scoring/` (below) and, in `results/`, the plane of Figure 1(a) (`results/README.md`).
+These locations are ignored by git. They may be directories or symbolic links. The tracked inputs also include the first-scoring records, the Figure 1 velocity slice in `results/`,
+the numerical readings of Abe and Suga's Fig. 8 in `abe_suga_2001_fig8.json`, and the dated solver-test
+measurements in `verification/`. The plot data contain the calibrated numerical traces, their pixel resolution
+and the source PDF digest. `src/published_closures.py --source-pdf FILE` repeats the extraction with a
+reader-supplied copy, Pillow and `pdftoppm`. [Abe and Suga (2001)](https://doi.org/10.1016/S0142-727X(00)00062-X)
+
+The 29 November verification records distinguish the production and repository solver builds, CPU and A100,
+and precision. The 13 individual JSON records retain check names, measured values and tolerances.
+`SUMMARY.json` identifies their scope and the production source digests. `src/solver_verification.py` recounts
+the checks and compares those digests with the four published campaign records.
 
 ## Public DNS statistics
 
@@ -65,7 +73,7 @@ the analyses read. One run is one directory with two files, `raw_moments.npz` an
 The moments of the 21 runs below, 2.2 GB, are the assets of the release `data-v1` of this repository, one tar file
 per run. `python3 -I data/fetch_dns_moments.py` downloads them (all, or the runs named on its command line), checks
 every file against `data/dns_moments_manifest.json` and unpacks them here; `--list` shows the sizes and `--check`
-verifies a copy already in place. A copy will also be deposited with a DOI when the article is submitted.
+verifies a copy already in place. Zenodo DOI `10.5281/zenodo.24539809` is reserved for the archive.
 `src/solver/` produces moments in the same format (REPRODUCING.md).
 
 The moments are unchanged from the runs. In `result.json` only paths on the authors' machines were replaced: the

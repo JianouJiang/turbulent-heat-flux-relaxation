@@ -1,0 +1,62 @@
+[
+ {
+  "name": "centre_lap interior truncation order >= 1.9",
+  "pass_": true,
+  "detail": "observed order 2.00 (interior max rel err 8.36e-04 -> 2.09e-04)"
+ },
+ {
+  "name": "centre_lap SOLUTION order >= 1.9 (supraconvergence)",
+  "pass_": true,
+  "detail": "observed order 2.00 (max solution error 4.03e-04 -> 1.01e-04)"
+ },
+ {
+  "name": "centre_lap truncation in the wall-adjacent row is first order, and is reported",
+  "pass_": true,
+  "detail": "boundary max rel err 9.77e-02 vs interior 8.36e-04; the solution error is nevertheless second order"
+ },
+ {
+  "name": "face_lap second-order accurate (interior)",
+  "pass_": true,
+  "detail": "max rel err 8.530e-04"
+ },
+ {
+  "name": "batched Thomas solve",
+  "pass_": true,
+  "detail": "max residual 4.475e-16"
+ },
+ {
+  "name": "laminar Poiseuille fixed point",
+  "pass_": true,
+  "detail": "max rel err 2.644e-04 (U_c 3.9975 vs 3.9964)"
+ },
+ {
+  "name": "discrete divergence free",
+  "pass_": true,
+  "detail": "|div u|/|u| = 0.000e+00"
+ },
+ {
+  "name": "complex-envelope shift identity is exact",
+  "pass_": true,
+  "detail": "max over the whole band |direct - envelope| / max|direct| = 6.672e-17 (5 live streamwise modes; forced mode alone 6.672e-17; |direct| max 5.657e+01)"
+ },
+ {
+  "name": "mean k-mode scalar balance closes",
+  "pass_": true,
+  "detail": "max |imbalance| / max|alpha lap Phi| = 1.715e-03 (statistical, short sample)"
+ },
+ {
+  "name": "convective operator conserves kinetic energy",
+  "pass_": true,
+  "detail": "sum(u.N)/sum|u.N| = 1.150e-05"
+ },
+ {
+  "name": "initial condition is discretely divergence free",
+  "pass_": true,
+  "detail": "|div u|/|u| = 3.82e-15"
+ },
+ {
+  "name": "initial perturbation reaches a turbulence-like amplitude",
+  "pass_": true,
+  "detail": "u_rms = 2.34 at y+ = 21.5 (a filtered field that is not renormalised gives 0.8 and the channel relaminarises)"
+ }
+]

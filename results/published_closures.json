@@ -1,0 +1,343 @@
+{
+ "definition": "Compare the fitted quadratic coefficient with numerical readings of Fig. 8 of Abe and Suga (2001), and assess gradient diffusion on uniform-heating controls and independent DNS. The sampled plot columns and their calibration are supplied in data/. An optional --source-pdf repeats the digitization from a reader-provided copy.",
+ "quadratic_form": {
+  "ours": {
+   "fit_both_components_5_60": {
+    "long_waves": 0.6149946211782576,
+    "re_tau_395": 0.6043388489866656,
+    "re_tau_395_blocks_1_16": 0.5976025529753067
+   },
+   "fit_streamwise_only": {
+    "long_waves": 0.6182859388114191,
+    "re_tau_395": 0.6099029354981067
+   },
+   "fit_wall_normal_only": {
+    "long_waves": 0.5240186300507174,
+    "re_tau_395": 0.4855978351795524
+   },
+   "kh2_per_realization": {
+    "R1": 0.6132139636281412,
+    "R2": 0.6149554675390662,
+    "R3": 0.6132056271693702,
+    "R4": 0.6183610183436008,
+    "R5": 0.6150927013541398,
+    "R6": 0.6140346886074562
+   },
+   "pointwise_K180": {
+    "source": "Kawamura database",
+    "Re_tau": 180.0,
+    "from_streamwise": {
+     "5": 1.6592002432821054,
+     "10": 0.5297098534348678,
+     "15": 0.5110547955546475,
+     "20": 0.5854231058820714,
+     "30": 0.7435240911257724,
+     "40": 0.8078706929130572,
+     "60": 0.7355954839823731
+    },
+    "from_wall_normal": {
+     "5": 1.6996546781095314,
+     "10": 0.5580446710853235,
+     "15": 0.5314264466891826,
+     "20": 0.5743022929716127,
+     "30": 0.6157525622883993,
+     "40": 0.5876446854292483,
+     "60": 0.5033777963148149
+    }
+   }
+  },
+  "published": {
+   "paper": "Abe & Suga (2001), Int. J. Heat Fluid Flow 22, 19-29, doi:10.1016/S0142-727X(00)00062-X",
+   "figure": "Fig. 8, p. 24",
+   "case": "case 2 of Table 1: LES, Re_tau = 180, Pr = 0.71, fixed walls, uniform internal source (Q_in = 1)",
+   "readings": "data/abe_suga_2001_fig8.json",
+   "source_pdf_sha256": "ca15012bee2cfc5e90499fd984bc49f9d0904385b16bfbc2ddc0a037daa3741f",
+   "digitized": {
+    "0.05 <= y/delta <= 0.6 (beyond the near-wall rise)": {
+     "from_u_theta": {
+      "min": 0.5106382978723404,
+      "at_min": 0.07080979284369114,
+      "max": 0.8389057750759878,
+      "at_max": 0.23879472693032014,
+      "n_columns": 709,
+      "first_column": 0.05047080979284369,
+      "last_column": 0.583804143126177
+     },
+     "from_v_theta": {
+      "min": 0.5106382978723404,
+      "at_min": 0.07080979284369114,
+      "max": 0.6322188449848024,
+      "at_max": 0.17325800376647835,
+      "n_columns": 570,
+      "first_column": 0.05047080979284369,
+      "last_column": 0.5800376647834274
+     }
+    },
+    "0.0278 <= y/delta <= 0.3333 (5 <= y+ <= 60 at Re_tau = 180)": {
+     "from_u_theta": {
+      "min": 0.5106382978723404,
+      "at_min": 0.07080979284369114,
+      "max": 0.8389057750759878,
+      "at_max": 0.23879472693032014,
+      "n_columns": 388,
+      "first_column": 0.0384180790960452,
+      "last_column": 0.3329566854990584
+     },
+     "from_v_theta": {
+      "min": 0.5106382978723404,
+      "at_min": 0.07080979284369114,
+      "max": 0.7993920972644377,
+      "at_max": 0.0384180790960452,
+      "n_columns": 326,
+      "first_column": 0.0384180790960452,
+      "last_column": 0.3329566854990584
+     }
+    },
+    "0.2 <= y/delta <= 0.6": {
+     "from_u_theta": {
+      "min": 0.723404255319149,
+      "at_min": 0.5258003766478343,
+      "max": 0.8389057750759878,
+      "at_max": 0.23879472693032014,
+      "n_columns": 510,
+      "first_column": 0.20037664783427495,
+      "last_column": 0.583804143126177
+     },
+     "from_v_theta": {
+      "min": 0.5775075987841946,
+      "at_min": 0.3548022598870056,
+      "max": 0.6291793313069909,
+      "at_max": 0.20112994350282484,
+      "n_columns": 397,
+      "first_column": 0.20037664783427495,
+      "last_column": 0.5800376647834274
+     }
+    }
+   },
+   "frame": {
+    "top": 311.0,
+    "bottom": 640.0,
+    "left": 318.0,
+    "right": 1114.5,
+    "line_rows": [
+     [
+      310,
+      311,
+      312
+     ],
+     [
+      639,
+      640,
+      641
+     ]
+    ],
+    "line_cols": [
+     [
+      317,
+      318,
+      319
+     ],
+     [
+      1113,
+      1114,
+      1115,
+      1116
+     ]
+    ]
+   },
+   "pixel_resolution": {
+    "y_over_delta": 0.0007532956685499058,
+    "C_theta": 0.0060790273556231
+   },
+   "abscissa_ticks": [
+    0.19887005649717515,
+    0.39887005649717516,
+    0.4990583804143126
+   ],
+   "ticks_on_tenths": true,
+   "curves_merge_up_to_y_over_delta": 0.1167608286252354,
+   "first_digitized_y_over_delta": 0.0384180790960452,
+   "near_wall_note": "closer to the wall the lines are nearly vertical (the coefficient rises steeply toward the top of the plotted range, 2) and are not digitized; the windows start at the first digitized column",
+   "sampled": {
+    "u": {
+     "0.038": 0.799,
+     "0.056": 0.535,
+     "0.072": 0.511,
+     "0.087": 0.535,
+     "0.102": 0.568,
+     "0.117": 0.599,
+     "0.132": 0.66,
+     "0.147": 0.705,
+     "0.162": 0.742,
+     "0.177": 0.778,
+     "0.192": 0.796,
+     "0.207": 0.818,
+     "0.222": 0.827,
+     "0.237": 0.836,
+     "0.252": 0.839,
+     "0.267": 0.836,
+     "0.282": 0.833,
+     "0.298": 0.824,
+     "0.313": 0.818,
+     "0.328": 0.809,
+     "0.343": 0.802,
+     "0.358": 0.793,
+     "0.373": 0.787,
+     "0.388": 0.778,
+     "0.403": 0.772,
+     "0.418": 0.766,
+     "0.433": 0.76,
+     "0.448": 0.754,
+     "0.463": 0.748,
+     "0.478": 0.742,
+     "0.493": 0.736,
+     "0.508": 0.733,
+     "0.524": 0.726,
+     "0.539": 0.723,
+     "0.554": 0.729,
+     "0.569": 0.729,
+     "0.584": 0.729
+    },
+    "v": {
+     "0.038": 0.799,
+     "0.056": 0.535,
+     "0.072": 0.511,
+     "0.087": 0.535,
+     "0.102": 0.568,
+     "0.117": 0.599,
+     "0.139": 0.611,
+     "0.154": 0.626,
+     "0.175": 0.632,
+     "0.197": 0.626,
+     "0.212": 0.626,
+     "0.234": 0.617,
+     "0.249": 0.611,
+     "0.270": 0.602,
+     "0.292": 0.593,
+     "0.307": 0.587,
+     "0.329": 0.584,
+     "0.351": 0.581,
+     "0.366": 0.578,
+     "0.388": 0.578,
+     "0.410": 0.578,
+     "0.425": 0.578,
+     "0.447": 0.584,
+     "0.469": 0.584,
+     "0.484": 0.584,
+     "0.505": 0.584,
+     "0.527": 0.584,
+     "0.542": 0.587,
+     "0.564": 0.59,
+     "0.579": 0.593
+    }
+   },
+   "comparison_window": "0.0278 <= y/delta <= 0.3333 (5 <= y+ <= 60 at Re_tau = 180)",
+   "sampled_y_plus": {
+    "from_u_theta": [
+     6.915254237288136,
+     59.932203389830505
+    ],
+    "from_v_theta": [
+     6.915254237288136,
+     59.932203389830505
+    ]
+   },
+   "comparison": {
+    "long_waves": {
+     "coefficient": 0.6149946211782576,
+     "window": "0.0278 <= y/delta <= 0.3333 (5 <= y+ <= 60 at Re_tau = 180)",
+     "digitized_range": [
+      0.5106382978723404,
+      0.8389057750759878
+     ],
+     "position_in_range": 0.3179002811819146,
+     "where": "lower third of the range",
+     "component_ranges": {
+      "from_u_theta": [
+       0.5106382978723404,
+       0.8389057750759878
+      ],
+      "from_v_theta": [
+       0.5106382978723404,
+       0.7993920972644377
+      ]
+     }
+    },
+    "re_tau_395": {
+     "coefficient": 0.6043388489866656,
+     "window": "0.0278 <= y/delta <= 0.3333 (5 <= y+ <= 60 at Re_tau = 180)",
+     "digitized_range": [
+      0.5106382978723404,
+      0.8389057750759878
+     ],
+     "position_in_range": 0.2854396418204906,
+     "where": "lower third of the range",
+     "component_ranges": {
+      "from_u_theta": [
+       0.5106382978723404,
+       0.8389057750759878
+      ],
+      "from_v_theta": [
+       0.5106382978723404,
+       0.7993920972644377
+      ]
+     }
+    },
+    "re_tau_395_blocks_1_16": {
+     "coefficient": 0.5976025529753067,
+     "window": "0.0278 <= y/delta <= 0.3333 (5 <= y+ <= 60 at Re_tau = 180)",
+     "digitized_range": [
+      0.5106382978723404,
+      0.8389057750759878
+     ],
+     "position_in_range": 0.26491888823033266,
+     "where": "lower third of the range",
+     "component_ranges": {
+      "from_u_theta": [
+       0.5106382978723404,
+       0.8389057750759878
+      ],
+      "from_v_theta": [
+       0.5106382978723404,
+       0.7993920972644377
+      ]
+     }
+    }
+   }
+  }
+ },
+ "gradient_diffusion": {
+  "record": "The form <u_i theta> = -C_theta (k/eps) <u_i u_j> dT/dx_j cited to Daly & Harlow (1970) ; 0.3 is 1/c_1theta with c_1theta = 3.2 from Launder (1975, eq. 2.16)",
+  "coded_form_matches": {
+   "a4_GGDH_PUB": true,
+   "a6_PRT_streamwise": true
+  },
+  "coded_constant": 0.3,
+  "launder_c1theta": 3.2,
+  "one_over_c1theta": 0.3125,
+  "coded_minus_record": -0.012500000000000011,
+  "streamwise_peak_over_dns_twelve_targets": {
+   "min": 0.30641544467177817,
+   "max": 0.32032387407855034,
+   "argmin": "K395",
+   "argmax": "R2000",
+   "n": 12
+  },
+  "streamwise_band_amplitude_uniform_control": {
+   "long_waves": 0.28560323306639535,
+   "re_tau_395": 0.30241118474368234
+  },
+  "fig7_coefficients": {
+   "wall_normal_approx": 0.3,
+   "outside_near_wall_y_over_delta": 0.1,
+   "streamwise_to_wall_normal_greater_than": 3
+  },
+  "abe_suga_statement": "section 3.2, beside Fig. 7: with tau_theta = k/eps, C_theta of Eq. (15) is about 0.3 for <v theta> (except y/delta < 0.1) and more than three times as large for <u theta> (section 3.2)",
+  "consistent": true
+ },
+ "inputs": {
+  "quadratic_form.json": "68d79895a722bf45dfda633405cdb2b160056e41b390b4ca3b34eacf01f57c15",
+  "quadratic_form_closure_classes.json": "94f8322a35b97ed8479317b4b43c142b4eeb97a339238e6c7611ae4835b2495a",
+  "rate_laws_and_prediction.json": "a5e6add84079c199ca0d4161fbc175b294260b47eb0caf297b84e55e0315729b"
+ }
+}

@@ -64,20 +64,24 @@ MARKERS = ('o', 's', '^', 'D', 'v', 'P', 'X', '<')
 LINESTYLES = ('-', '--', '-.', ':', (0, (5, 1.5, 1, 1.5, 1, 1.5)), (0, (1, 1)))
 
 
-# One printed name, colour and marker per closure, used by every figure (the acronyms of the scripts never print).
+# Closure colours and markers are shared across all panels. Each closure also has a legend entry.
 CLOSURES = {
     'DNS': ('DNS', INK, 'o'),
-    'REL-CONST': ('relaxation, two rate constants', SERIES[0], 'o'),
-    'REL-CONV': ('relaxation, conventional rate profiles', SERIES[1], 's'),
-    'REL-ONE': ('relaxation, conventional rate profiles', SERIES[1], 's'),
-    'REL': ('relaxation, rates of the uniform member', SERIES[2], '^'),
-    'REL-LAW': (r'relaxation, rate $2.3\,\varepsilon/\langle uu\rangle$', SERIES[2], 'v'),
-    'ALG': ('relaxation without advection', SERIES[7], 'D'),
-    'QUAD': ('quadratic algebraic form', SERIES[6], 'X'),
-    'GGDH': ('gradient diffusion, calibrated', SERIES[5], 'P'),
-    'GGDH-0.3': (r'gradient diffusion, $C_\theta = 0.3$', SERIES[5], 'P'),
-    'EDD': ('eddy diffusivity, calibrated', SERIES[3], '<'),
-    'EDD-PRT': (r'eddy diffusivity, $Pr_t = 0.85$', SERIES[3], '>'),
+    'REL-CONST': ('relaxation, two rate constants', '#2a78d6', 'o'),
+    'REL-CONV': (r'relaxation, rate profiles $r_0(y)$', '#f87966', 's'),
+    'REL-ONE': (r'relaxation, rate profiles $r_0(y)$', '#f87966', 's'),
+    # The coefficient profiles c(y+) and uniform-heating rate profiles r0(y) are separate variants.
+    'COEF-PROF': (r'relaxation, coefficient profiles $c(y^+)$', '#ac731a', 'd'),
+    'REL': ('relaxation, rates of the uniform member', '#16b09b', '^'),
+    'REL-LAW': (r'relaxation, rate $2.3\,\varepsilon/\langle uu\rangle$', '#16b09b', 'v'),
+    'REL-BUDGET': ('relaxation, rates from the velocity budgets', '#16b09b', '^'),
+    'ALG': ('relaxation without advection', '#853900', 'D'),
+    'QUAD': ('quadratic algebraic form', '#c182fc', 'X'),
+    'GGDH': ('gradient diffusion, calibrated', '#cc177d', 'h'),
+    'GGDH-0.3': (r'gradient diffusion, $C_\theta = 0.3$', '#cc177d', 'P'),
+    'EDD': ('eddy diffusivity, calibrated', '#6f1fa7', '<'),
+    'EDD-PRT': (r'eddy diffusivity, $Pr_t = 0.85$', '#6f1fa7', '>'),
+    'EDD-PRTPROF': (r'eddy diffusivity, $Pr_t$ profile', '#106f4c', '<'),
     'LAM': ('mean velocity, no turbulent flux', INK2, 'x'),
     'SHEAR': ('conduction in a linear shear', MUTED, '+'),
 }

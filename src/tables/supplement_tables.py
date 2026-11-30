@@ -84,6 +84,15 @@ def load(name):
     return json.loads(path.read_text())
 
 
+def run_record(key):
+    """The run record results/<key>/result.json of a simulation in the data release, registered as an input."""
+    path = CM.RUNS / key / 'result.json'
+    name = f'{key}/result.json'
+    if name not in READ:
+        READ[name] = dict(path=f'data/dns_moments/{key}/result.json', sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    return json.loads(path.read_text())
+
+
 def put(name, value, kind, *args, note='', src=None):
     return C.put(name, value, kind, *args, note=note, sources=[src] if src else [])
 
@@ -158,6 +167,36 @@ def s1():
     allph = [sens[k]['phase'] for k, _ in runs]
     put('TxSensAmpSpreadPct', pct(max(allamp) / min(allamp) - 1.0), 'f', 1, note='S1 text: largest relative spread of the amplitude over the seven restarts (%)', src='wall_heat_flux.json:sensitivity')
     put('TxSensPhaseSpread', max(allph) - min(allph), 'f', 2, note='S1 text: spread of the phase over the seven restarts (deg)', src='wall_heat_flux.json:sensitivity')
+    # All seven runs restart from the terminal velocity and scalars of R1. The release
+    # identifies that state by its SHA-256 in the input configuration and run record.
+    recs = {key: run_record(key) for key, _ in runs}
+    shas = {r['checkpoint_sha256'] for r in recs.values()} | {r['config']['checkpoint_sha'] for r in recs.values()}
+    assert shas == {'ac6f656eff228a9a362b00f36ef80c03f4b445bd83e8bbe3d67b810fe4423c04'}, shas
+    phase_time = {k: {p: sum(1 for m in r['monitor'] if m['phase'] == p) * 2000 * r['config']['dt'] for p in ('equilibration', 'averaging')}
+                  for k, r in recs.items()}
+    assert all(abs(v['equilibration'] - 10.0) < 1e-9 and abs(v['averaging'] - 30.0) < 1e-9 for v in phase_time.values()), phase_time
+    assert all(r['samples'] == 300 and r['Re_tau'] == 180.0 for r in recs.values())
+    rsrc = [f'../{k}/result.json:monitor,config.dt' for k in recs]
+    put('TxRestartDiscard', 10.0, 'g', note='S1 text: time each restart of Table S1 advances before averaging (h/u_tau): monitor records of the equilibration phase x 2000 steps x config.dt, every one of the seven', src=';'.join(rsrc))
+    put('TxRestartAverage', 30.0, 'g', note='S1 text: averaging time of each restart of Table S1 (h/u_tau): monitor records of the averaging phase x 2000 x dt (300 samples)', src=';'.join(rsrc))
+    coarse = recs['grid_coarse']; g = coarse['grid']
+    assert (g['nx'], g['ny'], g['nz']) == (144, 162, 120)
+    with np.load(CM.RUNS / 'grid_coarse' / 'raw_moments.npz', allow_pickle=False) as moments:
+        hc = moments['hc']
+    re_tau = coarse['Re_tau']
+    sp = (re_tau * g['lx'] / g['nx'], re_tau * g['lz'] / g['nz'], re_tau * hc[0], re_tau * hc.max())
+    csrc = 'data/dns_moments/grid_coarse/result.json:grid; data/dns_moments/grid_coarse/raw_moments.npz:hc'
+    put('TxCoarseDx', sp[0], 'f', 1, note='S1 text: coarse restart grid 144 x 162 x 120, Delta x+ (collocation)', src=csrc)
+    put('TxCoarseDz', sp[1], 'f', 2, note='S1 text: coarse grid, Delta z+ (collocation)', src=csrc)
+    put('TxCoarseDyw', sp[2], 'f', 2, note='S1 text: coarse grid, Delta y+ of the wall cell (archived cell widths)', src=csrc)
+    put('TxCoarseDyc', sp[3], 'f', 2, note='S1 text: coarse grid, Delta y+ of the centre cell', src=csrc)
+    half = recs['timestep_half']
+    assert half['config']['dt'] == 0.5 * recs['timestep_base']['config']['dt']
+    put('TxHalfDtPlus', half['Re_tau'] * half['config']['dt'], 'f', 3, note='S1 text: time step of the half-step restart in wall units, Re_tau x config.dt', src='data/dns_moments/timestep_half/result.json:config.dt')
+    # the other grids of Table S1 are grids a and b of Table I (same box, counts and stretching)
+    tab1 = load('tab1_simulations.json')
+    t1grids = {tuple(r['grid']) for r in tab1['rows']}
+    assert all(tuple(r['grid'][c] for c in ('nx', 'ny', 'nz')) in t1grids for k, r in recs.items() if k != 'grid_coarse')
     head = (r'\begin{tabular}{@{}llccc@{}}' '\n' r'\hline\hline' '\n'
             r'Restart & Grid & $|\hat q_w|$ & Phase ($^\circ$) & Uniform \\' '\n' r'\hline' '\n')
     frag('supp_s1_sensitivity', head, body + r'\hline\hline' '\n' r'\end{tabular}' '\n')
@@ -399,7 +438,7 @@ def s3():
     head = (r'\begin{tabular}{@{}lcccccccc@{}}' '\n' r'\hline\hline' '\n'
             r' & \multicolumn{4}{c}{$m=\nSuMOne$} & \multicolumn{4}{c}{Heated wall} \\' '\n'
             r' & \multicolumn{2}{c}{$i=x$} & \multicolumn{2}{c}{$i=y$} & \multicolumn{2}{c}{$i=x$} & \multicolumn{2}{c}{$i=y$} \\' '\n'
-            r'Term of Eq.~\eqref{M-eq:budget} & Re & Im & Re & Im & Re & Im & Re & Im \\' '\n' r'\hline' '\n')
+            r'Term of Eq.~\eqref{M-eq:budget} & $\Re$ & Im & $\Re$ & Im & $\Re$ & Im & $\Re$ & Im \\' '\n' r'\hline' '\n')
     frag('supp_s3_balance', head, body + r'\hline\hline' '\n' r'\end{tabular}' '\n')
     # text: the imbalance over R1-R6, both forms, the four columns
     rr = balance['R1_R6']
@@ -467,17 +506,17 @@ def s4():
     put('TxSigmaYQuotient', sigma_sens['sigma_y_quotient'], 'f', 3, note='S4: sigma_y from the same lower-half least-squares fit with the unregularized eddy viscosity -<uv>/S', src=ssrc + '.sigma_y_quotient')
     sm = sigma_sens['summary']
     put('TxSigmaSensCases', sm['n_cases'], 'str', note='S4: cases rescored with the other sigma_y', src=ssrc + '.summary.n_cases')
-    put('TxSigmaSensAmpX', sm['amplitude_x_change_max'], 'f', 3, note='S4: largest change of the streamwise amplitude ratio', src=ssrc + '.summary.amplitude_x_change_max')
-    put('TxSigmaSensErrX', sm['error_x_change_max'], 'f', 3, note='S4: largest change of the streamwise error', src=ssrc + '.summary.error_x_change_max')
-    put('TxSigmaSensAmpY', sm['amplitude_y_change_max'], 'f', 3, note='S4: largest change of the wall-normal amplitude ratio', src=ssrc + '.summary.amplitude_y_change_max')
-    put('TxSigmaSensErrY', sm['error_y_change_max'], 'f', 3, note='S4: largest change of the wall-normal error', src=ssrc + '.summary.error_y_change_max')
-    put('TxSigmaSensWallPct', pct(sm['wall_amplitude_change_max']), 'f', 2, note='S4: largest change of the wall-heat-flux amplitude (%)', src=ssrc + '.summary.wall_amplitude_change_max')
-    put('TxSigmaSensWallDeg', sm['wall_phase_change_max_deg'], 'f', 2, note='S4: largest change of the wall-heat-flux phase (deg)', src=ssrc + '.summary.wall_phase_change_max_deg')
-    put('TxSigmaSensPeakPts', sm['targets_peak_change_points'], 'f', 1, note='S4: largest change of the peak-flux error of the twelve targets (percentage points)', src=ssrc + '.summary.targets_peak_change_points')
-    put('TxSigmaSensNuPts', sm['targets_nusselt_change_points'], 'f', 1, note='S4: largest change of the Nusselt error of the twelve targets (percentage points)', src=ssrc + '.summary.targets_nusselt_change_points')
+    put('TxSigmaSensAmpX', sm['amplitude_x_change_max'], 'f_ceil', 3, note='S4: largest change of the streamwise amplitude ratio (rounded up: the sentence prints every change as an upper bound)', src=ssrc + '.summary.amplitude_x_change_max')
+    put('TxSigmaSensErrX', sm['error_x_change_max'], 'f_ceil', 3, note='S4: largest change of the streamwise error (rounded up; 0.030221 for profile 4 at kh = 0.25 had printed as 0.030)', src=ssrc + '.summary.error_x_change_max')
+    put('TxSigmaSensAmpY', sm['amplitude_y_change_max'], 'f_ceil', 3, note='S4: largest change of the wall-normal amplitude ratio (rounded up)', src=ssrc + '.summary.amplitude_y_change_max')
+    put('TxSigmaSensErrY', sm['error_y_change_max'], 'f_ceil', 3, note='S4: largest change of the wall-normal error (rounded up)', src=ssrc + '.summary.error_y_change_max')
+    put('TxSigmaSensWallPct', pct(sm['wall_amplitude_change_max']), 'f_ceil', 2, note='S4: largest change of the wall-heat-flux amplitude (%, rounded up)', src=ssrc + '.summary.wall_amplitude_change_max')
+    put('TxSigmaSensWallDeg', sm['wall_phase_change_max_deg'], 'f_ceil', 2, note='S4: largest change of the wall-heat-flux phase (deg, rounded up)', src=ssrc + '.summary.wall_phase_change_max_deg')
+    put('TxSigmaSensPeakPts', sm['targets_peak_change_points'], 'f_ceil', 2, note='S4: largest change of the peak-flux error of the twelve targets (percentage points, rounded up at two decimals: 0.3016 for Kawamura 180 had printed as 0.3)', src=ssrc + '.summary.targets_peak_change_points')
+    put('TxSigmaSensNuPts', sm['targets_nusselt_change_points'], 'f_ceil', 2, note='S4: largest change of the Nusselt error of the twelve targets (percentage points, rounded up at two decimals)', src=ssrc + '.summary.targets_nusselt_change_points')
     head = (r'\begin{tabular}{@{}lccccccccccc@{}}' '\n' r'\hline\hline' '\n'
-            r' & \multicolumn{4}{c}{Band rate} & \multicolumn{4}{c}{Error of the flux rebuilt from its drive} & & \multicolumn{2}{c}{Uniform member} \\' '\n'
-            r'Case & $r_x/r_0$ & $r_x/r_u$ & $r_y/r_0$ & $r_y/r_u$ & $x$, $r_u$ & $x$, $r_0$ & $y$, $r_u$ & $y$, $r_0$ & $\|p_S\|/\|P_x\|$ & $\sigma_x$ & $\sigma_y$ \\' '\n'
+            r' & \multicolumn{4}{c}{Band rate over} & \multicolumn{4}{c}{Error of the flux rebuilt with} & & \multicolumn{2}{c}{Uniform member} \\' '\n'
+            r'Case & $r_0$, $x$ & $r_b$, $x$ & $r_0$, $y$ & $r_b$, $y$ & $r_u$, $x$ & $r_0$, $x$ & $r_u$, $y$ & $r_0$, $y$ & $\|p_S\|/\|P_x\|$ & $\sigma_x$ & $\sigma_y$ \\' '\n'
             r'\hline' '\n')
     frag('supp_s4_pairs', head, body + r'\hline\hline' '\n' r'\end{tabular}' '\n')
 
@@ -647,7 +686,8 @@ def s6():
         'collapse_lag_x': r'The same, lag behind the drive ($\pm$\nSeTolLag$^\circ$)',
         'rebuilt_kh_ge_1': r'Error of the flux rebuilt from its drive with $r_0$ in \nTbThreeRafRecErr, $kh\ge\nCsKhOne$',
         'rebuilt_kh_lt_1': r'The same in \nTbThreeRahRecErr, $kh<\nCsKhOne$',
-        'wall_flux_rel_conv': r'Coupled closure with the conventional rate profiles: wall heat flux within \nTxWallTolPct\% and $\nTxWallTolDeg^\circ$',
+
+        'wall_flux_rel_conv': r'Coupled closure with the rate profiles $r_0(y)$: wall heat flux within \nTxWallTolPct\% and $\nTxWallTolDeg^\circ$',
         'wall_flux_lam_departs': r'Without turbulent flux the wall heat flux departs further from the DNS as the wave lengthens',
         'closures_smallest_of_five': r'That closure has the smallest error of the five, both fluxes, $kh\ge\nCsKhQuarter$',
         'closures_alg_factor_two': r'Without advection its error at least doubles, $kh\ge\nCsKhOne$',
@@ -802,16 +842,17 @@ def s7():
         for form, tag in (('CONST', 'Const'), ('SHEAR', 'Prof'), ('BUDGET', 'Budget'), ('PRT', 'Grad')):
             k = f'{t}|PRT' if form == 'PRT' else f'{t}|present180|{form}'
             cells.append('$' + put(f'GTgPeak{tag}{r}', pct(pred_table[k]['qx_peak']), 'signed', 1, note=f'S7: target {t}, peak <u theta> error, form {form} (%)', src=f'{src}.{k}.qx_peak') + '$')
-        for form, tag in (('CONST', 'Const'), ('BUDGET', 'Budget')):
+
+        for form, tag in (('CONST', 'Const'), ('SHEAR', 'Prof'), ('BUDGET', 'Budget')):
             k = f'{t}|present180|{form}'
             cells.append(put(f'GTgInner{tag}{r}', pct(pred_table[k]['qx_inner']), 'f', 1, note=f'S7: target {t}, <u theta> profile error over 5 <= y+ <= 100, form {form} (%)', src=f'{src}.{k}.qx_inner'))
         for form, tag in (('CONST', 'Const'), ('PRT', 'Prt')):
             k = f'{t}|PRT' if form == 'PRT' else f'{t}|present180|{form}'
             cells.append('$' + put(f'GTgNuErr{tag}{r}', pct(pred_table[k]['nusselt_error']), 'signed', 1, note=f'S7: target {t}, Nusselt error, form {form} (%)', src=f'{src}.{k}.nusselt_error') + '$')
         body += row(cells)
-    head = (r'\begin{tabular}{@{}lccccccccccc@{}}' '\n' r'\hline\hline' '\n'
-            r' & & & & \multicolumn{4}{c}{Peak $\langle u\theta\rangle$ error (\%)} & \multicolumn{2}{c}{Profile error (\%)} & \multicolumn{2}{c}{$Nu$ error (\%)} \\' '\n'
-            r'Database & $Re_\tau$ & Inputs & $Nu$ & Constants & Profiles & Budgets & Gradient & Constants & Budgets & Constants & $Pr_t$ \\' '\n'
+    head = (r'\begin{tabular}{@{}lcccccccccccc@{}}' '\n' r'\hline\hline' '\n'
+            r' & & & & \multicolumn{4}{c}{Peak $\langle u\theta\rangle$ error (\%)} & \multicolumn{3}{c}{Profile error (\%)} & \multicolumn{2}{c}{$Nu$ error (\%)} \\' '\n'
+            r'Database & $Re_\tau$ & Inputs & $Nu$ & Constants & Profiles & Budgets & Gradient & Constants & Profiles & Budgets & Constants & $Pr_t$ \\' '\n'
             r'\hline' '\n')
     frag('supp_s7_targets', head, body + r'\hline\hline' '\n' r'\end{tabular}' '\n')
 
@@ -856,8 +897,135 @@ def s8():
     frag('supp_s8_strip', head, body + r'\hline\hline' '\n' r'\end{tabular}' '\n')
 
 
+# =================================================================================================================
+
+# =================================================================================================================
+def s1_verification():
+    """The verification table of S1 and the numbers of its paragraph, from results/solver_verification.json
+    (src/solver_verification.py, which reads only the records of data/verification/)."""
+    v = load('solver_verification.json')
+    src = 'solver_verification.json'
+    rows = [('dns_channel_response', 'operators, velocity step'), ('multiscalar', 'scalar solver'),
+            ('pressure_split', 'pressure split'), ('controlled_step_double', 'production step, double'),
+            ('controlled_step_single', 'production step, single')]
+    assert [s_ for s_, _ in rows] == list(v['suites']), list(v['suites'])
+    cols = (('production|CPU', 'Prod'), ('export|CPU', 'Repo'), ('production|GPU', 'Gpu'))
+    body = ''
+    for i, (suite, label) in enumerate(rows):
+        r = letters(i)
+        cnt = v['operator_checks']['counts'][suite]
+        cells = [label, put(f'AVerChecks{r}', v['suites'][suite]['checks'], 'str', note=f'S1 Table: checks of the suite {suite}', src=f'{src}:suites.{suite}.checks')]
+        for key, tag in cols:
+            hit = [(k, c) for k, c in cnt.items() if k.startswith(key + '|')]
+            assert len(hit) <= 1, hit
+            if not hit:
+                cells.append('--'); continue
+            k, c = hit[0]
+            assert c['passed'] == c['total'] == v['suites'][suite]['checks'], (suite, k, c)
+            cells.append(put(f'AVer{tag}{r}', c['passed'], 'str', note=f'S1 Table: suite {suite}, {k}: checks passed (of {c["total"]})', src=f'{src}:operator_checks.counts.{suite}.{k}.passed'))
+        body += row(cells)
+    head = (r'\begin{tabular}{@{}lcccc@{}}' '\n' r'\hline\hline' '\n'
+            r' & & \multicolumn{3}{c}{Checks passed} \\' '\n'
+            r' & & production & repository & production \\' '\n'
+            r'Suite & Checks & CPU & CPU & GPU \\' '\n' r'\hline' '\n')
+    frag('supp_s1_verification', head, body + r'\hline\hline' '\n' r'\end{tabular}' '\n')
+    p = v['operator_checks']['parsed']
+    wall = p['dns_channel_response|centre_lap truncation in the wall-adjacent row is first order, and is reported']
+    sol = p['dns_channel_response|centre_lap SOLUTION order >= 1.9 (supraconvergence)']
+    trunc = p['dns_channel_response|centre_lap interior truncation order >= 1.9']
+    assert wall['passed'] and sol['passed'] and trunc['passed'] and wall['interior'] == trunc['error_coarse']
+    put('TxVerWallRowPct', pct(wall['wall_row']), 'f', 1, note='S1 text: relative truncation error of the cell-centre second-derivative operator in the row next to the wall (%)',
+        src=f'{src}:operator_checks.parsed.dns_channel_response|centre_lap truncation in the wall-adjacent row is first order, and is reported.wall_row')
+    put('TxVerInteriorPct', pct(wall['interior']), 'f', 3, note='S1 text: the same in the interior, on the same grid (%)',
+        src=f'{src}:operator_checks.parsed.dns_channel_response|centre_lap truncation in the wall-adjacent row is first order, and is reported.interior')
+    put('TxVerSolOrder', sol['order'], 'f', 2, note='S1 text: observed order of the solution error of the cell-centre second-derivative operator (not the Neumann Laplacian of the pressure split)',
+        src=f'{src}:operator_checks.parsed.dns_channel_response|centre_lap SOLUTION order >= 1.9 (supraconvergence).order')
+    put('TxVerTruncOrder', trunc['order'], 'f', 2, note='S1 text: observed order of its interior truncation error',
+        src=f'{src}:operator_checks.parsed.dns_channel_response|centre_lap interior truncation order >= 1.9.order')
+    put('TxVerReruns', len(v['operator_checks']['reruns']), 'str', note='S1 text: rows of the repository solver rerun after a fault of the test harness was fixed',
+        src=f'{src}:operator_checks.reruns')
+    assert all(x['solver'] == 'export' for x in v['operator_checks']['reruns'])
+    campaign = v['production_sources_matched_runs']
+    assert set(campaign) == {'small_box', 'wall_twelve_wavenumbers_fine_grid', 're_tau_395', 'long_waves'}
+    assert all(all(checks.values()) for checks in campaign.values())
+
+
+# =================================================================================================================
+
+# =================================================================================================================
+def s7_rcsens():
+    """The sensitivity table of S7 and the numbers of its paragraph, from results/calibration_sensitivity.json
+    (src/calibration_sensitivity.py: one variant at a time, design fixed before the run)."""
+    d = load('calibration_sensitivity.json')
+    src = 'calibration_sensitivity.json'
+    V = d['variants']
+    order = ['baseline', 'c_x over 5-20', 'c_x over 10-30', 'c_x over 5-40', 'c_y over 10-90', 'c_y over 30-90',
+             'c_y over 20-60', 'sigma_x x 0.8', 'sigma_x x 1.2']
+    assert list(V) == order, list(V)
+    base = V['baseline']['constants']
+    body = ''
+    for i, name in enumerate(order):
+        r = letters(i)
+        x = V[name]; c = x['constants']; vs = f'{src}:variants.{name}'
+        if name == 'baseline':
+            label, value = 'as chosen', '--'
+        elif name.startswith('c_x'):
+            assert c['cy_interval'] == base['cy_interval'] and c['sigma_x_factor'] == 1.0
+            label = C.cell(f'GRcLab{r}', Cell(f'$c_x$, {SLOT}--{SLOT}', (c['cx_interval'][0], 'g'), (c['cx_interval'][1], 'g')),
+                           note=f'S7 Table: interval of c_x in y+, {name}', sources=[vs + '.constants.cx_interval'])
+            value = put(f'GRcVal{r}', c['sweeps']['c_x'], 'f', 3, note=f'S7 Table: c_x, {name}', src=vs + '.constants.sweeps.c_x')
+        elif name.startswith('c_y'):
+            assert c['cx_interval'] == base['cx_interval'] and c['sigma_x_factor'] == 1.0
+            label = C.cell(f'GRcLab{r}', Cell(f'$c_y$, {SLOT}--{SLOT}', (c['cy_interval'][0], 'g'), (c['cy_interval'][1], 'g')),
+                           note=f'S7 Table: interval of c_y in y+, {name}', sources=[vs + '.constants.cy_interval'])
+            value = put(f'GRcVal{r}', c['sweeps']['c_y'], 'f', 3, note=f'S7 Table: c_y, {name}', src=vs + '.constants.sweeps.c_y')
+        else:
+            assert c['cx_interval'] == base['cx_interval'] and c['cy_interval'] == base['cy_interval']
+            label = C.cell(f'GRcLab{r}', Cell(f'$\\sigma_x\\times{SLOT}$', (c['sigma_x_factor'], 'g')),
+                           note=f'S7 Table: factor on sigma_x, {name}', sources=[vs + '.constants.sigma_x_factor'])
+            value = put(f'GRcVal{r}', c['sweeps']['sigma_x'], 'f', 3, note=f'S7 Table: sigma_x, {name}', src=vs + '.constants.sweeps.sigma_x')
+        sw = x['wavelength_sweep']['short_wave_amplitude_x']
+        t4 = [x['matched_cases'][k]['error_x'] for k in x['matched_cases']]
+        pk = x['uniform_heating_targets']['qx_peak']; nu = x['uniform_heating_targets']['nusselt_error']
+        cells = [label, value,
+                 C.cell(f'GRcSw{r}', Cell(f'{SLOT}--{SLOT}', (sw['min'], 'f', 2), (sw['max'], 'f', 2)), note=f'S7 Table: {name}, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max', sources=[vs + '.wavelength_sweep.short_wave_amplitude_x']),
+                 C.cell(f'GRcTab{r}', Cell(f'{SLOT}--{SLOT}', (min(t4), 'f', 2), (max(t4), 'f', 2)), note=f'S7 Table: {name}, streamwise profile error of the five cases of Table V, min and max', sources=[vs + '.matched_cases.*.error_x']),
+                 C.cell(f'GRcPeak{r}', Cell(f'${SLOT}$, ${SLOT}$', (pct(pk['min']), 'signed', 1), (pct(pk['max']), 'signed', 1)), note=f'S7 Table: {name}, peak <u theta> error on the twelve targets, min and max (%)', sources=[vs + '.uniform_heating_targets.qx_peak']),
+                 C.cell(f'GRcNu{r}', Cell(f'${SLOT}$, ${SLOT}$', (pct(nu['min']), 'signed', 1), (pct(nu['max']), 'signed', 1)), note=f'S7 Table: {name}, Nusselt error on the twelve targets, min and max (%)', sources=[vs + '.uniform_heating_targets.nusselt_error'])]
+        body += row(cells) + (r'\hline' '\n' if name == 'baseline' else '')
+    head = (r'\begin{tabular}{@{}lccccc@{}}' '\n' r'\hline\hline' '\n'
+            r' & & Short & Table~\ref{M-tab:closures} & \multicolumn{2}{c}{\nSuTxRcTargets{} targets (\%)} \\' '\n'
+            r'Variant & Value & waves & error & peak & $Nu$ \\' '\n' r'\hline' '\n')
+    frag('supp_s7_rcsens', head, body + r'\hline\hline' '\n' r'\end{tabular}' '\n')
+    # Use the reporting threshold on the unrounded signed maximum for each nonbaseline variant.
+    var = [n for n in order if n != 'baseline']
+    assert all(d['null_controls'][n]['passed'] for n in var if not n.startswith('c_y'))
+    assert d['baseline_identity']['sweeps_exact']['passed'] and d['baseline_identity']['targets_direct_exact']['passed']
+    sw_all = [V[n]['wavelength_sweep']['short_wave_amplitude_x'][e] for n in var for e in ('min', 'max')]
+    put('TxRcSwMin', min(sw_all), 'f', 2, note='S7 text: smallest short-wave amplitude ratio over the eight variants', src=f'{src}:variants.*.wavelength_sweep.short_wave_amplitude_x.min')
+    put('TxRcSwMax', max(sw_all), 'f', 2, note='S7 text: largest short-wave amplitude ratio over the eight variants', src=f'{src}:variants.*.wavelength_sweep.short_wave_amplitude_x.max')
+    threshold = 0.07
+    above = [n for n in var if V[n]['uniform_heating_targets']['qx_peak']['max'] > threshold]
+    assert above == ['c_x over 10-30', 'c_y over 30-90', 'sigma_x x 1.2'], above
+    put('TxRcVariantN', len(var), 'str', note='nonbaseline calibration variants', src=f'{src}:variants')
+    put('TxRcTargets', len(d['per_case']['targets']['baseline']), 'str', note='uniformly heated targets', src=f'{src}:per_case.targets.baseline')
+    put('TxRcPeakThreshold', pct(threshold), 'f', 1, note='specified reporting threshold for the largest signed peak error (%)',
+        src='src/tables/supplement_tables.py:s7_rcsens.threshold')
+    put('TxRcPeakAboveN', len(above), 'str', note='nonbaseline variants whose largest signed peak error exceeds 0.07 before rounding',
+        src=f'{src}:variants.*.uniform_heating_targets.qx_peak.max')
+    nu_c = [V[n]['uniform_heating_targets']['nusselt_error'][e] for n in var if n.startswith('c_y') for e in ('min', 'max')]
+    put('TxRcNuMin', pct(min(nu_c)), 'signed', 1, note='S7 text: smallest Nusselt error over the variants of c_y (%)', src=f'{src}:variants.c_y*.uniform_heating_targets.nusselt_error.min')
+    put('TxRcNuMax', pct(max(nu_c)), 'signed', 1, note='S7 text: largest Nusselt error over the variants of c_y (%)', src=f'{src}:variants.c_y*.uniform_heating_targets.nusselt_error.max')
+
+    shift = max(abs(V[n]['uniform_heating_targets']['nusselt_error']['largest_change']) for n in var if n.startswith('c_y'))
+    put('TxRcNuShift', pct(shift), 'f', 1, note='S7 text: largest change of one target\'s Nusselt error from its value with the chosen intervals, over the variants of c_y (percentage points)', src=f'{src}:variants.c_y*.uniform_heating_targets.nusselt_error.largest_change')
+    sig = [n for n in var if n.startswith('sigma')]
+    put('TxRcSigmaPct', pct(abs(V[sig[0]]['constants']['sigma_x_factor'] - 1.0)), 'f', 0, note='S7 text: sigma_x lowered and raised by this per cent', src=f'{src}:variants.sigma_x*.constants.sigma_x_factor')
+    assert abs(V[sig[0]]['constants']['sigma_x_factor'] - 1.0) == abs(V[sig[1]]['constants']['sigma_x_factor'] - 1.0)
+
+
 def main():
-    for f in (s1, s2, s3, s4, s5, s6, s7, s8):
+    for f in (s1, s2, s3, s4, s5, s6, s7, s8, s1_verification, s7_rcsens):
         f()
     TEX.mkdir(parents=True, exist_ok=True)
     for name, text in FRAGMENTS.items():

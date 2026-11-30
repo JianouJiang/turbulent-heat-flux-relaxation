@@ -1,8 +1,7 @@
 # Turbulent heat-flux relaxation in a plane channel under streamwise-periodic heating and data-driven closure calibration
 
-Code and derived records for the manuscript of this title by **Jianou Jiang** and **Budimir Rosic**
-(Department of Engineering Science, University of Oxford), submitted (2026). Data and code are archived at
-[doi:10.5281/zenodo.24539809](https://doi.org/10.5281/zenodo.24539809).
+Companion code and derived records for the manuscript by **Jianou Jiang** and **Budimir Rosic**
+(Department of Engineering Science, University of Oxford), in preparation for *Physical Review Fluids*.
 
 ## What the study does
 
@@ -17,7 +16,7 @@ heating, at both Reynolds numbers, against predictions recorded before the compa
 ## Try it in five minutes
 
 ```bash
-git clone <address of this repository>
+git clone https://github.com/JianouJiang/turbulent-heat-flux-relaxation.git
 cd turbulent-heat-flux-relaxation
 python3 -m pip install -r requirements.txt     # NumPy, SciPy, Matplotlib
 python3 examples/quickstart.py
@@ -93,14 +92,16 @@ small reference table for an analytic test input. The closure was calibrated and
 4. Fitted to uniform heating, the quadratic algebraic form of Abe & Suga gives two to six times the
    streamwise band amplitude at wavelengths of 191–1508 wall units in the two long
    runs; the transported relaxation closure with the two rate constants is within a fifth of the DNS
-   amplitude.
+   amplitude. Across all 38 modulated cases, the two-constant closure has lower profile error than the closure
+   with the uniform-heating rate profiles in 34 cases for the streamwise flux and 35 for the wall-normal flux.
 5. Regressions of the total removal on uniform heating return coefficients far from those measured; fits to the
    rapid pressure and to the remaining removal do not.
 6. With its two rate constants and two transport coefficients, and no function of wall distance, the closure gives
    twelve uniformly heated public DNS up to `Re_tau = 5000` a peak streamwise flux +2.9 to
    +7.0% and a Nusselt number −2.9 to −0.2% from the DNS, given each case's
    velocity statistics. Beyond `y+ = 100` the measured coefficient rises above its buffer-layer values, to
-   2.73–3.52.
+   2.73–3.52. Using coefficient profiles from the calibration DNS improves both the streamwise peak and the
+   inner-layer profile error over the two-constant closure on all twelve targets. [Target errors](results/target_profile_errors.md)
 7. Of the statements recorded before the comparisons, 7 of 12
    held as worded for the long waves at `Re_tau = 180`, and 8 of
    15 at `Re_tau = 395`, on the first 36 `h/u_tau` of averaging as on all 72
@@ -120,8 +121,9 @@ numbers as LaTeX macros under the names the manuscript uses (for example `\nClBu
 
 ## The paper, figure by figure
 
-Every figure, table and number of the paper and of its supplemental material is written by the scripts of this
-repository from the data release and the public databases. The commands below assume that the data are in place and
+The scripts regenerate the numerical tables, figures, and number definitions from the data release and the public
+databases. Table IV is the authored description of the closures. The table below uses the manuscript's printed
+numbers. Script and output filenames retain the identifiers used in the analysis. The commands below assume that the data are in place and
 that the steps before them have run; `python3 src/run_all.py` runs everything in order (REPRODUCING.md gives the
 inputs, the order, the run times and the memory of each step).
 
@@ -133,20 +135,41 @@ inputs, the order, the run times and the memory of each step).
 | Figure 4 | `python3 src/figures/fig04_phases.py` | `output/figures/fig04_phases.pdf` | removal_relaxation.npz, response_profiles.npz |
 | Figure 5 | `python3 src/figures/fig05_response.py` | `output/figures/fig05_response.pdf` | conventional_rate.json, response_profiles.*, lag_two_term_closure.json, long_run_profiles_long_waves.*, prediction_scores_long_waves.json |
 | Figure 6 | `python3 src/figures/fig06_second_re.py` | `output/figures/fig06_second_re.pdf` | conventional_rate.json, response_profiles.json, long_run_profiles_*, prediction_scores_*, the recorded predictions |
-| Figure 7 | `python3 src/figures/fig07_closures.py` | `output/figures/fig07_closures.pdf` | closure_classes.json, quadratic_form*.json, prediction_scores_* |
+| Figure 7 | `python3 src/figures/fig10_higher_re.py` | `output/figures/fig10_higher_re.pdf` | rate_laws_and_prediction.*, prediction_baselines.*, the public databases |
 | Figure 8 | `python3 src/figures/fig08_wall_heat_flux.py` | `output/figures/fig08_wall_heat_flux.pdf` | wall_heat_flux.json, wall_heat_flux_strip_gaussian.npz, short_run_validation.json, wall_flux_phase.json |
 | Figure 9 | `python3 src/figures/fig09_calibration.py` | `output/figures/fig09_calibration.pdf` | calibration_identifiability.* |
-| Figure 10 | `python3 src/figures/fig10_higher_re.py` | `output/figures/fig10_higher_re.pdf` | rate_laws_and_prediction.*, prediction_baselines.*, the public databases |
+| Figure 10 | `python3 src/figures/fig07_closures.py` | `output/figures/fig07_closures.pdf` | closure_classes_extended.json, wavelength_comparison.json, quadratic_form*.json, prediction_scores_* |
 | Table I | `python3 src/tables/tab1_simulations.py` | `output/tables/tab1_simulations.tex`, `results/tab1_simulations.json` | the run records (`result.json`) of every run |
 | Table II | `python3 src/tables/tab2_databases.py` | `output/tables/tab2_databases.tex`, `results/tab2_databases.json` | kasagi_database.json, database_budget_closure.json |
 | Table III | `python3 src/tables/tab3_response.py` | `output/tables/tab3_response.tex`, `results/tab3_response.json` | conventional_rate.json, response_profiles.json, short_run_validation.json, long_run_profiles_*, prediction_scores_*, design_values.json, text_constants.json, tab1_simulations.json, the recorded predictions |
-| Table IV | `python3 src/tables/tab4_closures.py` | `output/tables/tab4_closures.tex`, `results/tab4_closures.json` | prediction_scores_*, quadratic_form.json, design_values.json, tab1_simulations.json |
-| Tables S1-S8 and the numbers of the supplemental material | `python3 src/tables/supplement_tables.py` | `output/tables/supp_s*.tex`, `results/supplement_tables.json` | the records of every analysis |
+| Table IV, closure definitions | `python3 src/tables/tab4_closures.py` | `output/tables/tab_closuredefs.tex` | `src/tables/tab_closuredefs.tex`, with references to the paper's number definitions |
+| Table V, matched cases | `python3 src/tables/tab4_closures.py` | `output/tables/tab4_closures.tex`, `results/tab4_closures.json` | prediction_scores_*, quadratic_form.json, design_values.json, tab1_simulations.json |
+| Tables S1–S16 and the numbers of the supplemental material | `python3 src/tables/supplement_tables.py` | `output/tables/supp_s*.tex`, `results/supplement_tables.json` | the records of every analysis |
 | every number of the text, the captions and the tables | `python3 src/numbers/write_numbers.py` | `results/numbers.json`, `results/numbers.tex` | every results file, the recorded predictions, `data/first_scoring/` |
 
 The tables and the supplement print each numeral as a macro of `numbers.tex`, so a fragment is complete once the
 number writer has run. `python3 src/figures/check_figures.py` checks the ten figures (printed width, fonts, text
-inside the panels, no overlaps); with `--captions <folder>` it also checks the captions.
+inside the panels, no overlaps); with `--captions <folder> --captions-final` it checks the manuscript captions too.
+
+In the supplement, Tables S1–S4 cover solver verification, restart sensitivity, grid refinement and DNS validation.
+S5–S8 give the signs, balance, paired comparisons and per-case results. S9–S12 cover the Prandtl-number
+comparison, databases, box size and recorded statements. S13–S16 give removal time scales, independent targets,
+calibration sensitivity and reconstructed strip heating. The exact filenames are in [REPRODUCING.md](REPRODUCING.md).
+
+### Names used in the code and the paper
+
+| Code or recorded key | Meaning in the paper |
+|---|---|
+| `REL-CONST`, or `CONST` for the twelve targets | Relaxation with two rate constants and two transport coefficients fitted on uniform heating at `Re_tau = 180` |
+| `REL-CONV`, `REL-ONE` | Relaxation with rate profiles `r₀(y)` of the uniform-heat-flux scalar. The sweeps use their own run. The comparison on R2–R6 uses R1. |
+| `REL` in the paired tests | Relaxation with the rates of the uniform member of each pair |
+| `SHEAR` in the target records, `COEF-PROF` in the figure style | Relaxation with coefficient profiles `cₓ(y⁺), cᵧ(y⁺)` from `Re_tau = 180`, held beyond `y⁺ = 90` |
+| `BUDGET` in the target records | Relaxation with rates inferred from the target velocity budgets |
+| `ALG`, `QUAD` | Relaxation without advection, and the quadratic algebraic form of Abe and Suga, respectively |
+| `GGDH-PUB`, `EDD-PRT` | Gradient diffusion with `Cθ = 0.3`, and eddy diffusivity with `Prₜ = 0.85`, respectively |
+
+The conventional rate `r₀(y)` is a measured property of the scalar under uniform wall heat flux. It enters the
+closure listed as “relaxation, rate profiles `r₀(y)`” in the legends.
 
 ## Layout
 
@@ -159,9 +182,10 @@ data/first_scoring/            the score files of the first comparison with the 
 data/README.md                 what data the code needs and how the simulation output is organised
 src/                           one module per analysis, the shared module, the database readers, run_all.py
 src/figures/                   the ten figures of the paper and the data files they draw
-src/tables/                    Tables I-IV and the tables of the supplemental material
+src/tables/                    Tables I–V and the tables of the supplemental material
 src/numbers/                   the number writer and its registries (numbers.json, numbers.tex)
 src/solver/                    the DNS solver, the accumulation of moments, the driver, an example job script
+tests/solver/                  reproducible small-grid verification suites (PyTorch)
 results/                       derived records (JSON, Markdown, NPZ) written by the modules in src/
 figures/                       the two figures of this page
 output/                        (not tracked) figures and table fragments of the paper, written by the scripts
@@ -193,17 +217,19 @@ use their data:
 
 The accumulated DNS moments of all 21 runs, 2.2 GB, and the predictions recorded before the comparisons are the
 assets of the release `data-v1` of this repository; `python3 -I data/fetch_dns_moments.py` downloads and verifies
-them (data/README.md). The same files and a snapshot of this code are archived on Zenodo,
-[doi:10.5281/zenodo.24539809](https://doi.org/10.5281/zenodo.24539809).
+them. The release provides the data used by this version of the analyses. [Data and checksums](data/README.md)
 
 ## Citation
 
-Manuscript submitted (2026); citation details will be added on publication. Until then please cite the archived
-data and code: J. Jiang and B. Rosic, *Turbulent heat-flux relaxation in a plane channel: solver, analyses and
-derived statistics*, version 1.0, Zenodo (2026), [doi:10.5281/zenodo.24539809](https://doi.org/10.5281/zenodo.24539809)
-([CITATION.cff](CITATION.cff)).
+Please cite the manuscript authors and this repository with the commit used. The planned Zenodo archive has
+reserved DOI `10.5281/zenodo.24539809`. Its publication is pending. [Citation metadata](CITATION.cff)
 
-## Licence
+## Acknowledgements and licence
 
-The code is released under the [MIT licence](LICENSE). The public DNS data remain subject to the
-terms of their providers.
+The Python GPU solver written for this study implements the numerical design of DIABLO. The transport equations
+of the closure code follow the structure of the code_saturne differential turbulent heat-flux model. The equations
+include production and modelled removal for each flux component, and the flux divergence enters the coupled mean-temperature
+equation. [Acknowledgements and references](NOTICE)
+
+The code is distributed under the [MIT licence](LICENSE). Cite the original providers and observe their
+terms when using the public DNS data.

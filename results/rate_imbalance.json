@@ -1,0 +1,82 @@
+{
+ "definition": "R(A - N) - R(D) for every point of Fig. 6(a): the band rate ratio with the imbalance of the force-form flux budget counted as removal, minus the measured ratio (long_run_profiles_<run>.json and response_profiles.json: rate_ratio_residual_as_removal_x; conventional_rate.json and prediction_scores_<run>.json: the ratio); points as fig06_second_re.collect() returns them",
+ "n_points": 64,
+ "groups": {
+  "bulk": {
+   "n": 43,
+   "min": 0.002590168669978632,
+   "max": 0.008232641672002439,
+   "min_at": {
+    "change": 0.002590168669978632,
+    "source": "long_waves_180",
+    "family": "other",
+    "kh": 0.25,
+    "Re_tau": 180,
+    "name": null
+   },
+   "max_at": {
+    "change": 0.008232641672002439,
+    "source": "long_waves_180",
+    "family": "source",
+    "kh": 2.0,
+    "Re_tau": 180,
+    "name": null
+   },
+   "by_source": {
+    "long_waves_180": {
+     "n": 22,
+     "min": 0.002590168669978632,
+     "max": 0.008232641672002439
+    },
+    "second_re_395": {
+     "n": 7,
+     "min": 0.002783492067726656,
+     "max": 0.005262422249516785
+    },
+    "sweeps_180": {
+     "n": 14,
+     "min": 0.0033382960747312396,
+     "max": 0.007170814995261177
+    }
+   }
+  },
+  "wall": {
+   "n": 21,
+   "min": 0.005154573381862093,
+   "max": 0.039790444046774676,
+   "min_at": {
+    "change": 0.005154573381862093,
+    "source": "second_re_395",
+    "family": "wall",
+    "kh": 0.5,
+    "Re_tau": 395,
+    "name": "wall_dev_k0p5"
+   },
+   "max_at": {
+    "change": 0.039790444046774676,
+    "source": "sweeps_180",
+    "family": "wall",
+    "kh": 6.0,
+    "Re_tau": 180,
+    "name": null
+   },
+   "by_source": {
+    "long_waves_180": {
+     "n": 3,
+     "min": 0.006510833596777399,
+     "max": 0.00755817657729585
+    },
+    "second_re_395": {
+     "n": 6,
+     "min": 0.005154573381862093,
+     "max": 0.027792234497920565
+    },
+    "sweeps_180": {
+     "n": 12,
+     "min": 0.008868753080926606,
+     "max": 0.039790444046774676
+    }
+   }
+  }
+ }
+}

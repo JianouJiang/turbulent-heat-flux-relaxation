@@ -1,10 +1,42 @@
 {
  "producer": "src/tables/supplement_tables.py",
- "producer_sha256": "cdeffd91cb9e7a5302ad8af292470d920cbe8e8edc70454995098747c14c6eec",
+ "producer_sha256": "a9985e9e8dba5899af9fd72d32979f910448ec1d68a864d9e7666bb02b640e24",
  "inputs": {
   "wall_heat_flux.json": {
    "path": "results/wall_heat_flux.json",
    "sha256": "65e6122c9b3da0600041388ff394a89c2c954116ade8feda89aac457ef5d2eb5"
+  },
+  "grid_coarse/result.json": {
+   "path": "data/dns_moments/grid_coarse/result.json",
+   "sha256": "b4926dc44f5f2c44def1c4d2f21035903cfa47a1386c63f6fbfb874a6dc4c051"
+  },
+  "grid_base/result.json": {
+   "path": "data/dns_moments/grid_base/result.json",
+   "sha256": "6fac3c470c1d0fe1fc92cb14ede62e3ff8121ee7ceaacd5960b5196c63b13bd1"
+  },
+  "grid_fine/result.json": {
+   "path": "data/dns_moments/grid_fine/result.json",
+   "sha256": "954c475762bda589a6f1cb9b6fa8b6981a880d5c1cf4da7bd2528c46a352332c"
+  },
+  "timestep_base/result.json": {
+   "path": "data/dns_moments/timestep_base/result.json",
+   "sha256": "8f6f823d81aa6af74ad0c1701a83b0c19f15864eb6c610529ed21d75f58f7826"
+  },
+  "timestep_fine_grid/result.json": {
+   "path": "data/dns_moments/timestep_fine_grid/result.json",
+   "sha256": "0122ecee0f56d97270360fb528f818b6ec375ddf3221be3de2b4fafae5d66b4c"
+  },
+  "timestep_half/result.json": {
+   "path": "data/dns_moments/timestep_half/result.json",
+   "sha256": "9870137ea942122f5a96e623cb742bb39d8ee889ca2db584f3a8b377e9fb7118"
+  },
+  "precision_double/result.json": {
+   "path": "data/dns_moments/precision_double/result.json",
+   "sha256": "3ba6a01b00492c74fd35a28050c5a9970e8e03ac6a5ec6b157d5afea901f2e43"
+  },
+  "tab1_simulations.json": {
+   "path": "results/tab1_simulations.json",
+   "sha256": "06eb77460a3aca4409e3188d50bd482577b0867f0e89f6b31eac1f9a55a4ca65"
   },
   "short_run_validation.json": {
    "path": "results/short_run_validation.json",
@@ -105,11 +137,20 @@
   "databases_cache.npz": {
    "path": "reference_data/databases_cache.npz",
    "sha256": "26b6bdad9d6e065a84e4ec9e881c1bcaa4b6f4b855f4e30e63ca0ee1530b1054"
+  },
+  "solver_verification.json": {
+   "path": "results/solver_verification.json",
+   "sha256": "150649f81ad4871c8b3bd0f688dbeef4d1902a9f939d463fbe5a2e2a00761e66"
+  },
+  "calibration_sensitivity.json": {
+   "path": "results/calibration_sensitivity.json",
+   "sha256": "fc4a544212389ad1748587d2c6e3e1ec70690a1e8bbfb12a2619b097907d66ea"
   }
  },
  "fragments": [
   "supp_s1_refined",
   "supp_s1_sensitivity",
+  "supp_s1_verification",
   "supp_s2_validation",
   "supp_s3_balance",
   "supp_s3_signs",
@@ -119,11 +160,12 @@
   "supp_s5_prandtl",
   "supp_s6_box",
   "supp_s6_statements",
+  "supp_s7_rcsens",
   "supp_s7_targets",
   "supp_s7_timescales",
   "supp_s8_strip"
  ],
- "n_cells": 1802,
+ "n_cells": 1948,
  "s6_window_difference": {
   "added": {
    "collapse_rate_over_conventional_x": [
@@ -822,6 +864,100 @@
    "note": "S1 text: spread of the phase over the seven restarts (deg)",
    "sources": [
     "wall_heat_flux.json:sensitivity"
+   ]
+  },
+  "nSuTxRestartDiscard": {
+   "value": 10.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "10",
+   "note": "S1 text: time each restart of Table S1 advances before averaging (h/u_tau): monitor records of the equilibration phase x 2000 steps x config.dt, every one of the seven",
+   "sources": [
+    "../grid_coarse/result.json:monitor,config.dt;../grid_base/result.json:monitor,config.dt;../grid_fine/result.json:monitor,config.dt;../timestep_base/result.json:monitor,config.dt;../timestep_fine_grid/result.json:monitor,config.dt;../timestep_half/result.json:monitor,config.dt;../precision_double/result.json:monitor,config.dt"
+   ]
+  },
+  "nSuTxRestartAverage": {
+   "value": 30.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "30",
+   "note": "S1 text: averaging time of each restart of Table S1 (h/u_tau): monitor records of the averaging phase x 2000 x dt (300 samples)",
+   "sources": [
+    "../grid_coarse/result.json:monitor,config.dt;../grid_base/result.json:monitor,config.dt;../grid_fine/result.json:monitor,config.dt;../timestep_base/result.json:monitor,config.dt;../timestep_fine_grid/result.json:monitor,config.dt;../timestep_half/result.json:monitor,config.dt;../precision_double/result.json:monitor,config.dt"
+   ]
+  },
+  "nSuTxCoarseDx": {
+   "value": 15.707963267948966,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "15.7",
+   "note": "S1 text: coarse restart grid 144 x 162 x 120, Delta x+ (collocation)",
+   "sources": [
+    "data/dns_moments/grid_coarse/result.json:grid; data/dns_moments/grid_coarse/raw_moments.npz:hc"
+   ]
+  },
+  "nSuTxCoarseDz": {
+   "value": 9.42477796076938,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "9.42",
+   "note": "S1 text: coarse grid, Delta z+ (collocation)",
+   "sources": [
+    "data/dns_moments/grid_coarse/result.json:grid; data/dns_moments/grid_coarse/raw_moments.npz:hc"
+   ]
+  },
+  "nSuTxCoarseDyw": {
+   "value": 0.41577898706123717,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.42",
+   "note": "S1 text: coarse grid, Delta y+ of the wall cell (archived cell widths)",
+   "sources": [
+    "data/dns_moments/grid_coarse/result.json:grid; data/dns_moments/grid_coarse/raw_moments.npz:hc"
+   ]
+  },
+  "nSuTxCoarseDyc": {
+   "value": 4.318795772259772,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "4.32",
+   "note": "S1 text: coarse grid, Delta y+ of the centre cell",
+   "sources": [
+    "data/dns_moments/grid_coarse/result.json:grid; data/dns_moments/grid_coarse/raw_moments.npz:hc"
+   ]
+  },
+  "nSuTxHalfDtPlus": {
+   "value": 0.09,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     3
+    ]
+   },
+   "text": "0.090",
+   "note": "S1 text: time step of the half-step restart in wall units, Re_tau x config.dt",
+   "sources": [
+    "data/dns_moments/timestep_half/result.json:config.dt"
    ]
   },
   "nSuAFineKhaa": {
@@ -13378,13 +13514,13 @@
   "nSuTxSigmaSensAmpX": {
    "value": 0.024740411899158765,
    "fmt": {
-    "kind": "f",
+    "kind": "f_ceil",
     "args": [
      3
     ]
    },
    "text": "0.025",
-   "note": "S4: largest change of the streamwise amplitude ratio",
+   "note": "S4: largest change of the streamwise amplitude ratio (rounded up: the sentence prints every change as an upper bound)",
    "sources": [
     "closure_input_checks.json:sigma_y_sensitivity.summary.amplitude_x_change_max"
    ]
@@ -13392,13 +13528,13 @@
   "nSuTxSigmaSensErrX": {
    "value": 0.030221009760352302,
    "fmt": {
-    "kind": "f",
+    "kind": "f_ceil",
     "args": [
      3
     ]
    },
-   "text": "0.030",
-   "note": "S4: largest change of the streamwise error",
+   "text": "0.031",
+   "note": "S4: largest change of the streamwise error (rounded up; 0.030221 for profile 4 at kh = 0.25 had printed as 0.030)",
    "sources": [
     "closure_input_checks.json:sigma_y_sensitivity.summary.error_x_change_max"
    ]
@@ -13406,13 +13542,13 @@
   "nSuTxSigmaSensAmpY": {
    "value": 0.0695513367800753,
    "fmt": {
-    "kind": "f",
+    "kind": "f_ceil",
     "args": [
      3
     ]
    },
    "text": "0.070",
-   "note": "S4: largest change of the wall-normal amplitude ratio",
+   "note": "S4: largest change of the wall-normal amplitude ratio (rounded up)",
    "sources": [
     "closure_input_checks.json:sigma_y_sensitivity.summary.amplitude_y_change_max"
    ]
@@ -13420,13 +13556,13 @@
   "nSuTxSigmaSensErrY": {
    "value": 0.07251007958361841,
    "fmt": {
-    "kind": "f",
+    "kind": "f_ceil",
     "args": [
      3
     ]
    },
    "text": "0.073",
-   "note": "S4: largest change of the wall-normal error",
+   "note": "S4: largest change of the wall-normal error (rounded up)",
    "sources": [
     "closure_input_checks.json:sigma_y_sensitivity.summary.error_y_change_max"
    ]
@@ -13434,13 +13570,13 @@
   "nSuTxSigmaSensWallPct": {
    "value": 0.0890796230878732,
    "fmt": {
-    "kind": "f",
+    "kind": "f_ceil",
     "args": [
      2
     ]
    },
    "text": "0.09",
-   "note": "S4: largest change of the wall-heat-flux amplitude (%)",
+   "note": "S4: largest change of the wall-heat-flux amplitude (%, rounded up)",
    "sources": [
     "closure_input_checks.json:sigma_y_sensitivity.summary.wall_amplitude_change_max"
    ]
@@ -13448,13 +13584,13 @@
   "nSuTxSigmaSensWallDeg": {
    "value": 0.05836519136080276,
    "fmt": {
-    "kind": "f",
+    "kind": "f_ceil",
     "args": [
      2
     ]
    },
    "text": "0.06",
-   "note": "S4: largest change of the wall-heat-flux phase (deg)",
+   "note": "S4: largest change of the wall-heat-flux phase (deg, rounded up)",
    "sources": [
     "closure_input_checks.json:sigma_y_sensitivity.summary.wall_phase_change_max_deg"
    ]
@@ -13462,13 +13598,13 @@
   "nSuTxSigmaSensPeakPts": {
    "value": 0.30162358236638376,
    "fmt": {
-    "kind": "f",
+    "kind": "f_ceil",
     "args": [
-     1
+     2
     ]
    },
-   "text": "0.3",
-   "note": "S4: largest change of the peak-flux error of the twelve targets (percentage points)",
+   "text": "0.31",
+   "note": "S4: largest change of the peak-flux error of the twelve targets (percentage points, rounded up at two decimals: 0.3016 for Kawamura 180 had printed as 0.3)",
    "sources": [
     "closure_input_checks.json:sigma_y_sensitivity.summary.targets_peak_change_points"
    ]
@@ -13476,13 +13612,13 @@
   "nSuTxSigmaSensNuPts": {
    "value": 0.09533140771420534,
    "fmt": {
-    "kind": "f",
+    "kind": "f_ceil",
     "args": [
-     1
+     2
     ]
    },
-   "text": "0.1",
-   "note": "S4: largest change of the Nusselt error of the twelve targets (percentage points)",
+   "text": "0.10",
+   "note": "S4: largest change of the Nusselt error of the twelve targets (percentage points, rounded up at two decimals)",
    "sources": [
     "closure_input_checks.json:sigma_y_sensitivity.summary.targets_nusselt_change_points"
    ]
@@ -22328,6 +22464,20 @@
     "rate_laws_and_prediction.json:prediction.table.K180|present180|CONST.qx_inner"
    ]
   },
+  "nSuGTgInnerProfaa": {
+   "value": 3.3742153081388913,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "3.4",
+   "note": "S7: target K180, <u theta> profile error over 5 <= y+ <= 100, form SHEAR (%)",
+   "sources": [
+    "rate_laws_and_prediction.json:prediction.table.K180|present180|SHEAR.qx_inner"
+   ]
+  },
   "nSuGTgInnerBudgetaa": {
    "value": 7.12018967155283,
    "fmt": {
@@ -22468,6 +22618,20 @@
     "rate_laws_and_prediction.json:prediction.table.K395|present180|CONST.qx_inner"
    ]
   },
+  "nSuGTgInnerProfab": {
+   "value": 7.585693785610559,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "7.6",
+   "note": "S7: target K395, <u theta> profile error over 5 <= y+ <= 100, form SHEAR (%)",
+   "sources": [
+    "rate_laws_and_prediction.json:prediction.table.K395|present180|SHEAR.qx_inner"
+   ]
+  },
   "nSuGTgInnerBudgetab": {
    "value": 13.371520836199407,
    "fmt": {
@@ -22606,6 +22770,20 @@
    "note": "S7: target K640, <u theta> profile error over 5 <= y+ <= 100, form CONST (%)",
    "sources": [
     "rate_laws_and_prediction.json:prediction.table.K640|present180|CONST.qx_inner"
+   ]
+  },
+  "nSuGTgInnerProfac": {
+   "value": 8.422270880919527,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "8.4",
+   "note": "S7: target K640, <u theta> profile error over 5 <= y+ <= 100, form SHEAR (%)",
+   "sources": [
+    "rate_laws_and_prediction.json:prediction.table.K640|present180|SHEAR.qx_inner"
    ]
   },
   "nSuGTgInnerBudgetac": {
@@ -22760,6 +22938,20 @@
    "note": "S7: target K1020, <u theta> profile error over 5 <= y+ <= 100, form CONST (%)",
    "sources": [
     "rate_laws_and_prediction.json:prediction.table.K1020|present180|CONST.qx_inner"
+   ]
+  },
+  "nSuGTgInnerProfad": {
+   "value": 7.960269219712027,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "8.0",
+   "note": "S7: target K1020, <u theta> profile error over 5 <= y+ <= 100, form SHEAR (%)",
+   "sources": [
+    "rate_laws_and_prediction.json:prediction.table.K1020|present180|SHEAR.qx_inner"
    ]
   },
   "nSuGTgInnerBudgetad": {
@@ -22930,6 +23122,20 @@
     "rate_laws_and_prediction.json:prediction.table.H500|present180|CONST.qx_inner"
    ]
   },
+  "nSuGTgInnerProfae": {
+   "value": 5.910885730862929,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "5.9",
+   "note": "S7: target H500, <u theta> profile error over 5 <= y+ <= 100, form SHEAR (%)",
+   "sources": [
+    "rate_laws_and_prediction.json:prediction.table.H500|present180|SHEAR.qx_inner"
+   ]
+  },
   "nSuGTgInnerBudgetae": {
    "value": 12.567635548706244,
    "fmt": {
@@ -23096,6 +23302,20 @@
    "note": "S7: target H1000, <u theta> profile error over 5 <= y+ <= 100, form CONST (%)",
    "sources": [
     "rate_laws_and_prediction.json:prediction.table.H1000|present180|CONST.qx_inner"
+   ]
+  },
+  "nSuGTgInnerProfaf": {
+   "value": 6.1975687649288975,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "6.2",
+   "note": "S7: target H1000, <u theta> profile error over 5 <= y+ <= 100, form SHEAR (%)",
+   "sources": [
+    "rate_laws_and_prediction.json:prediction.table.H1000|present180|SHEAR.qx_inner"
    ]
   },
   "nSuGTgInnerBudgetaf": {
@@ -23266,6 +23486,20 @@
     "rate_laws_and_prediction.json:prediction.table.H2000|present180|CONST.qx_inner"
    ]
   },
+  "nSuGTgInnerProfag": {
+   "value": 6.076052200322845,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "6.1",
+   "note": "S7: target H2000, <u theta> profile error over 5 <= y+ <= 100, form SHEAR (%)",
+   "sources": [
+    "rate_laws_and_prediction.json:prediction.table.H2000|present180|SHEAR.qx_inner"
+   ]
+  },
   "nSuGTgInnerBudgetag": {
    "value": 14.692344313276967,
    "fmt": {
@@ -23432,6 +23666,20 @@
    "note": "S7: target H5000, <u theta> profile error over 5 <= y+ <= 100, form CONST (%)",
    "sources": [
     "rate_laws_and_prediction.json:prediction.table.H5000|present180|CONST.qx_inner"
+   ]
+  },
+  "nSuGTgInnerProfah": {
+   "value": 5.688087904894401,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "5.7",
+   "note": "S7: target H5000, <u theta> profile error over 5 <= y+ <= 100, form SHEAR (%)",
+   "sources": [
+    "rate_laws_and_prediction.json:prediction.table.H5000|present180|SHEAR.qx_inner"
    ]
   },
   "nSuGTgInnerBudgetah": {
@@ -23602,6 +23850,20 @@
     "rate_laws_and_prediction.json:prediction.table.R550|present180|CONST.qx_inner"
    ]
   },
+  "nSuGTgInnerProfai": {
+   "value": 6.066286459980081,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "6.1",
+   "note": "S7: target R550, <u theta> profile error over 5 <= y+ <= 100, form SHEAR (%)",
+   "sources": [
+    "rate_laws_and_prediction.json:prediction.table.R550|present180|SHEAR.qx_inner"
+   ]
+  },
   "nSuGTgInnerBudgetai": {
    "value": 12.837012946306425,
    "fmt": {
@@ -23768,6 +24030,20 @@
    "note": "S7: target R1000, <u theta> profile error over 5 <= y+ <= 100, form CONST (%)",
    "sources": [
     "rate_laws_and_prediction.json:prediction.table.R1000|present180|CONST.qx_inner"
+   ]
+  },
+  "nSuGTgInnerProfaj": {
+   "value": 6.536282129865994,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "6.5",
+   "note": "S7: target R1000, <u theta> profile error over 5 <= y+ <= 100, form SHEAR (%)",
+   "sources": [
+    "rate_laws_and_prediction.json:prediction.table.R1000|present180|SHEAR.qx_inner"
    ]
   },
   "nSuGTgInnerBudgetaj": {
@@ -23938,6 +24214,20 @@
     "rate_laws_and_prediction.json:prediction.table.R2000|present180|CONST.qx_inner"
    ]
   },
+  "nSuGTgInnerProfak": {
+   "value": 6.534977529971625,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "6.5",
+   "note": "S7: target R2000, <u theta> profile error over 5 <= y+ <= 100, form SHEAR (%)",
+   "sources": [
+    "rate_laws_and_prediction.json:prediction.table.R2000|present180|SHEAR.qx_inner"
+   ]
+  },
   "nSuGTgInnerBudgetak": {
    "value": 15.903165573151965,
    "fmt": {
@@ -24104,6 +24394,20 @@
    "note": "S7: target R4000, <u theta> profile error over 5 <= y+ <= 100, form CONST (%)",
    "sources": [
     "rate_laws_and_prediction.json:prediction.table.R4000|present180|CONST.qx_inner"
+   ]
+  },
+  "nSuGTgInnerProfal": {
+   "value": 6.473832183547638,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "6.5",
+   "note": "S7: target R4000, <u theta> profile error over 5 <= y+ <= 100, form SHEAR (%)",
+   "sources": [
+    "rate_laws_and_prediction.json:prediction.table.R4000|present180|SHEAR.qx_inner"
    ]
   },
   "nSuGTgInnerBudgetal": {
@@ -24902,6 +25206,1712 @@
    "note": "S8: raised_cosine, DNS peak upstream of the strip centre (wall units)",
    "sources": [
     "wall_heat_flux.json:strip.raised_cosine.peak_position_dns_plus"
+   ]
+  },
+  "nSuAVerChecksaa": {
+   "value": 12,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "12",
+   "note": "S1 Table: checks of the suite dns_channel_response",
+   "sources": [
+    "solver_verification.json:suites.dns_channel_response.checks"
+   ]
+  },
+  "nSuAVerProdaa": {
+   "value": 12,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "12",
+   "note": "S1 Table: suite dns_channel_response, production|CPU|double: checks passed (of 12)",
+   "sources": [
+    "solver_verification.json:operator_checks.counts.dns_channel_response.production|CPU|double.passed"
+   ]
+  },
+  "nSuAVerRepoaa": {
+   "value": 12,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "12",
+   "note": "S1 Table: suite dns_channel_response, export|CPU|double: checks passed (of 12)",
+   "sources": [
+    "solver_verification.json:operator_checks.counts.dns_channel_response.export|CPU|double.passed"
+   ]
+  },
+  "nSuAVerChecksab": {
+   "value": 10,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "10",
+   "note": "S1 Table: checks of the suite multiscalar",
+   "sources": [
+    "solver_verification.json:suites.multiscalar.checks"
+   ]
+  },
+  "nSuAVerProdab": {
+   "value": 10,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "10",
+   "note": "S1 Table: suite multiscalar, production|CPU|double: checks passed (of 10)",
+   "sources": [
+    "solver_verification.json:operator_checks.counts.multiscalar.production|CPU|double.passed"
+   ]
+  },
+  "nSuAVerRepoab": {
+   "value": 10,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "10",
+   "note": "S1 Table: suite multiscalar, export|CPU|double: checks passed (of 10)",
+   "sources": [
+    "solver_verification.json:operator_checks.counts.multiscalar.export|CPU|double.passed"
+   ]
+  },
+  "nSuAVerGpuab": {
+   "value": 10,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "10",
+   "note": "S1 Table: suite multiscalar, production|GPU|double: checks passed (of 10)",
+   "sources": [
+    "solver_verification.json:operator_checks.counts.multiscalar.production|GPU|double.passed"
+   ]
+  },
+  "nSuAVerChecksac": {
+   "value": 15,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "15",
+   "note": "S1 Table: checks of the suite pressure_split",
+   "sources": [
+    "solver_verification.json:suites.pressure_split.checks"
+   ]
+  },
+  "nSuAVerProdac": {
+   "value": 15,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "15",
+   "note": "S1 Table: suite pressure_split, production|CPU|double: checks passed (of 15)",
+   "sources": [
+    "solver_verification.json:operator_checks.counts.pressure_split.production|CPU|double.passed"
+   ]
+  },
+  "nSuAVerRepoac": {
+   "value": 15,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "15",
+   "note": "S1 Table: suite pressure_split, export|CPU|double: checks passed (of 15)",
+   "sources": [
+    "solver_verification.json:operator_checks.counts.pressure_split.export|CPU|double.passed"
+   ]
+  },
+  "nSuAVerChecksad": {
+   "value": 3,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "3",
+   "note": "S1 Table: checks of the suite controlled_step_double",
+   "sources": [
+    "solver_verification.json:suites.controlled_step_double.checks"
+   ]
+  },
+  "nSuAVerProdad": {
+   "value": 3,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "3",
+   "note": "S1 Table: suite controlled_step_double, production|CPU|double: checks passed (of 3)",
+   "sources": [
+    "solver_verification.json:operator_checks.counts.controlled_step_double.production|CPU|double.passed"
+   ]
+  },
+  "nSuAVerRepoad": {
+   "value": 3,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "3",
+   "note": "S1 Table: suite controlled_step_double, export|CPU|double: checks passed (of 3)",
+   "sources": [
+    "solver_verification.json:operator_checks.counts.controlled_step_double.export|CPU|double.passed"
+   ]
+  },
+  "nSuAVerGpuad": {
+   "value": 3,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "3",
+   "note": "S1 Table: suite controlled_step_double, production|GPU|double: checks passed (of 3)",
+   "sources": [
+    "solver_verification.json:operator_checks.counts.controlled_step_double.production|GPU|double.passed"
+   ]
+  },
+  "nSuAVerChecksae": {
+   "value": 3,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "3",
+   "note": "S1 Table: checks of the suite controlled_step_single",
+   "sources": [
+    "solver_verification.json:suites.controlled_step_single.checks"
+   ]
+  },
+  "nSuAVerProdae": {
+   "value": 3,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "3",
+   "note": "S1 Table: suite controlled_step_single, production|CPU|single: checks passed (of 3)",
+   "sources": [
+    "solver_verification.json:operator_checks.counts.controlled_step_single.production|CPU|single.passed"
+   ]
+  },
+  "nSuAVerRepoae": {
+   "value": 3,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "3",
+   "note": "S1 Table: suite controlled_step_single, export|CPU|single: checks passed (of 3)",
+   "sources": [
+    "solver_verification.json:operator_checks.counts.controlled_step_single.export|CPU|single.passed"
+   ]
+  },
+  "nSuAVerGpuae": {
+   "value": 3,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "3",
+   "note": "S1 Table: suite controlled_step_single, production|GPU|single: checks passed (of 3)",
+   "sources": [
+    "solver_verification.json:operator_checks.counts.controlled_step_single.production|GPU|single.passed"
+   ]
+  },
+  "nSuTxVerWallRowPct": {
+   "value": 9.77,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "9.8",
+   "note": "S1 text: relative truncation error of the cell-centre second-derivative operator in the row next to the wall (%)",
+   "sources": [
+    "solver_verification.json:operator_checks.parsed.dns_channel_response|centre_lap truncation in the wall-adjacent row is first order, and is reported.wall_row"
+   ]
+  },
+  "nSuTxVerInteriorPct": {
+   "value": 0.08360000000000001,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     3
+    ]
+   },
+   "text": "0.084",
+   "note": "S1 text: the same in the interior, on the same grid (%)",
+   "sources": [
+    "solver_verification.json:operator_checks.parsed.dns_channel_response|centre_lap truncation in the wall-adjacent row is first order, and is reported.interior"
+   ]
+  },
+  "nSuTxVerSolOrder": {
+   "value": 2.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.00",
+   "note": "S1 text: observed order of the solution error of the cell-centre second-derivative operator (not the Neumann Laplacian of the pressure split)",
+   "sources": [
+    "solver_verification.json:operator_checks.parsed.dns_channel_response|centre_lap SOLUTION order >= 1.9 (supraconvergence).order"
+   ]
+  },
+  "nSuTxVerTruncOrder": {
+   "value": 2.0,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "2.00",
+   "note": "S1 text: observed order of its interior truncation error",
+   "sources": [
+    "solver_verification.json:operator_checks.parsed.dns_channel_response|centre_lap interior truncation order >= 1.9.order"
+   ]
+  },
+  "nSuTxVerReruns": {
+   "value": 3,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "3",
+   "note": "S1 text: rows of the repository solver rerun after a fault of the test harness was fixed",
+   "sources": [
+    "solver_verification.json:operator_checks.reruns"
+   ]
+  },
+  "nSuGRcSwaaA": {
+   "value": 0.8139886753585962,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.81",
+   "note": "S7 Table: baseline, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.baseline.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcSwaaB": {
+   "value": 1.1856889532916246,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.19",
+   "note": "S7 Table: baseline, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.baseline.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcTabaaA": {
+   "value": 0.05468626925124792,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.05",
+   "note": "S7 Table: baseline, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.baseline.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcTabaaB": {
+   "value": 0.2014522319159323,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.20",
+   "note": "S7 Table: baseline, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.baseline.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcPeakaaA": {
+   "value": 2.93902154735759,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+2.9",
+   "note": "S7 Table: baseline, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.baseline.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcPeakaaB": {
+   "value": 6.966653323022065,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+7.0",
+   "note": "S7 Table: baseline, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.baseline.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcNuaaA": {
+   "value": -2.928539929392693,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-2.9",
+   "note": "S7 Table: baseline, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.baseline.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcNuaaB": {
+   "value": -0.16793568802185854,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-0.2",
+   "note": "S7 Table: baseline, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.baseline.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcLababA": {
+   "value": 5.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "5",
+   "note": "S7 Table: interval of c_x in y+, c_x over 5-20",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-20.constants.cx_interval"
+   ]
+  },
+  "nSuGRcLababB": {
+   "value": 20.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "20",
+   "note": "S7 Table: interval of c_x in y+, c_x over 5-20",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-20.constants.cx_interval"
+   ]
+  },
+  "nSuGRcValab": {
+   "value": 2.255,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     3
+    ]
+   },
+   "text": "2.255",
+   "note": "S7 Table: c_x, c_x over 5-20",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-20.constants.sweeps.c_x"
+   ]
+  },
+  "nSuGRcSwabA": {
+   "value": 0.8140494278634776,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.81",
+   "note": "S7 Table: c_x over 5-20, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-20.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcSwabB": {
+   "value": 1.1857985514257972,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.19",
+   "note": "S7 Table: c_x over 5-20, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-20.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcTababA": {
+   "value": 0.05501060117650991,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.06",
+   "note": "S7 Table: c_x over 5-20, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-20.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcTababB": {
+   "value": 0.20141686228254957,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.20",
+   "note": "S7 Table: c_x over 5-20, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-20.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcPeakabA": {
+   "value": 2.962410771225521,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+3.0",
+   "note": "S7 Table: c_x over 5-20, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-20.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcPeakabB": {
+   "value": 6.992404044744616,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+7.0",
+   "note": "S7 Table: c_x over 5-20, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-20.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcNuabA": {
+   "value": -2.928539929392693,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-2.9",
+   "note": "S7 Table: c_x over 5-20, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-20.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcNuabB": {
+   "value": -0.16793568802185854,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-0.2",
+   "note": "S7 Table: c_x over 5-20, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-20.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcLabacA": {
+   "value": 10.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "10",
+   "note": "S7 Table: interval of c_x in y+, c_x over 10-30",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 10-30.constants.cx_interval"
+   ]
+  },
+  "nSuGRcLabacB": {
+   "value": 30.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "30",
+   "note": "S7 Table: interval of c_x in y+, c_x over 10-30",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 10-30.constants.cx_interval"
+   ]
+  },
+  "nSuGRcValac": {
+   "value": 2.246,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     3
+    ]
+   },
+   "text": "2.246",
+   "note": "S7 Table: c_x, c_x over 10-30",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 10-30.constants.sweeps.c_x"
+   ]
+  },
+  "nSuGRcSwacA": {
+   "value": 0.8145967315323847,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.81",
+   "note": "S7 Table: c_x over 10-30, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 10-30.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcSwacB": {
+   "value": 1.186785136673719,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.19",
+   "note": "S7 Table: c_x over 10-30, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 10-30.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcTabacA": {
+   "value": 0.05797812855286761,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.06",
+   "note": "S7 Table: c_x over 10-30, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 10-30.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcTabacB": {
+   "value": 0.20109955610630717,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.20",
+   "note": "S7 Table: c_x over 10-30, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 10-30.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcPeakacA": {
+   "value": 3.2940120552100716,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+3.3",
+   "note": "S7 Table: c_x over 10-30, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 10-30.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcPeakacB": {
+   "value": 7.357555869906185,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+7.4",
+   "note": "S7 Table: c_x over 10-30, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 10-30.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcNuacA": {
+   "value": -2.928539929392693,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-2.9",
+   "note": "S7 Table: c_x over 10-30, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 10-30.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcNuacB": {
+   "value": -0.16793568802185854,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-0.2",
+   "note": "S7 Table: c_x over 10-30, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 10-30.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcLabadA": {
+   "value": 5.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "5",
+   "note": "S7 Table: interval of c_x in y+, c_x over 5-40",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-40.constants.cx_interval"
+   ]
+  },
+  "nSuGRcLabadB": {
+   "value": 40.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "40",
+   "note": "S7 Table: interval of c_x in y+, c_x over 5-40",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-40.constants.cx_interval"
+   ]
+  },
+  "nSuGRcValad": {
+   "value": 2.278,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     3
+    ]
+   },
+   "text": "2.278",
+   "note": "S7 Table: c_x, c_x over 5-40",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-40.constants.sweeps.c_x"
+   ]
+  },
+  "nSuGRcSwadA": {
+   "value": 0.8126550914590052,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.81",
+   "note": "S7 Table: c_x over 5-40, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-40.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcSwadB": {
+   "value": 1.1832789516769782,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.18",
+   "note": "S7 Table: c_x over 5-40, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-40.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcTabadA": {
+   "value": 0.04786168374896013,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.05",
+   "note": "S7 Table: c_x over 5-40, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-40.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcTabadB": {
+   "value": 0.20223601236899127,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.20",
+   "note": "S7 Table: c_x over 5-40, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-40.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcPeakadA": {
+   "value": 2.2170782492729746,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+2.2",
+   "note": "S7 Table: c_x over 5-40, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-40.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcPeakadB": {
+   "value": 6.172140595244957,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+6.2",
+   "note": "S7 Table: c_x over 5-40, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-40.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcNuadA": {
+   "value": -2.928539929392693,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-2.9",
+   "note": "S7 Table: c_x over 5-40, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-40.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcNuadB": {
+   "value": -0.16793568802185854,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-0.2",
+   "note": "S7 Table: c_x over 5-40, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_x over 5-40.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcLabaeA": {
+   "value": 10.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "10",
+   "note": "S7 Table: interval of c_y in y+, c_y over 10-90",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 10-90.constants.cy_interval"
+   ]
+  },
+  "nSuGRcLabaeB": {
+   "value": 90.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "90",
+   "note": "S7 Table: interval of c_y in y+, c_y over 10-90",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 10-90.constants.cy_interval"
+   ]
+  },
+  "nSuGRcValae": {
+   "value": 0.944,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     3
+    ]
+   },
+   "text": "0.944",
+   "note": "S7 Table: c_y, c_y over 10-90",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 10-90.constants.sweeps.c_y"
+   ]
+  },
+  "nSuGRcSwaeA": {
+   "value": 0.8137741545970797,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.81",
+   "note": "S7 Table: c_y over 10-90, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 10-90.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcSwaeB": {
+   "value": 1.1917529431961684,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.19",
+   "note": "S7 Table: c_y over 10-90, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 10-90.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcTabaeA": {
+   "value": 0.06594628714755577,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.07",
+   "note": "S7 Table: c_y over 10-90, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 10-90.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcTabaeB": {
+   "value": 0.2023739956958416,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.20",
+   "note": "S7 Table: c_y over 10-90, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 10-90.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcPeakaeA": {
+   "value": 2.7377455012824514,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+2.7",
+   "note": "S7 Table: c_y over 10-90, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 10-90.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcPeakaeB": {
+   "value": 6.570243578752777,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+6.6",
+   "note": "S7 Table: c_y over 10-90, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 10-90.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcNuaeA": {
+   "value": -1.3059548379537045,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-1.3",
+   "note": "S7 Table: c_y over 10-90, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 10-90.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcNuaeB": {
+   "value": 1.1839660457840573,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+1.2",
+   "note": "S7 Table: c_y over 10-90, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 10-90.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcLabafA": {
+   "value": 30.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "30",
+   "note": "S7 Table: interval of c_y in y+, c_y over 30-90",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 30-90.constants.cy_interval"
+   ]
+  },
+  "nSuGRcLabafB": {
+   "value": 90.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "90",
+   "note": "S7 Table: interval of c_y in y+, c_y over 30-90",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 30-90.constants.cy_interval"
+   ]
+  },
+  "nSuGRcValaf": {
+   "value": 1.013,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     3
+    ]
+   },
+   "text": "1.013",
+   "note": "S7 Table: c_y, c_y over 30-90",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 30-90.constants.sweeps.c_y"
+   ]
+  },
+  "nSuGRcSwafA": {
+   "value": 0.8143251841327938,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.81",
+   "note": "S7 Table: c_y over 30-90, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 30-90.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcSwafB": {
+   "value": 1.1746905760766926,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.17",
+   "note": "S7 Table: c_y over 30-90, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 30-90.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcTabafA": {
+   "value": 0.03793773562103351,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.04",
+   "note": "S7 Table: c_y over 30-90, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 30-90.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcTabafB": {
+   "value": 0.19985110707393863,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.20",
+   "note": "S7 Table: c_y over 30-90, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 30-90.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcPeakafA": {
+   "value": 3.318703742121243,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+3.3",
+   "note": "S7 Table: c_y over 30-90, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 30-90.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcPeakafB": {
+   "value": 7.707626802715661,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+7.7",
+   "note": "S7 Table: c_y over 30-90, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 30-90.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcNuafA": {
+   "value": -5.813853110595623,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-5.8",
+   "note": "S7 Table: c_y over 30-90, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 30-90.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcNuafB": {
+   "value": -2.4057441799029022,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-2.4",
+   "note": "S7 Table: c_y over 30-90, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 30-90.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcLabagA": {
+   "value": 20.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "20",
+   "note": "S7 Table: interval of c_y in y+, c_y over 20-60",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 20-60.constants.cy_interval"
+   ]
+  },
+  "nSuGRcLabagB": {
+   "value": 60.0,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "60",
+   "note": "S7 Table: interval of c_y in y+, c_y over 20-60",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 20-60.constants.cy_interval"
+   ]
+  },
+  "nSuGRcValag": {
+   "value": 0.9,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     3
+    ]
+   },
+   "text": "0.900",
+   "note": "S7 Table: c_y, c_y over 20-60",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 20-60.constants.sweeps.c_y"
+   ]
+  },
+  "nSuGRcSwagA": {
+   "value": 0.8133126883364824,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.81",
+   "note": "S7 Table: c_y over 20-60, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 20-60.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcSwagB": {
+   "value": 1.2032445531772609,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.20",
+   "note": "S7 Table: c_y over 20-60, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 20-60.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcTabagA": {
+   "value": 0.08957951454909689,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.09",
+   "note": "S7 Table: c_y over 20-60, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 20-60.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcTabagB": {
+   "value": 0.2041921267306914,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.20",
+   "note": "S7 Table: c_y over 20-60, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 20-60.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcPeakagA": {
+   "value": 2.2360550756895137,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+2.2",
+   "note": "S7 Table: c_y over 20-60, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 20-60.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcPeakagB": {
+   "value": 5.833172336892756,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+5.8",
+   "note": "S7 Table: c_y over 20-60, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 20-60.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcNuagA": {
+   "value": 1.5169417461492252,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+1.5",
+   "note": "S7 Table: c_y over 20-60, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 20-60.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcNuagB": {
+   "value": 3.82294108871033,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+3.8",
+   "note": "S7 Table: c_y over 20-60, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y over 20-60.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcLabah": {
+   "value": 0.8,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "0.8",
+   "note": "S7 Table: factor on sigma_x, sigma_x x 0.8",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 0.8.constants.sigma_x_factor"
+   ]
+  },
+  "nSuGRcValah": {
+   "value": 0.66,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     3
+    ]
+   },
+   "text": "0.660",
+   "note": "S7 Table: sigma_x, sigma_x x 0.8",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 0.8.constants.sweeps.sigma_x"
+   ]
+  },
+  "nSuGRcSwahA": {
+   "value": 0.7725649601092732,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.77",
+   "note": "S7 Table: sigma_x x 0.8, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 0.8.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcSwahB": {
+   "value": 1.1695378273049528,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.17",
+   "note": "S7 Table: sigma_x x 0.8, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 0.8.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcTabahA": {
+   "value": 0.04779508455766162,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.05",
+   "note": "S7 Table: sigma_x x 0.8, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 0.8.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcTabahB": {
+   "value": 0.21072846038948972,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.21",
+   "note": "S7 Table: sigma_x x 0.8, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 0.8.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcPeakahA": {
+   "value": -0.3480327076331724,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-0.3",
+   "note": "S7 Table: sigma_x x 0.8, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 0.8.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcPeakahB": {
+   "value": 4.146619258733786,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+4.1",
+   "note": "S7 Table: sigma_x x 0.8, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 0.8.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcNuahA": {
+   "value": -2.928539929392693,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-2.9",
+   "note": "S7 Table: sigma_x x 0.8, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 0.8.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcNuahB": {
+   "value": -0.16793568802185854,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-0.2",
+   "note": "S7 Table: sigma_x x 0.8, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 0.8.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcLabai": {
+   "value": 1.2,
+   "fmt": {
+    "kind": "g",
+    "args": []
+   },
+   "text": "1.2",
+   "note": "S7 Table: factor on sigma_x, sigma_x x 1.2",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 1.2.constants.sigma_x_factor"
+   ]
+  },
+  "nSuGRcValai": {
+   "value": 0.9899999999999999,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     3
+    ]
+   },
+   "text": "0.990",
+   "note": "S7 Table: sigma_x, sigma_x x 1.2",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 1.2.constants.sweeps.sigma_x"
+   ]
+  },
+  "nSuGRcSwaiA": {
+   "value": 0.824415517681124,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.82",
+   "note": "S7 Table: sigma_x x 1.2, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 1.2.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcSwaiB": {
+   "value": 1.1971333211415667,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.20",
+   "note": "S7 Table: sigma_x x 1.2, streamwise band amplitude over DNS, short waves (lambda+ <= 1508.5), min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 1.2.wavelength_sweep.short_wave_amplitude_x"
+   ]
+  },
+  "nSuGRcTabaiA": {
+   "value": 0.06547112770395816,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.07",
+   "note": "S7 Table: sigma_x x 1.2, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 1.2.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcTabaiB": {
+   "value": 0.1991847459037291,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.20",
+   "note": "S7 Table: sigma_x x 1.2, streamwise profile error of the five cases of Table V, min and max",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 1.2.matched_cases.*.error_x"
+   ]
+  },
+  "nSuGRcPeakaiA": {
+   "value": 5.434491001619657,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+5.4",
+   "note": "S7 Table: sigma_x x 1.2, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 1.2.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcPeakaiB": {
+   "value": 9.155430239342088,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+9.2",
+   "note": "S7 Table: sigma_x x 1.2, peak <u theta> error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 1.2.uniform_heating_targets.qx_peak"
+   ]
+  },
+  "nSuGRcNuaiA": {
+   "value": -2.928539929392693,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-2.9",
+   "note": "S7 Table: sigma_x x 1.2, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 1.2.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuGRcNuaiB": {
+   "value": -0.16793568802185854,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-0.2",
+   "note": "S7 Table: sigma_x x 1.2, Nusselt error on the twelve targets, min and max (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x x 1.2.uniform_heating_targets.nusselt_error"
+   ]
+  },
+  "nSuTxRcSwMin": {
+   "value": 0.7725649601092732,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "0.77",
+   "note": "S7 text: smallest short-wave amplitude ratio over the eight variants",
+   "sources": [
+    "calibration_sensitivity.json:variants.*.wavelength_sweep.short_wave_amplitude_x.min"
+   ]
+  },
+  "nSuTxRcSwMax": {
+   "value": 1.2032445531772609,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     2
+    ]
+   },
+   "text": "1.20",
+   "note": "S7 text: largest short-wave amplitude ratio over the eight variants",
+   "sources": [
+    "calibration_sensitivity.json:variants.*.wavelength_sweep.short_wave_amplitude_x.max"
+   ]
+  },
+  "nSuTxRcVariantN": {
+   "value": 8,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "8",
+   "note": "nonbaseline calibration variants",
+   "sources": [
+    "calibration_sensitivity.json:variants"
+   ]
+  },
+  "nSuTxRcTargets": {
+   "value": 12,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "12",
+   "note": "uniformly heated targets",
+   "sources": [
+    "calibration_sensitivity.json:per_case.targets.baseline"
+   ]
+  },
+  "nSuTxRcPeakThreshold": {
+   "value": 7.000000000000001,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "7.0",
+   "note": "specified reporting threshold for the largest signed peak error (%)",
+   "sources": [
+    "src/tables/supplement_tables.py:s7_rcsens.threshold"
+   ]
+  },
+  "nSuTxRcPeakAboveN": {
+   "value": 3,
+   "fmt": {
+    "kind": "str",
+    "args": []
+   },
+   "text": "3",
+   "note": "nonbaseline variants whose largest signed peak error exceeds 0.07 before rounding",
+   "sources": [
+    "calibration_sensitivity.json:variants.*.uniform_heating_targets.qx_peak.max"
+   ]
+  },
+  "nSuTxRcNuMin": {
+   "value": -5.813853110595623,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "-5.8",
+   "note": "S7 text: smallest Nusselt error over the variants of c_y (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y*.uniform_heating_targets.nusselt_error.min"
+   ]
+  },
+  "nSuTxRcNuMax": {
+   "value": 3.82294108871033,
+   "fmt": {
+    "kind": "signed",
+    "args": [
+     1
+    ]
+   },
+   "text": "+3.8",
+   "note": "S7 text: largest Nusselt error over the variants of c_y (%)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y*.uniform_heating_targets.nusselt_error.max"
+   ]
+  },
+  "nSuTxRcNuShift": {
+   "value": 4.800597448721467,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     1
+    ]
+   },
+   "text": "4.8",
+   "note": "S7 text: largest change of one target's Nusselt error from its value with the chosen intervals, over the variants of c_y (percentage points)",
+   "sources": [
+    "calibration_sensitivity.json:variants.c_y*.uniform_heating_targets.nusselt_error.largest_change"
+   ]
+  },
+  "nSuTxRcSigmaPct": {
+   "value": 19.999999999999996,
+   "fmt": {
+    "kind": "f",
+    "args": [
+     0
+    ]
+   },
+   "text": "20",
+   "note": "S7 text: sigma_x lowered and raised by this per cent",
+   "sources": [
+    "calibration_sensitivity.json:variants.sigma_x*.constants.sigma_x_factor"
    ]
   }
  }

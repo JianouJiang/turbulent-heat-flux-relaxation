@@ -49,7 +49,15 @@ INTERNAL = ['REL-CONST', 'REL-CONV', 'REL-ONE', 'REL-LAW', 'REL', 'ALG', 'QUAD',
 INTERNAL_RE = [r'\bdev\d', r'\bref\d', r'\bsrc_k', r'_k\d', r'\bk0p\d']
 EXCEPTIONS = [r'generalized gradient-diffusion hypothesis', r'heat sink']
 INFLECT = r'(?:s|es|ed|d|ing)?'
+OLD_LABEL_RE = r'conventional\s+rate\s+profiles?'      # check 11 (DC2)
 WIDTHS = {'column': 246.0 * 72 / 72.27, 'page': 510.0 * 72 / 72.27}   # TeX points (1/72.27 in) as PDF points (1/72 in)
+
+
+def old_label(text):
+    """Check 11: occurrences of the old closure label, white space normalised and hyphenated line breaks joined."""
+    t = re.sub(r'-\s*\n\s*', '', text)
+    t = re.sub(r'\s+', ' ', t)
+    return [m.group(0) for m in re.finditer(OLD_LABEL_RE, t, flags=re.I)]
 
 
 def run(cmd):
@@ -79,7 +87,9 @@ def vocabulary(text):
 # a macro of results/numbers.json. Filled per figure; the reason is printed in the report.
 CAPTION_DESIGN_VALUES = {
     '01': {'180': 'design: Re_tau = 180 of the production runs', '2': 'design: heating wavenumber kh = 2',
-           '1': 'design: prescribed profile index m = 1', '0': 'symbol: subscript of the conventional rate r_0'},
+           '1': 'design: prescribed profile index m = 1',
+
+           '0': 'symbol: subscript of the conventional rate r_0; design: kh = 0, uniform heating (panel (a), DC20)'},
     '02': {'180': 'design: Re_tau = 180 of the production runs', '395': 'design: Re_tau = 395 of the second run',
            '1': 'design: first averaging block of the second run (blocks 1 to the stated number)',
            '5': 'design: lower edge of the band 5 <= y+ <= 60', '60': 'design: upper edge of the band 5 <= y+ <= 60',
@@ -102,9 +112,11 @@ CAPTION_DESIGN_VALUES = {
            '36': 'design: the first 36 h/u_tau of averaging of the second run'},
     '07': {'180': 'design: Re_tau = 180 of the production runs', '395': 'design: Re_tau = 395 of the second run',
            '5': 'design: lower edge of the band 5 <= y+ <= 60 (and profile index m = 5)', '60': 'design: upper edge of the band 5 <= y+ <= 60',
-           '2': 'design: heating wavenumber kh = 2'},
+           '2': 'design: heating wavenumber kh = 2',
+           '1': 'unit: exponent of m s^-1 in the friction velocity of the mm axis'},
     '08': {'95': 'definition: 95% DNS phase half-width', '180': 'design: Re_tau = 180 of the production runs',
-           '2': 'design: heating wavenumber kh = 2'},
+           '2': 'design: heating wavenumber kh = 2',
+           '0': 'symbol: subscript of r_0 in the closure label "the rate profiles r_0(y)"'},
     '09': {'2': 'design: heating wavenumber kh = 2', '4': 'design: heating wavenumber kh = 4'},
     '10': {'180': 'design: Re_tau = 180 of the calibration runs', '5000': 'database label: highest Re_tau of the targets',
            '0.3': 'published constant C_theta = 0.3 of gradient diffusion', '0.85': 'published constant Pr_t = 0.85',
@@ -146,7 +158,7 @@ def first_sentence(tex):
     return m.group(1) if m else t[:200]
 
 
-def check_figure(pdf, numbers, capdir=None):
+def check_figure(pdf, numbers, capdir=None, captions_final=False):
     name = pdf.stem
     num = re.match(r'fig(\d\d)', name).group(1)
     side = json.loads((FIGDIR / f'{name}.checks.json').read_text()) if (FIGDIR / f'{name}.checks.json').exists() else None
@@ -160,6 +172,7 @@ def check_figure(pdf, numbers, capdir=None):
     fonts_embedded = all(' yes ' in f'{l} ' for l in fonts) if fonts else True
     text = run(['pdftotext', '-raw', str(pdf), '-'])
     hits, internal = vocabulary(text)
+    pdf_old = old_label(text)
     cap_path = capdir / f'fig{num}.tex' if capdir is not None else None
     cap = cap_path.read_text() if cap_path is not None and cap_path.exists() else ''
     cap_text, used, missing = expand(cap, numbers)
@@ -175,7 +188,8 @@ def check_figure(pdf, numbers, capdir=None):
              text_at_caption_size=bool(side and side['text']['all_at_caption_size']),
              text_sizes_pt=(side or {}).get('text', {}).get('sizes_pt'),
              text_outside_canvas=(side or {}).get('text', {}).get('outside_canvas'),
-             pdf_searched_words=hits, pdf_internal_labels=internal,
+             pdf_searched_words=hits, pdf_internal_labels=internal, pdf_old_closure_label=pdf_old,
+             caption_old_closure_label=old_label(cap_text) if cap else [], captions_final=captions_final,
              caption=cap_path.name if cap else None, caption_words=cap_words,
              caption_under_150=bool(cap) and cap_words < 150, caption_macros=used, caption_macros_missing=missing,
              caption_searched_words=cap_hits, caption_internal_labels=cap_internal,
@@ -212,6 +226,10 @@ def check_figure(pdf, numbers, capdir=None):
         fails.append(f'words not used for these quantities {sorted(set(hits + cap_hits))}')
     if internal or cap_internal:
         fails.append(f'internal labels {sorted(set(internal + cap_internal))}')
+    if pdf_old:
+        fails.append(f'old closure label in the figure file {pdf_old}')
+    if captions_final and r['caption_old_closure_label']:
+        fails.append(f"old closure label in the caption {r['caption_old_closure_label']}")
     if missing:
         fails.append(f'undefined macros {missing}')
     if typed_unlisted:
@@ -232,11 +250,12 @@ def main():
     ap.add_argument('--out', default=None, help='folder of figure_checks.{json,md} (default: the figure folder)')
     ap.add_argument('--captions', default=os.environ.get('HEATFLUX_CAPTIONS'),
                     help='folder of the captions figNN.tex (optional; the captions are not part of the repository)')
+    ap.add_argument('--captions-final', action='store_true', help='check closure terminology in the supplied captions')
     args = ap.parse_args()
     capdir = Path(args.captions) if args.captions else None
     numbers = json.loads(NUMBERS.read_text())['entries'] if NUMBERS.exists() else {}
     pdfs = sorted(p for p in FIGDIR.glob('fig[0-9][0-9]_*.pdf'))
-    rows = [check_figure(p, numbers, capdir) for p in pdfs]
+    rows = [check_figure(p, numbers, capdir, args.captions_final) for p in pdfs]
     found = {re.match(r'fig(\d\d)', p.stem).group(1) for p in pdfs}
     missing_figs = [f'{i:02d}' for i in range(1, 11) if f'{i:02d}' not in found]
     out = Path(args.out) if args.out else FIGDIR; out.mkdir(parents=True, exist_ok=True)
@@ -255,6 +274,10 @@ def main():
                  f"{'; '.join(r['pending_panels']) or 'none'} | {'PASS' if r['pass'] else 'FAIL: ' + '; '.join(r['fails'])} |")
     if missing_figs:
         L += ['', f'Figures not produced: {", ".join(missing_figs)}.']
+    L += ['', '## Old closure label "conventional rate profiles"', '',
+          f"Captions {'fail' if args.captions_final else 'are checked when supplied'}.", '']
+    for r in rows:
+        L.append(f"- **{r['figure']}**: figure file {len(r['pdf_old_closure_label'])}, caption {len(r['caption_old_closure_label'])}")
     L += ['', '## Numerals typed in the captions (design values and counts; every measured number is a macro)', '']
     for r in rows:
         listed = '; '.join(f"{t['numeral']} ({t['reason'] or 'NOT LISTED'})" for t in r['caption_typed_numerals']) or 'none'

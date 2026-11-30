@@ -1,0 +1,21 @@
+Numerical methods and acknowledgements
+
+The GPU solver written in Python for this study implements the numerical design of DIABLO.
+See J. R. Taylor (2008), Numerical simulations of the stratified oceanic bottom boundary layer,
+University of California, San Diego, chapter VI. The public DIABLO source gives the channel
+discretization, time step and projection.
+
+https://escholarship.org/uc/item/5s30n2ts
+https://github.com/johnryantaylor/DIABLO
+
+The transport equations in the closure code follow the structure of the differential turbulent
+heat-flux model in EDF's code_saturne. They include production and modelled removal for each
+flux component. The divergence of the modelled heat flux enters the mean-temperature equation.
+See F. Archambeau, N. Méchitoua and M. Sakiz (2004), International Journal on Finite Volumes 1(1),
+and the differential heat-flux implementation in code_saturne.
+
+https://hal.science/hal-01115371
+https://github.com/code-saturne/code_saturne/blob/c6818209afac/src/turb/cs_turbulence_rit.cpp
+
+The Python implementation in this repository is distributed under the MIT licence in LICENSE.
+Source references for the third-party DNS statistics are given in data/README.md.

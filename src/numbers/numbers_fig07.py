@@ -1,4 +1,4 @@
-"""Numbers of Fig. 7 (closure classes) and its caption, from results/quadratic_form.json (src/quadratic_form.py),
+"""Numbers of Fig. 10 (closure classes) and its caption, from results/quadratic_form.json (src/quadratic_form.py),
 results/prediction_scores_<run>.json (src/prediction_scores.py), results/closure_classes.json (src/closure_classes.py)
 and results/quadratic_form_closure_classes.json. 'Short waves' means the sampled wavelengths 191 <= lambda+ <= 1508 of
 both long runs (long_waves at Re_tau = 180; re_tau_395 at Re_tau = 395, blocks 1-32, 72 h/u_tau).
@@ -118,7 +118,7 @@ ENTRIES = [
     dict(name='nCcVarAlgProfMin', file=CLASSES, key=lambda d: classes_profiles(d, 'ALG', 'variance_production_ratio')[0], fmt='{:.1f}', note='without advection, eight profiles, min of medians'),
     dict(name='nCcVarAlgProfMax', file=CLASSES, key=lambda d: classes_profiles(d, 'ALG', 'variance_production_ratio')[1], fmt='{:.1f}', note='max'),
     dict(name='nCcVarAlgNineMin', file=CLASSES, key=lambda d: classes_range(d, 'ALG', 'variance_production_ratio')[0], fmt='{:.1f}',
-         note='without advection, the nine cases Fig. 7(d) plots (eight profiles and the heated wall), min of medians'),
+         note='without advection, the nine cases Fig. 10(d) plots (eight profiles and the heated wall), min of medians'),
     dict(name='nCcVarAlgNineMax', file=CLASSES, key=lambda d: classes_range(d, 'ALG', 'variance_production_ratio')[1], fmt='{:.1f}', note='max'),
     dict(name='nCcQuadMOneKFourAmp', file=QUADRATIC, key='runs/re_tau_395/cases/dev1_k4/amp_x', fmt='{:.2f}', note='quadratic form, m = 1, kh = 4, Re_tau = 395: band amplitude ratio'),
     dict(name='nCcQuadMOneKFourPhase', file=QUADRATIC, key='runs/re_tau_395/cases/dev1_k4/phase_x', fmt='{:.1f}', note='its phase lead, degrees'),

@@ -1,0 +1,173 @@
+{
+ "date": "2026-11-29",
+ "all_passed": true,
+ "export_comparison": {
+  "dns_channel_response.py -> src/solver/channel_response.py": {
+   "identical_without_docstrings": true,
+   "definitions_differing": [],
+   "only_in_production": [],
+   "only_in_export": [],
+   "export_sha256": "17ef205dba9d17538e2eb4dbc52723e7276d52c894d58257b6c92caba4dd69b5"
+  },
+  "dns_channel_multiscalar.py -> src/solver/channel_dns.py": {
+   "identical_without_docstrings": false,
+   "definitions_differing": [
+    "MultiScalarChannelDNS",
+    "_stencils"
+   ],
+   "only_in_production": [
+    "build_specs"
+   ],
+   "only_in_export": [
+    "conventional_heating"
+   ],
+   "export_sha256": "aa87bf92c9dfbd244c56e5bbe7a4b23070ab642cda762bdb3fb8565f886dda69"
+  },
+  "controlled_scalar_v7.py -> src/solver/controlled_scalar.py": {
+   "identical_without_docstrings": false,
+   "definitions_differing": [],
+   "only_in_production": [
+    "ControlledScalarDNSV7"
+   ],
+   "only_in_export": [
+    "ControlledScalarDNS"
+   ],
+   "export_sha256": "ec8a7ace542c3c7f22dede043b29610284507bc60a5b60ea49b5714e303a89e9"
+  },
+  "pressure_split.py -> src/solver/pressure_split.py": {
+   "identical_without_docstrings": true,
+   "definitions_differing": [],
+   "only_in_production": [],
+   "only_in_export": [],
+   "export_sha256": "931fe2ffd15197351d910a97dbfd9f1c5acea1a6b13807cc51cf31007be5c10b"
+  }
+ },
+ "gpu": {
+  "gpu": "name, driver_version, memory.total [MiB]\nNVIDIA A100-SXM4-80GB, 595.91.07, 81920 MiB",
+  "env": "torch 2.5.1+cu124 cuda 12.4 numpy 2.2.6",
+  "all_ran_production": true,
+  "rows": [
+   {
+    "suite": "multiscalar",
+    "target": "production",
+    "passed": 10,
+    "total": 10,
+    "record": "gpu_a100/multiscalar_cuda.json"
+   },
+   {
+    "suite": "controlled_step_double",
+    "target": "production",
+    "passed": 3,
+    "total": 3,
+    "record": "gpu_a100/controlled_step_cuda_double.json"
+   },
+   {
+    "suite": "controlled_step_single",
+    "target": "production",
+    "passed": 3,
+    "total": 3,
+    "record": "gpu_a100/controlled_step_cuda_single.json"
+   }
+  ]
+ },
+ "cpu": [
+  {
+   "suite": "dns_channel_response",
+   "target": "production",
+   "passed": 12,
+   "total": 12,
+   "record": "cpu_production/dns_channel_response.json",
+   "modules_ok": true
+  },
+  {
+   "suite": "multiscalar",
+   "target": "production",
+   "passed": 10,
+   "total": 10,
+   "record": "cpu_production/multiscalar.json",
+   "modules_ok": true
+  },
+  {
+   "suite": "pressure_split",
+   "target": "production",
+   "passed": 15,
+   "total": 15,
+   "record": "cpu_production/pressure_split.json",
+   "modules_ok": true
+  },
+  {
+   "suite": "controlled_step_double",
+   "target": "production",
+   "passed": 3,
+   "total": 3,
+   "record": "cpu_production/controlled_step_double.json",
+   "modules_ok": true
+  },
+  {
+   "suite": "controlled_step_single",
+   "target": "production",
+   "passed": 3,
+   "total": 3,
+   "record": "cpu_production/controlled_step_single.json",
+   "modules_ok": true
+  },
+  {
+   "suite": "dns_channel_response",
+   "target": "export",
+   "passed": 12,
+   "total": 12,
+   "record": "cpu_export/dns_channel_response.json",
+   "modules_ok": true
+  },
+  {
+   "suite": "multiscalar",
+   "target": "export",
+   "passed": 10,
+   "total": 10,
+   "record": "cpu_export/multiscalar.json",
+   "modules_ok": true,
+   "rerun": {
+    "note": "Rerun after fixing a test import. The first attempt exited before measuring any checks."
+   }
+  },
+  {
+   "suite": "pressure_split",
+   "target": "export",
+   "passed": 15,
+   "total": 15,
+   "record": "cpu_export/pressure_split.json",
+   "modules_ok": true
+  },
+  {
+   "suite": "controlled_step_double",
+   "target": "export",
+   "passed": 3,
+   "total": 3,
+   "record": "cpu_export/controlled_step_double.json",
+   "modules_ok": true,
+   "rerun": {
+    "note": "Rerun after fixing a test import. The first attempt exited before measuring any checks."
+   }
+  },
+  {
+   "suite": "controlled_step_single",
+   "target": "export",
+   "passed": 3,
+   "total": 3,
+   "record": "cpu_export/controlled_step_single.json",
+   "modules_ok": true,
+   "rerun": {
+    "note": "Rerun after fixing a test import. The first attempt exited before measuring any checks."
+   }
+  }
+ ],
+ "production_source_sha256": {
+  "run_rev6_campaign.py": "a55e176b6ba46fc9a4f361cb5c30cfec68d0ad517662865201213089fcb7d6d3",
+  "source_observer.py": "8c57036228d9a7788da26ba6d3445485e346afd74a51085816907d23b3cfeef1",
+  "dns_source_observer.py": "d996d35c11c641c0a463e6137c7b898f004b0c6101394a9727216c72986ef1e1",
+  "controlled_scalar_v7.py": "7a3872acc6dfb0b358be7a241a793b1c7dc9edf5b0b053d6ba51e627421e1aa3",
+  "dns_channel_multiscalar.py": "446f738a45174649c3c516748bf5b3edf118cded6af19a375b28aac8da8f1e33",
+  "dns_channel_response.py": "db0c28db634dcd1f5debd988ceed65fcd19ec205e6939c8f0797a4c4bb461079",
+  "pressure_split.py": "0aede3fdad9117686fb4aef60f3862b86dc72f96c5f574ed9101a6a726bfa4b8"
+ }
+}

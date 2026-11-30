@@ -27,6 +27,11 @@ error of the streamwise-constant temperature-variance production -1/2 Re[q_j con
 Cases: nine pairs at kh = 2 (R2-R6; REL-ONE calibrated on R1), the wavenumber sweep and the heated wall at twelve
 wavenumbers. Outputs: results/closure_classes.{json,md}.
 """
+EXTENDED_NOTE = """
+REL-CONST uses c_x = 2.256 and c_y = 0.968 from the six uniform-heating realizations and
+sigma_x = 0.825 and sigma_y = 0.755 from R1. The augmented results include this class in each comparison.
+"""
+
 import sys
 from pathlib import Path
 
@@ -37,6 +42,8 @@ import channel_moments as C  # noqa: E402
 from removal_relaxation import partner  # noqa: E402
 
 CLOSURES = ('REL', 'REL-ONE', 'REL-LAW', 'ALG', 'GGDH', 'GGDH-PUB', 'EDD', 'EDD-PRT')
+EXTENDED_CLASSES = CLOSURES + ('REL-CONST',)
+EXTENDED_OUT = C.OUT
 BUDGET = ('REL', '+RATE', '+RATE-RE', '+TRANSPORT', '+QY', '+ALL')
 LAW = 2.3
 
@@ -120,6 +127,9 @@ def predict(run, f, fu, closure, cal_pair, cal_one, eps):
         return rel_solve(run, f, cal_one, rate=(law, cal_one.rate[1]))
     if closure == 'ALG':
         return rel_solve(run, f, cal_pair, advection=False)
+    if closure == 'REL-CONST':
+        from predictions import ConstantCalibration      # imported here: rev6_b_predictions imports this module
+        return rel_solve(run, f, ConstantCalibration(cal_pair, R, eps))
     if closure in ('GGDH', 'GGDH-PUB'):
         Cc = cal_pair.C if closure == 'GGDH' else 0.3 * 0.5 * np.trace(R, axis1=0, axis2=1) / eps
         return (-Cc * (R[0, 0] * 1j * k * T + R[0, 1] * Tp), -Cc * (R[0, 1] * 1j * k * T + R[1, 1] * Tp))
@@ -160,13 +170,13 @@ def score(run, f, qx, qy, w):
     return out
 
 
-def evaluate(run, cases, names, cal_one, per):
+def evaluate(run, cases, names, cal_one, per, closures=CLOSURES):
     w = run.band()
     for name in names:
         f, fu = cases[name], cases[partner(name)]
         eps, _ = C.epsilon_of(run, f)
         cal = Calibration(run, fu)
-        for closure in CLOSURES:
+        for closure in closures:
             qx, qy = predict(run, f, fu, closure, cal, cal_one, eps)
             per.setdefault((name, closure), []).append(score(run, f, qx, qy, w))
         for variant in BUDGET[1:]:
@@ -175,24 +185,51 @@ def evaluate(run, cases, names, cal_one, per):
         per.setdefault((name, 'sigma'), []).append(dict(sigma_x=cal.sigma[0], sigma_y=cal.sigma[1]))
 
 
-def main():
+def main(legacy_out):
+    Path(legacy_out).mkdir(parents=True, exist_ok=True)
     r1 = C.realization(C.REALIZATIONS[0])
     cal_one = Calibration(r1, r1.cases(keys=['F1_A'])['F1_A'])
     per = {}
-    for number in C.REALIZATIONS[1:]:
+    eps_sources = {}
+    for number, seed in zip(C.REALIZATIONS[1:], C.SEEDS[1:]):
         run = C.realization(number)
-        evaluate(run, run.cases(), C.MODULATED, cal_one, per)
-    kh2 = {f'{n}|{c}': {k: C.summarize([r[k] for r in lst]) for k in lst[0]} for (n, c), lst in per.items()}
-    other = {}
+        evaluate(run, run.cases(), C.MODULATED, cal_one, per, closures=EXTENDED_CLASSES)
+        eps_sources[f'seed {seed}'] = C.epsilon_of(run, run.cases(keys=['F1_A'])['F1_A'])[1]
+    kh2_all = {f'{n}|{c}': {k: C.summarize([r[k] for r in lst]) for k in lst[0]} for (n, c), lst in per.items()}
+    other_all = {}
     for directory in ('wavenumber_sweep', 'wall_twelve_wavenumbers'):
         run = C.Run(C.DATA / directory); cases = run.cases()
         p = {}
         names = [n for n, f in cases.items() if f['k']]
-        evaluate(run, cases, names, cal_one, p)
+        evaluate(run, cases, names, cal_one, p, closures=EXTENDED_CLASSES)
+        eps_sources[directory] = C.epsilon_of(run, cases['F1_A'])[1]
         for (n, c), lst in p.items():
-            other[f'{directory}:{n}|{c}'] = dict(kh=cases[n]['k'], **lst[0])
-    C.dump(C.OUT / 'closure_classes.json', dict(definition=__doc__, kh2=kh2, other_wavenumbers=other,
-                                                   one_case_calibration=dict(sigma=cal_one.sigma)))
+            other_all[f'{directory}:{n}|{c}'] = dict(kh=cases[n]['k'], **lst[0])
+    legacy = lambda d: {k: v for k, v in d.items() if not k.endswith('|REL-CONST')}     # order of the legacy keys kept
+    kh2, other = legacy(kh2_all), legacy(other_all)
+    if legacy_out is not None:
+        C.dump(Path(legacy_out) / 'closure_classes.json', dict(definition=__doc__, kh2=kh2, other_wavenumbers=other,
+                                                                  one_case_calibration=dict(sigma=cal_one.sigma)))
+    from predictions import CONST
+    C.dump(EXTENDED_OUT / 'closure_classes_extended.json', dict(
+        definition=__doc__ + EXTENDED_NOTE, kh2=kh2_all, other_wavenumbers=other_all, one_case_calibration=dict(sigma=cal_one.sigma),
+        two_constant_class=dict(
+            key='REL-CONST', constants=dict(c_x=CONST['cx'], c_y=CONST['cy'], sigma_x=CONST['sigma'][0], sigma_y=CONST['sigma'][1]),
+            calibration_sample=dict(
+                rate_constants='c_x, c_y: uniform-heat-flux scalar (F1_A) of the present DNS at Re_tau = 180, mean of the six '
+                               'realizations R1-R6, lower wall, dissipation rate of Lee & Moser (2015) at Re_tau = 180 '
+                               '(results/closure_constants_recipe.json), rounded to three decimals as in the sweeps',
+                transport_coefficients='sigma_x, sigma_y: uniform-heat-flux scalar (F1_A) of realization R1 alone '
+                                       '(results/closure_constants_recipe.json), rounded to three decimals as in the sweeps',
+                exposure='R2-R6, whose modulated cases are scored at kh = 2, also contribute their uniform-heat-flux scalar to '
+                         'the mean from which c_x and c_y are formed; R1, which supplies sigma_x and sigma_y, is not scored'),
+            velocity_statistics='U and R_ij of the test case; S and nu_t from the uniform member of the same pair in the test '
+                                'realization (Calibration(run, uniform member).S, .nu_t), as the sweeps take them from the '
+                                'uniform-heat-flux scalar of the same run',
+            dissipation_rate=eps_sources,
+            score_sample='kh2: the nine modulated cases (eight prescribed profiles, heated wall) of R2-R6, medians over the '
+                         'five realizations; other_wavenumbers: every modulated case of the wavenumber sweep and of the dense '
+                         'wall set')))
 
     m = lambda n, c, k: kh2[f'{n}|{c}'][k]['median']
     L = ['# Closure classes calibrated on uniform heating, tested under streamwise-periodic heating', '',
@@ -226,9 +263,26 @@ def main():
     for n in names:
         L.append(f"| {n} | {other[f'{n}|REL']['kh']} | " + ' | '.join(f"{other[f'{n}|{v}']['error_x']:.2f} / {other[f'{n}|{v}']['error_y']:.2f}" for v in BUDGET) + ' |')
     text = '\n'.join(L) + '\n'
-    (C.OUT / 'closure_classes.md').write_text(text)
+    if legacy_out is not None:
+        (Path(legacy_out) / 'closure_classes.md').write_text(text)
     print(text)
+    m7 = lambda n, c, k: kh2_all[f'{n}|{c}'][k]['median']
+    L7 = ['# Closure classes at kh = 2 including relaxation with two rate constants (REL-CONST)', '',
+          'kh = 2, medians over R2-R6, band 5 <= y+ <= 60. Legacy classes as in results/closure_classes.md '
+          '(unchanged; src/closure_regression.py). Each cell: relative error (amplitude ratio).', '']
+    for c, title in (('x', 'Streamwise flux'), ('y', 'Wall-normal flux')):
+        L7 += [f'## {title}', '', '| case | ' + ' | '.join(EXTENDED_CLASSES) + ' |', '|---|' + '---|' * len(EXTENDED_CLASSES)]
+        for n in C.MODULATED:
+            L7.append(f'| {n} | ' + ' | '.join(f"{m7(n, cl, 'error_' + c):.3f} ({m7(n, cl, 'amplitude_' + c):.2f})" for cl in EXTENDED_CLASSES) + ' |')
+        L7.append('')
+    L7 += ['## Temperature-variance production: band integral over DNS', '', '| case | ' + ' | '.join(EXTENDED_CLASSES) + ' |',
+           '|---|' + '---|' * len(EXTENDED_CLASSES)]
+    for n in C.MODULATED:
+        L7.append(f'| {n} | ' + ' | '.join(f"{m7(n, cl, 'variance_production_ratio'):.2f}" for cl in EXTENDED_CLASSES) + ' |')
+    (EXTENDED_OUT / 'closure_classes_extended.md').write_text('\n'.join(L7) + '\n')
 
 
 if __name__ == '__main__':
-    main()
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument('--legacy-out', default=C.OUT, type=Path, help='directory for the baseline tables')
+    main(ap.parse_args().legacy_out)

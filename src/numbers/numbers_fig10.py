@@ -1,4 +1,4 @@
-"""Numbers printed with Figure 10 (uniformly heated channels to Re_tau = 5000 predicted from the velocity statistics
+"""Numbers printed with Figure 7 (uniformly heated channels to Re_tau = 5000 predicted from the velocity statistics
 of each target), from results/rate_laws_and_prediction.json (prediction.table, calibration present180) and
 results/prediction_baselines.json.
 

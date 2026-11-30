@@ -11,7 +11,7 @@ minus DNS in phase (positive: the model leads), paired at each wavelength agains
     its own run; two of 108 are not larger (src/numbers/numbers_fig08.py, nWhShortUnresolved).
 (c, d) Coupled closures (mean-temperature equation solved with the closure) against the DNS, amplitude ratio and phase
     difference, with the solution without turbulent flux for reference; the tolerance recorded beforehand (5%, 3 deg)
-    belongs to the relaxation closure with the conventional rate profiles only; the band around zero in (d) is the
+    belongs to the relaxation closure with the rate profiles r0(y) only; the band around zero in (d) is the
     DNS phase half-width of the production run.
 (e) Relative profile error of the interior streamwise flux (5 <= y+ <= 60) of the same coupled solutions.
 (f) A Gaussian strip of wall temperature built from the twelve harmonics (Re_tau = 180): wall heat flux of the DNS and
@@ -137,7 +137,7 @@ def main():
     S.panel_label(axf, 'f')
     handles = h1 + [Line2D([], [], ls='none', marker=S.CLOSURES[m][2], mec=S.CLOSURES[m][1], mfc=S.CLOSURES[m][1], ms=4, mew=0.8, label=S.CLOSURES[m][0])
                     for m in ('REL-CONST', 'REL-CONV', 'REL', 'ALG', 'EDD-PRT', 'EDD')]
-    handles += [Line2D([], [], color=S.CLOSURES['REL-CONV'][1], ls='--', lw=0.7, label='(c, d) tolerance recorded beforehand,\nconventional rate profiles only'),
+    handles += [Line2D([], [], color=S.CLOSURES['REL-CONV'][1], ls='--', lw=0.7, label='(c, d) tolerance recorded beforehand,\n' r'rate profiles $r_0(y)$ only'),
                 Line2D([], [], ls='none', marker='o', mec=S.INK2, mfc=S.INK2, ms=4, label=r'(c$-$e) $Re_\tau=180$, filled'),
                 Line2D([], [], ls='none', marker='o', mec=S.INK2, mfc='white', ms=4, label=r'(c$-$e) $Re_\tau=395$, open')]
     fig.legend(handles=handles, loc='outside upper center', ncol=3, handletextpad=0.3, columnspacing=1.0)

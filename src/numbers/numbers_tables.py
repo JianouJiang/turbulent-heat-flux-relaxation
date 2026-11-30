@@ -1,4 +1,4 @@
-"""Registry of the numbers printed in Tables I-IV of the paper.
+"""Registry of the numbers generated for Tables I, II, III and V of the paper.
 
 Every numeral of the four table fragments output/tables/tab1_simulations.tex, tab2_databases.tex,
 tab3_response.tex and tab4_closures.tex is a macro \\nTbOne..., \\nTbTwo..., \\nTbThree... or \\nTbFour... of

@@ -1,0 +1,45 @@
+{
+ "passed": 3,
+ "total": 3,
+ "all_passed": true,
+ "device": "cuda",
+ "precision": "single",
+ "steps": 20,
+ "torch": "2.5.1+cu124",
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "checks": [
+  {
+   "check": "S1_production_step_equals_base_step",
+   "passed": true,
+   "value": 0.0,
+   "limit": 1e-06,
+   "note": "20 steps, 7 fields: {\"u\": \"0.0e+00\", \"v\": \"0.0e+00\", \"w\": \"0.0e+00\", \"phi_P\": \"0.0e+00\", \"phi_Q\": \"0.0e+00\", \"phi_W\": \"0.0e+00\", \"phi_R\": \"0.0e+00\"}"
+  },
+  {
+   "check": "S2_control_holds_prescribed_mean",
+   "passed": true,
+   "value": {
+    "mean_error": 0.0,
+    "records": 60
+   },
+   "limit": {
+    "mean_error": 1e-05,
+    "records": 60
+   },
+   "note": "plane mean of the controlled scalar after every step, relative to the profile's largest value"
+  },
+  {
+   "check": "S3_control_acts_on_its_own_scalar_only",
+   "passed": true,
+   "value": {
+    "others": 0.0,
+    "controlled_scalar_changed_by": 1.0188193241766579
+   },
+   "limit": {
+    "others": 1e-06,
+    "controlled_scalar_changed_by": "> 1e-3"
+   },
+   "note": "{\"u\": \"0.0e+00\", \"v\": \"0.0e+00\", \"w\": \"0.0e+00\", \"phi_P\": \"0.0e+00\", \"phi_W\": \"0.0e+00\", \"phi_R\": \"0.0e+00\"}"
+  }
+ ]
+}

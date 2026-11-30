@@ -13,7 +13,7 @@ rounded to the nearest printed digit; a bound printed after 'at most' would be r
   slow      Sec. IV A and Fig. 4: the heights below the band at which the slow pressure of all eight profiles supplies
             streamwise flux in all six realizations, and the height from which it removes flux at every retained
             height of the band
-  fig7      Sec. V A: the wavenumber sweep of R6 at kh = 4, outside the two runs of Fig. 7(a): quadratic form and
+  fig7      Sec. V A: the wavenumber sweep of R6 at kh = 4, outside the two runs of Fig. 10(a): quadratic form and
             two-constant closure, streamwise band amplitude over the DNS
   ranking   Sec. V A: the rows of the recorded ranking statement the closure with the conventional rate profiles
             loses, the closure with two rate constants having the smallest of the five errors there
@@ -136,13 +136,13 @@ ENTRIES = [
          note='height from which the slow pressure of all eight profiles removes streamwise flux (within +-90 deg in all six realizations) at every retained height up to the top of the band; the heated wall removes at every retained height'),
     dict(name='nLdSlowRemovePhase', file=SIGN_CHECKS, key='slow_supply/remove_phase_range_at_that_height_deg', fmt='{:.1f}',
          note='phase of the slow pressure from -q_x at that height, eight profiles and six realizations (deg, record)'),
-    # ---------------------------------------------------------------- V A: the R6 sweep outside the sample of Fig. 7(a)
+    # ---------------------------------------------------------------- V A: the R6 sweep outside the sample of Fig. 10(a)
     dict(name='nLdRSixQuad', file=SIGN_CHECKS, key=lambda d: (r6_kh4('quad', 'min')(d), r6_kh4('quad', 'max')(d)), fmt='{:.1f}',
          note='R6 wavenumber sweep, kh = 4 (lambda+ = 283), m = 6 and m = 1: quadratic form fitted to the sweep\'s uniform-heat-flux scalar, streamwise band amplitude over the DNS (range)'),
     dict(name='nLdRSixConst', file=SIGN_CHECKS, key=lambda d: (r6_kh4('rel_const', 'min')(d), r6_kh4('rel_const', 'max')(d)), fmt='{:.2f}',
          note='same cases: the two-constant closure, given the DNS mean temperature, streamwise band amplitude over the DNS (range)'),
     dict(name='nLdFigSevenN', file=SIGN_CHECKS, key='fig7_selection/selection/n', fmt='{:d}',
-         note='cases of the two runs of Fig. 7(a) with lambda+ <= 1508.5, joined by run and scalar between the quadratic form and the two-constant closure (record)'),
+         note='cases of the two runs of Fig. 10(a) with lambda+ <= 1508.5, joined by run and scalar between the quadratic form and the two-constant closure (record)'),
     # ---------------------------------------------------------------- V A: the five-closure ranking
     dict(name='nLdRankConstLow', file=SIGN_CHECKS, key=winners('long_waves'), fmt='{:d}',
          note='Re_tau = 180: losing rows of REL-CONV on which REL-CONST has the smallest of the five errors (REL-CONST is closer than REL-CONV on every losing row; the other, the source wall-normal error at kh = 1, goes to EDD-PRT)'),

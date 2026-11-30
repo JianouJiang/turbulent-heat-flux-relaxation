@@ -1,5 +1,5 @@
 numpy
 scipy
 matplotlib
-# PyTorch is needed only by src/solver (the simulations), not by the analyses, the closure or the example.
+# PyTorch is needed only by src/solver and tests/solver, not by the analyses, the closure or the example.
 # Install the build that matches your device separately; see REPRODUCING.md.

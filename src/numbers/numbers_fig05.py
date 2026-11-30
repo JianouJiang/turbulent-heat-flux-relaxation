@@ -113,6 +113,16 @@ ENTRIES = [
     dict(name='nReSplitShearTotal', file=LAG_TWO_TERM, key='kh2/dev1/shear_against_total_production/median', fmt='{:.1f}', note='shear production relative to total production (deg)'),
     dict(name='nReSplitTransportShearW', file=LAG_TWO_TERM, key='kh2/dev1/transport_part_shear_weight/median', fmt='{:.1f}', note='total production relative to the drive, shear weight (deg)'),
     dict(name='nReSplitFactorShearW', file=LAG_TWO_TERM, key='kh2/dev1/factor_shear_weight/median', fmt='{:.1f}', note='drive relative to the flux, shear weight (deg)'),
+
+    # drive-to-flux term is cancelled by the two negative terms, and the drive-to-flux term over the nine cases of Fig. 5(b)
+    dict(name='nReSplitWallShear', file=LAG_TWO_TERM, key='kh2/wall_dev/lag_behind_shear_production/median', fmt='{:.1f}', note='heated wall, kh = 2: lag behind shear production, weight w|q_x||p_S| (deg)'),
+    dict(name='nReSplitWallShearTotal', file=LAG_TWO_TERM, key='kh2/wall_dev/shear_against_total_production/median', fmt='{:.1f}', note='heated wall: shear production relative to total production, same weight (deg)'),
+    dict(name='nReSplitWallTransportShearW', file=LAG_TWO_TERM, key='kh2/wall_dev/transport_part_shear_weight/median', fmt='{:.1f}', note='heated wall: total production relative to the drive, shear weight (deg)'),
+    dict(name='nReSplitWallFactorShearW', file=LAG_TWO_TERM, key='kh2/wall_dev/factor_shear_weight/median', fmt='{:.1f}', note='heated wall: drive relative to the flux, shear weight (deg)'),
+    dict(name='nReSplitFactorShearWMin', file=LAG_TWO_TERM, key=lambda d: min(d['kh2'][c]['factor_shear_weight']['min'] for c in [f'dev{m}' for m in range(1, 9)] + ['wall_dev']), fmt=lambda v: f'{math.floor(v):d}',
+         note='drive relative to the flux, shear weight: smallest over the nine cases of Fig. 5(b) and R1-R6 (deg, rounded down: the lower end of a range all values lie in)'),
+    dict(name='nReSplitFactorShearWMax', file=LAG_TWO_TERM, key=lambda d: max(d['kh2'][c]['factor_shear_weight']['max'] for c in [f'dev{m}' for m in range(1, 9)] + ['wall_dev']), fmt=lambda v: f'{math.ceil(v):d}',
+         note='same, largest over the nine cases and R1-R6 (deg, rounded up)'),
     dict(name='nReSplitTotal', file=LAG_TWO_TERM, key='kh2/dev1/lag_behind_production_x/median', fmt='{:.1f}', note='m = 1, kh = 2: lag behind total production (deg)'),
     dict(name='nReSplitTransport', file=LAG_TWO_TERM, key='kh2/dev1/transport_part_x/median', fmt='{:.1f}', note='total production relative to the drive, drive weight (deg)'),
     dict(name='nReSplitFactor', file=LAG_TWO_TERM, key='kh2/dev1/factor_x/median', fmt='{:.1f}', note='drive relative to the flux, drive weight (deg)'),

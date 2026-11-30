@@ -1,0 +1,1306 @@
+{
+ "definition": "Summarize the dated solver verification measurements on the CPU and NVIDIA A100, and evaluate the closure with measured DNS terms. Each row is a recorded execution. Tests on the exported solver can be rerun with tests/solver/.",
+ "summary_file": {
+  "file": "data/verification/SUMMARY.json",
+  "sha256": "e671265e4ca958a8d6dedec80ea4888f65e322f0dad0dd27f67868094f215f9e"
+ },
+ "date": "2026-11-29",
+ "all_passed": true,
+ "production_sources_matched_runs": {
+  "long_waves": {
+   "run_rev6_campaign.py": true,
+   "source_observer.py": true,
+   "dns_source_observer.py": true,
+   "controlled_scalar_v7.py": true,
+   "dns_channel_multiscalar.py": true,
+   "dns_channel_response.py": true,
+   "pressure_split.py": true
+  },
+  "re_tau_395": {
+   "run_rev6_campaign.py": true,
+   "source_observer.py": true,
+   "dns_source_observer.py": true,
+   "controlled_scalar_v7.py": true,
+   "dns_channel_multiscalar.py": true,
+   "dns_channel_response.py": true,
+   "pressure_split.py": true
+  },
+  "wall_twelve_wavenumbers_fine_grid": {
+   "run_rev6_campaign.py": true,
+   "source_observer.py": true,
+   "dns_source_observer.py": true,
+   "controlled_scalar_v7.py": true,
+   "dns_channel_multiscalar.py": true,
+   "dns_channel_response.py": true,
+   "pressure_split.py": true
+  },
+  "small_box": {
+   "run_rev6_campaign.py": true,
+   "source_observer.py": true,
+   "dns_source_observer.py": true,
+   "controlled_scalar_v7.py": true,
+   "dns_channel_multiscalar.py": true,
+   "dns_channel_response.py": true,
+   "pressure_split.py": true
+  }
+ },
+ "gpu": {
+  "name": "name, driver_version, memory.total [MiB]\nNVIDIA A100-SXM4-80GB, 595.91.07, 81920 MiB",
+  "env": "torch 2.5.1+cu124 cuda 12.4 numpy 2.2.6"
+ },
+ "n_rows": 13,
+ "n_rows_cpu": 10,
+ "n_rows_gpu": 3,
+ "rows": [
+  {
+   "suite": "dns_channel_response",
+   "solver": "production",
+   "device": "CPU",
+   "precision": "double",
+   "passed": 12,
+   "total": 12,
+   "record": "data/verification/cpu_production/dns_channel_response.json",
+   "record_sha256": "7a0501fb5c4b85cca7315977452608961ec88008e6ac99c41ed821382cc07a93",
+   "modules_ok": true,
+   "note": null,
+   "checks": [
+    {
+     "name": "centre_lap interior truncation order >= 1.9",
+     "passed": true,
+     "value": "observed order 2.00 (interior max rel err 8.36e-04 -> 2.09e-04)",
+     "limit": null
+    },
+    {
+     "name": "centre_lap SOLUTION order >= 1.9 (supraconvergence)",
+     "passed": true,
+     "value": "observed order 2.00 (max solution error 4.03e-04 -> 1.01e-04)",
+     "limit": null
+    },
+    {
+     "name": "centre_lap truncation in the wall-adjacent row is first order, and is reported",
+     "passed": true,
+     "value": "boundary max rel err 9.77e-02 vs interior 8.36e-04; the solution error is nevertheless second order",
+     "limit": null
+    },
+    {
+     "name": "face_lap second-order accurate (interior)",
+     "passed": true,
+     "value": "max rel err 8.530e-04",
+     "limit": null
+    },
+    {
+     "name": "batched Thomas solve",
+     "passed": true,
+     "value": "max residual 4.475e-16",
+     "limit": null
+    },
+    {
+     "name": "laminar Poiseuille fixed point",
+     "passed": true,
+     "value": "max rel err 2.644e-04 (U_c 3.9975 vs 3.9964)",
+     "limit": null
+    },
+    {
+     "name": "discrete divergence free",
+     "passed": true,
+     "value": "|div u|/|u| = 0.000e+00",
+     "limit": null
+    },
+    {
+     "name": "complex-envelope shift identity is exact",
+     "passed": true,
+     "value": "max over the whole band |direct - envelope| / max|direct| = 6.672e-17 (5 live streamwise modes; forced mode alone 6.672e-17; |direct| max 5.657e+01)",
+     "limit": null
+    },
+    {
+     "name": "mean k-mode scalar balance closes",
+     "passed": true,
+     "value": "max |imbalance| / max|alpha lap Phi| = 1.715e-03 (statistical, short sample)",
+     "limit": null
+    },
+    {
+     "name": "convective operator conserves kinetic energy",
+     "passed": true,
+     "value": "sum(u.N)/sum|u.N| = 1.150e-05",
+     "limit": null
+    },
+    {
+     "name": "initial condition is discretely divergence free",
+     "passed": true,
+     "value": "|div u|/|u| = 3.82e-15",
+     "limit": null
+    },
+    {
+     "name": "initial perturbation reaches a turbulence-like amplitude",
+     "passed": true,
+     "value": "u_rms = 2.34 at y+ = 21.5 (a filtered field that is not renormalised gives 0.8 and the channel relaminarises)",
+     "limit": null
+    }
+   ],
+   "recount_passed": 12,
+   "rerun": null
+  },
+  {
+   "suite": "multiscalar",
+   "solver": "production",
+   "device": "CPU",
+   "precision": "double",
+   "passed": 10,
+   "total": 10,
+   "record": "data/verification/cpu_production/multiscalar.json",
+   "record_sha256": "00792fadb7510ce76b637289d1ce9ccd41981ba972b27e819e2c4bc0d5530b25",
+   "modules_ok": true,
+   "note": null,
+   "checks": [
+    {
+     "name": "V1_velocity_bit_identical",
+     "passed": true,
+     "value": 0.0,
+     "limit": 0.0
+    },
+    {
+     "name": "V2_packing_exact",
+     "passed": true,
+     "value": 4.162893082273216e-16,
+     "limit": 1e-12
+    },
+    {
+     "name": "V3_equal_members_equal",
+     "passed": true,
+     "value": 0.0,
+     "limit": 1e-13
+    },
+    {
+     "name": "V4_dirichlet_conduction",
+     "passed": true,
+     "value": 1.2656542480726785e-14,
+     "limit": 0.002
+    },
+    {
+     "name": "V5_uniform_source_profile",
+     "passed": true,
+     "value": 0.0008447053048890915,
+     "limit": 0.002
+    },
+    {
+     "name": "V6_neumann_antisymmetric",
+     "passed": true,
+     "value": 0.00043375588882216124,
+     "limit": 0.003
+    },
+    {
+     "name": "V7_neumann_volume_mean",
+     "passed": true,
+     "value": 6.557831353588602e-16,
+     "limit": 1e-11
+    },
+    {
+     "name": "V8_velocity_source",
+     "passed": true,
+     "value": {
+      "profile": 0.0008595732452300394,
+      "source_value": 0.0,
+      "source_offmode": 0.0,
+      "bulk_removed": 0.0
+     },
+     "limit": {
+      "profile": 0.002,
+      "algebraic": 1e-13
+     }
+    },
+    {
+     "name": "V9_psi_dy_wall_rule",
+     "passed": true,
+     "value": {
+      "neumann": 0.0,
+      "dirichlet_first": 34.23135676363162,
+      "want": 34.23135676363162
+     },
+     "limit": "neumann exactly 0, dirichlet one-sided"
+    },
+    {
+     "name": "V10_designed_members",
+     "passed": true,
+     "value": [
+      "A",
+      "B",
+      "C",
+      "E",
+      "D",
+      "F",
+      "G"
+     ],
+     "limit": "A,B,C,E,D,F developed + G developing"
+    }
+   ],
+   "recount_passed": 10,
+   "rerun": null
+  },
+  {
+   "suite": "pressure_split",
+   "solver": "production",
+   "device": "CPU",
+   "precision": "double",
+   "passed": 15,
+   "total": 15,
+   "record": "data/verification/cpu_production/pressure_split.json",
+   "record_sha256": "2545ff508eb1741104912404cc3844eea7061e77d7b467df929163044ee48c99",
+   "modules_ok": true,
+   "note": null,
+   "checks": [
+    {
+     "name": "A1_split_is_exact",
+     "passed": true,
+     "value": 2.738355910879867e-16,
+     "limit": "< 1e-12"
+    },
+    {
+     "name": "A2_rapid_vanishes_without_shear",
+     "passed": true,
+     "value": 0.0,
+     "limit": "== 0"
+    },
+    {
+     "name": "A3_rapid_linear_in_mean",
+     "passed": true,
+     "value": 0.0,
+     "limit": "< 1e-13"
+    },
+    {
+     "name": "A4_rapid_forms_agree_and_converge",
+     "passed": true,
+     "value": 0.011780212932373264,
+     "limit": "monotone decreasing, finest < 0.25"
+    },
+    {
+     "name": "A5_wall_second_derivative_exact",
+     "passed": true,
+     "value": 1.2002411077028718e-16,
+     "limit": "< 1e-9"
+    },
+    {
+     "name": "A6_stokes_is_harmonic",
+     "passed": true,
+     "value": 5.332368259441734e-15,
+     "limit": "< 1e-11"
+    },
+    {
+     "name": "A7_stokes_wall_flux_lower",
+     "passed": true,
+     "value": 4.2819421324292913e-16,
+     "limit": "< 1e-10"
+    },
+    {
+     "name": "A7_stokes_wall_flux_upper",
+     "passed": true,
+     "value": 9.056864618852154e-16,
+     "limit": "< 1e-10"
+    },
+    {
+     "name": "A8_stokes_vanishes_without_wall_flux",
+     "passed": true,
+     "value": 0.0,
+     "limit": "== 0"
+    },
+    {
+     "name": "A9_stokes_gradient_divergence_free",
+     "passed": true,
+     "value": 5.0412041981006225e-15,
+     "limit": "< 1e-11"
+    },
+    {
+     "name": "A10_neumann_laplacian_second_order",
+     "passed": true,
+     "value": 1.9989676332089055,
+     "limit": "order in (1.7, 2.3)"
+    },
+    {
+     "name": "A11_parts_are_real",
+     "passed": true,
+     "value": 0.0,
+     "limit": "== 0"
+    },
+    {
+     "name": "A12_plane_mean_removal_commutes",
+     "passed": true,
+     "value": 3.040712610219672e-17,
+     "limit": "< 1e-12"
+    },
+    {
+     "name": "A13_solve_preserves_rhs",
+     "passed": true,
+     "value": 0.0,
+     "limit": "< 1e-14"
+    },
+    {
+     "name": "A14_dense_independent_solve_agrees",
+     "passed": true,
+     "value": 1.0421441877283001e-14,
+     "limit": "< 1e-10"
+    }
+   ],
+   "recount_passed": 15,
+   "rerun": null
+  },
+  {
+   "suite": "controlled_step_double",
+   "solver": "production",
+   "device": "CPU",
+   "precision": "double",
+   "passed": 3,
+   "total": 3,
+   "record": "data/verification/cpu_production/controlled_step_double.json",
+   "record_sha256": "33a7f548679b201ed0e4f9201b33d3727615bc8e9be706e30d71eef79399932f",
+   "modules_ok": true,
+   "note": null,
+   "checks": [
+    {
+     "name": "S1_production_step_equals_base_step",
+     "passed": true,
+     "value": 0.0,
+     "limit": 0.0
+    },
+    {
+     "name": "S2_control_holds_prescribed_mean",
+     "passed": true,
+     "value": {
+      "mean_error": 0.0,
+      "records": 60
+     },
+     "limit": {
+      "mean_error": 1e-12,
+      "records": 60
+     }
+    },
+    {
+     "name": "S3_control_acts_on_its_own_scalar_only",
+     "passed": true,
+     "value": {
+      "others": 0.0,
+      "controlled_scalar_changed_by": 1.0188193267398826
+     },
+     "limit": {
+      "others": 0.0,
+      "controlled_scalar_changed_by": "> 1e-3"
+     }
+    }
+   ],
+   "recount_passed": 3,
+   "rerun": null
+  },
+  {
+   "suite": "controlled_step_single",
+   "solver": "production",
+   "device": "CPU",
+   "precision": "single",
+   "passed": 3,
+   "total": 3,
+   "record": "data/verification/cpu_production/controlled_step_single.json",
+   "record_sha256": "5989c5f25d1b38bfdfd8e2ac61def4f18de8c52280ebfd5abd3cee292edd51b7",
+   "modules_ok": true,
+   "note": null,
+   "checks": [
+    {
+     "name": "S1_production_step_equals_base_step",
+     "passed": true,
+     "value": 0.0,
+     "limit": 1e-06
+    },
+    {
+     "name": "S2_control_holds_prescribed_mean",
+     "passed": true,
+     "value": {
+      "mean_error": 0.0,
+      "records": 60
+     },
+     "limit": {
+      "mean_error": 1e-05,
+      "records": 60
+     }
+    },
+    {
+     "name": "S3_control_acts_on_its_own_scalar_only",
+     "passed": true,
+     "value": {
+      "others": 0.0,
+      "controlled_scalar_changed_by": 1.0188193241766579
+     },
+     "limit": {
+      "others": 1e-06,
+      "controlled_scalar_changed_by": "> 1e-3"
+     }
+    }
+   ],
+   "recount_passed": 3,
+   "rerun": null
+  },
+  {
+   "suite": "dns_channel_response",
+   "solver": "export",
+   "device": "CPU",
+   "precision": "double",
+   "passed": 12,
+   "total": 12,
+   "record": "data/verification/cpu_export/dns_channel_response.json",
+   "record_sha256": "7a0501fb5c4b85cca7315977452608961ec88008e6ac99c41ed821382cc07a93",
+   "modules_ok": true,
+   "note": null,
+   "checks": [
+    {
+     "name": "centre_lap interior truncation order >= 1.9",
+     "passed": true,
+     "value": "observed order 2.00 (interior max rel err 8.36e-04 -> 2.09e-04)",
+     "limit": null
+    },
+    {
+     "name": "centre_lap SOLUTION order >= 1.9 (supraconvergence)",
+     "passed": true,
+     "value": "observed order 2.00 (max solution error 4.03e-04 -> 1.01e-04)",
+     "limit": null
+    },
+    {
+     "name": "centre_lap truncation in the wall-adjacent row is first order, and is reported",
+     "passed": true,
+     "value": "boundary max rel err 9.77e-02 vs interior 8.36e-04; the solution error is nevertheless second order",
+     "limit": null
+    },
+    {
+     "name": "face_lap second-order accurate (interior)",
+     "passed": true,
+     "value": "max rel err 8.530e-04",
+     "limit": null
+    },
+    {
+     "name": "batched Thomas solve",
+     "passed": true,
+     "value": "max residual 4.475e-16",
+     "limit": null
+    },
+    {
+     "name": "laminar Poiseuille fixed point",
+     "passed": true,
+     "value": "max rel err 2.644e-04 (U_c 3.9975 vs 3.9964)",
+     "limit": null
+    },
+    {
+     "name": "discrete divergence free",
+     "passed": true,
+     "value": "|div u|/|u| = 0.000e+00",
+     "limit": null
+    },
+    {
+     "name": "complex-envelope shift identity is exact",
+     "passed": true,
+     "value": "max over the whole band |direct - envelope| / max|direct| = 6.672e-17 (5 live streamwise modes; forced mode alone 6.672e-17; |direct| max 5.657e+01)",
+     "limit": null
+    },
+    {
+     "name": "mean k-mode scalar balance closes",
+     "passed": true,
+     "value": "max |imbalance| / max|alpha lap Phi| = 1.715e-03 (statistical, short sample)",
+     "limit": null
+    },
+    {
+     "name": "convective operator conserves kinetic energy",
+     "passed": true,
+     "value": "sum(u.N)/sum|u.N| = 1.150e-05",
+     "limit": null
+    },
+    {
+     "name": "initial condition is discretely divergence free",
+     "passed": true,
+     "value": "|div u|/|u| = 3.82e-15",
+     "limit": null
+    },
+    {
+     "name": "initial perturbation reaches a turbulence-like amplitude",
+     "passed": true,
+     "value": "u_rms = 2.34 at y+ = 21.5 (a filtered field that is not renormalised gives 0.8 and the channel relaminarises)",
+     "limit": null
+    }
+   ],
+   "recount_passed": 12,
+   "rerun": null
+  },
+  {
+   "suite": "multiscalar",
+   "solver": "export",
+   "device": "CPU",
+   "precision": "double",
+   "passed": 10,
+   "total": 10,
+   "record": "data/verification/cpu_export/multiscalar.json",
+   "record_sha256": "00792fadb7510ce76b637289d1ce9ccd41981ba972b27e819e2c4bc0d5530b25",
+   "modules_ok": true,
+   "note": null,
+   "checks": [
+    {
+     "name": "V1_velocity_bit_identical",
+     "passed": true,
+     "value": 0.0,
+     "limit": 0.0
+    },
+    {
+     "name": "V2_packing_exact",
+     "passed": true,
+     "value": 4.162893082273216e-16,
+     "limit": 1e-12
+    },
+    {
+     "name": "V3_equal_members_equal",
+     "passed": true,
+     "value": 0.0,
+     "limit": 1e-13
+    },
+    {
+     "name": "V4_dirichlet_conduction",
+     "passed": true,
+     "value": 1.2656542480726785e-14,
+     "limit": 0.002
+    },
+    {
+     "name": "V5_uniform_source_profile",
+     "passed": true,
+     "value": 0.0008447053048890915,
+     "limit": 0.002
+    },
+    {
+     "name": "V6_neumann_antisymmetric",
+     "passed": true,
+     "value": 0.00043375588882216124,
+     "limit": 0.003
+    },
+    {
+     "name": "V7_neumann_volume_mean",
+     "passed": true,
+     "value": 6.557831353588602e-16,
+     "limit": 1e-11
+    },
+    {
+     "name": "V8_velocity_source",
+     "passed": true,
+     "value": {
+      "profile": 0.0008595732452300394,
+      "source_value": 0.0,
+      "source_offmode": 0.0,
+      "bulk_removed": 0.0
+     },
+     "limit": {
+      "profile": 0.002,
+      "algebraic": 1e-13
+     }
+    },
+    {
+     "name": "V9_psi_dy_wall_rule",
+     "passed": true,
+     "value": {
+      "neumann": 0.0,
+      "dirichlet_first": 34.23135676363162,
+      "want": 34.23135676363162
+     },
+     "limit": "neumann exactly 0, dirichlet one-sided"
+    },
+    {
+     "name": "V10_designed_members",
+     "passed": true,
+     "value": [
+      "A",
+      "B",
+      "C",
+      "E",
+      "D",
+      "F",
+      "G"
+     ],
+     "limit": "A,B,C,E,D,F developed + G developing"
+    }
+   ],
+   "recount_passed": 10,
+   "rerun": "Rerun after fixing a test import. The first attempt exited before measuring any checks."
+  },
+  {
+   "suite": "pressure_split",
+   "solver": "export",
+   "device": "CPU",
+   "precision": "double",
+   "passed": 15,
+   "total": 15,
+   "record": "data/verification/cpu_export/pressure_split.json",
+   "record_sha256": "2545ff508eb1741104912404cc3844eea7061e77d7b467df929163044ee48c99",
+   "modules_ok": true,
+   "note": null,
+   "checks": [
+    {
+     "name": "A1_split_is_exact",
+     "passed": true,
+     "value": 2.738355910879867e-16,
+     "limit": "< 1e-12"
+    },
+    {
+     "name": "A2_rapid_vanishes_without_shear",
+     "passed": true,
+     "value": 0.0,
+     "limit": "== 0"
+    },
+    {
+     "name": "A3_rapid_linear_in_mean",
+     "passed": true,
+     "value": 0.0,
+     "limit": "< 1e-13"
+    },
+    {
+     "name": "A4_rapid_forms_agree_and_converge",
+     "passed": true,
+     "value": 0.011780212932373264,
+     "limit": "monotone decreasing, finest < 0.25"
+    },
+    {
+     "name": "A5_wall_second_derivative_exact",
+     "passed": true,
+     "value": 1.2002411077028718e-16,
+     "limit": "< 1e-9"
+    },
+    {
+     "name": "A6_stokes_is_harmonic",
+     "passed": true,
+     "value": 5.332368259441734e-15,
+     "limit": "< 1e-11"
+    },
+    {
+     "name": "A7_stokes_wall_flux_lower",
+     "passed": true,
+     "value": 4.2819421324292913e-16,
+     "limit": "< 1e-10"
+    },
+    {
+     "name": "A7_stokes_wall_flux_upper",
+     "passed": true,
+     "value": 9.056864618852154e-16,
+     "limit": "< 1e-10"
+    },
+    {
+     "name": "A8_stokes_vanishes_without_wall_flux",
+     "passed": true,
+     "value": 0.0,
+     "limit": "== 0"
+    },
+    {
+     "name": "A9_stokes_gradient_divergence_free",
+     "passed": true,
+     "value": 5.0412041981006225e-15,
+     "limit": "< 1e-11"
+    },
+    {
+     "name": "A10_neumann_laplacian_second_order",
+     "passed": true,
+     "value": 1.9989676332089055,
+     "limit": "order in (1.7, 2.3)"
+    },
+    {
+     "name": "A11_parts_are_real",
+     "passed": true,
+     "value": 0.0,
+     "limit": "== 0"
+    },
+    {
+     "name": "A12_plane_mean_removal_commutes",
+     "passed": true,
+     "value": 3.040712610219672e-17,
+     "limit": "< 1e-12"
+    },
+    {
+     "name": "A13_solve_preserves_rhs",
+     "passed": true,
+     "value": 0.0,
+     "limit": "< 1e-14"
+    },
+    {
+     "name": "A14_dense_independent_solve_agrees",
+     "passed": true,
+     "value": 1.0421441877283001e-14,
+     "limit": "< 1e-10"
+    }
+   ],
+   "recount_passed": 15,
+   "rerun": null
+  },
+  {
+   "suite": "controlled_step_double",
+   "solver": "export",
+   "device": "CPU",
+   "precision": "double",
+   "passed": 3,
+   "total": 3,
+   "record": "data/verification/cpu_export/controlled_step_double.json",
+   "record_sha256": "33a7f548679b201ed0e4f9201b33d3727615bc8e9be706e30d71eef79399932f",
+   "modules_ok": true,
+   "note": null,
+   "checks": [
+    {
+     "name": "S1_production_step_equals_base_step",
+     "passed": true,
+     "value": 0.0,
+     "limit": 0.0
+    },
+    {
+     "name": "S2_control_holds_prescribed_mean",
+     "passed": true,
+     "value": {
+      "mean_error": 0.0,
+      "records": 60
+     },
+     "limit": {
+      "mean_error": 1e-12,
+      "records": 60
+     }
+    },
+    {
+     "name": "S3_control_acts_on_its_own_scalar_only",
+     "passed": true,
+     "value": {
+      "others": 0.0,
+      "controlled_scalar_changed_by": 1.0188193267398826
+     },
+     "limit": {
+      "others": 0.0,
+      "controlled_scalar_changed_by": "> 1e-3"
+     }
+    }
+   ],
+   "recount_passed": 3,
+   "rerun": "Rerun after fixing a test import. The first attempt exited before measuring any checks."
+  },
+  {
+   "suite": "controlled_step_single",
+   "solver": "export",
+   "device": "CPU",
+   "precision": "single",
+   "passed": 3,
+   "total": 3,
+   "record": "data/verification/cpu_export/controlled_step_single.json",
+   "record_sha256": "5989c5f25d1b38bfdfd8e2ac61def4f18de8c52280ebfd5abd3cee292edd51b7",
+   "modules_ok": true,
+   "note": null,
+   "checks": [
+    {
+     "name": "S1_production_step_equals_base_step",
+     "passed": true,
+     "value": 0.0,
+     "limit": 1e-06
+    },
+    {
+     "name": "S2_control_holds_prescribed_mean",
+     "passed": true,
+     "value": {
+      "mean_error": 0.0,
+      "records": 60
+     },
+     "limit": {
+      "mean_error": 1e-05,
+      "records": 60
+     }
+    },
+    {
+     "name": "S3_control_acts_on_its_own_scalar_only",
+     "passed": true,
+     "value": {
+      "others": 0.0,
+      "controlled_scalar_changed_by": 1.0188193241766579
+     },
+     "limit": {
+      "others": 1e-06,
+      "controlled_scalar_changed_by": "> 1e-3"
+     }
+    }
+   ],
+   "recount_passed": 3,
+   "rerun": "Rerun after fixing a test import. The first attempt exited before measuring any checks."
+  },
+  {
+   "suite": "multiscalar",
+   "solver": "production",
+   "device": "GPU (NVIDIA A100)",
+   "precision": "double",
+   "passed": 10,
+   "total": 10,
+   "record": "data/verification/gpu_a100/multiscalar_cuda.json",
+   "record_sha256": "952e70530c9bad4849a6ce16638a60568b9aa63ada7911194fcf65711fc53df5",
+   "modules_ok": true,
+   "checks": [
+    {
+     "name": "V1_velocity_bit_identical",
+     "passed": true,
+     "value": 0.0,
+     "limit": 0.0
+    },
+    {
+     "name": "V2_packing_exact",
+     "passed": true,
+     "value": 5.550524109697623e-16,
+     "limit": 1e-12
+    },
+    {
+     "name": "V3_equal_members_equal",
+     "passed": true,
+     "value": 1.7347166136840855e-16,
+     "limit": 1e-13
+    },
+    {
+     "name": "V4_dirichlet_conduction",
+     "passed": true,
+     "value": 1.2656542480726785e-14,
+     "limit": 0.002
+    },
+    {
+     "name": "V5_uniform_source_profile",
+     "passed": true,
+     "value": 0.0008447053048890915,
+     "limit": 0.002
+    },
+    {
+     "name": "V6_neumann_antisymmetric",
+     "passed": true,
+     "value": 0.00043375588882216124,
+     "limit": 0.003
+    },
+    {
+     "name": "V7_neumann_volume_mean",
+     "passed": true,
+     "value": 6.483310542752368e-16,
+     "limit": 1e-11
+    },
+    {
+     "name": "V8_velocity_source",
+     "passed": true,
+     "value": {
+      "profile": 0.0008595732452300394,
+      "source_value": 0.0,
+      "source_offmode": 0.0,
+      "bulk_removed": 0.0
+     },
+     "limit": {
+      "profile": 0.002,
+      "algebraic": 1e-13
+     }
+    },
+    {
+     "name": "V9_psi_dy_wall_rule",
+     "passed": true,
+     "value": {
+      "neumann": 0.0,
+      "dirichlet_first": 34.23135676363162,
+      "want": 34.23135676363162
+     },
+     "limit": "neumann exactly 0, dirichlet one-sided"
+    },
+    {
+     "name": "V10_designed_members",
+     "passed": true,
+     "value": [
+      "A",
+      "B",
+      "C",
+      "E",
+      "D",
+      "F",
+      "G"
+     ],
+     "limit": "A,B,C,E,D,F developed + G developing"
+    }
+   ],
+   "recount_passed": 10
+  },
+  {
+   "suite": "controlled_step_double",
+   "solver": "production",
+   "device": "GPU (NVIDIA A100)",
+   "precision": "double",
+   "passed": 3,
+   "total": 3,
+   "record": "data/verification/gpu_a100/controlled_step_cuda_double.json",
+   "record_sha256": "f21812ad34f54b87ae2d2f8586d88bfcdab3561338499666f8846c9de5e51f6f",
+   "modules_ok": true,
+   "checks": [
+    {
+     "name": "S1_production_step_equals_base_step",
+     "passed": true,
+     "value": 0.0,
+     "limit": 0.0
+    },
+    {
+     "name": "S2_control_holds_prescribed_mean",
+     "passed": true,
+     "value": {
+      "mean_error": 0.0,
+      "records": 60
+     },
+     "limit": {
+      "mean_error": 1e-12,
+      "records": 60
+     }
+    },
+    {
+     "name": "S3_control_acts_on_its_own_scalar_only",
+     "passed": true,
+     "value": {
+      "others": 0.0,
+      "controlled_scalar_changed_by": 1.0188193267398822
+     },
+     "limit": {
+      "others": 0.0,
+      "controlled_scalar_changed_by": "> 1e-3"
+     }
+    }
+   ],
+   "recount_passed": 3
+  },
+  {
+   "suite": "controlled_step_single",
+   "solver": "production",
+   "device": "GPU (NVIDIA A100)",
+   "precision": "single",
+   "passed": 3,
+   "total": 3,
+   "record": "data/verification/gpu_a100/controlled_step_cuda_single.json",
+   "record_sha256": "385241e801dbca1b567f90afbd6fc7fb684b48dad0323c0a4a0f2d28c7391c12",
+   "modules_ok": true,
+   "checks": [
+    {
+     "name": "S1_production_step_equals_base_step",
+     "passed": true,
+     "value": 0.0,
+     "limit": 1e-06
+    },
+    {
+     "name": "S2_control_holds_prescribed_mean",
+     "passed": true,
+     "value": {
+      "mean_error": 0.0,
+      "records": 60
+     },
+     "limit": {
+      "mean_error": 1e-05,
+      "records": 60
+     }
+    },
+    {
+     "name": "S3_control_acts_on_its_own_scalar_only",
+     "passed": true,
+     "value": {
+      "others": 0.0,
+      "controlled_scalar_changed_by": 1.0188193241766579
+     },
+     "limit": {
+      "others": 1e-06,
+      "controlled_scalar_changed_by": "> 1e-3"
+     }
+    }
+   ],
+   "recount_passed": 3
+  }
+ ],
+ "suites": {
+  "dns_channel_response": {
+   "what": "spatial operators and the step of the velocity solver: second-order accuracy of the wall-normal second-derivative operators (interior truncation and solution), the tridiagonal solve, the laminar Poiseuille fixed point, a discretely divergence-free velocity after the fractional step, the exact shift of the complex envelope of a streamwise-periodic scalar, closure of the mean scalar balance, conservation of kinetic energy by the convective operator, and the initial condition",
+   "checks": 12,
+   "runs": [
+    "production solver, CPU, double: 12/12",
+    "export solver, CPU, double: 12/12"
+   ],
+   "all_passed": true
+  },
+  "multiscalar": {
+   "what": "the scalar solver: the velocity is unchanged by the scalars it carries, packing of several scalars, equal scalars stay equal, conduction and uniform-source profiles against their exact solutions, the wall conditions, the volume mean under a flux condition, and the designed set of scalars",
+   "checks": 10,
+   "runs": [
+    "production solver, CPU, double: 10/10",
+    "export solver, CPU, double: 10/10",
+    "production solver, GPU (NVIDIA A100), double: 10/10"
+   ],
+   "all_passed": true
+  },
+  "pressure_split": {
+   "what": "the decomposition of the pressure into rapid, slow and harmonic (Stokes) parts: the parts add to the pressure of the solver, the rapid part vanishes without mean shear and is linear in it, the harmonic part satisfies Laplace's equation and carries the wall condition, second-order convergence of the Neumann Laplacian, and agreement of the tridiagonal and dense solves",
+   "checks": 15,
+   "runs": [
+    "production solver, CPU, double: 15/15",
+    "export solver, CPU, double: 15/15"
+   ],
+   "all_passed": true
+  },
+  "controlled_step_double": {
+   "what": "the step used by every production run (with the control source of the prescribed profiles): with the control off it equals the base step in all seven fields; with it on, the plane mean of the controlled scalar stays at its prescribed profile and the six other fields are unchanged; double precision",
+   "checks": 3,
+   "runs": [
+    "production solver, CPU, double: 3/3",
+    "export solver, CPU, double: 3/3",
+    "production solver, GPU (NVIDIA A100), double: 3/3"
+   ],
+   "all_passed": true
+  },
+  "controlled_step_single": {
+   "what": "the same three checks in single precision",
+   "checks": 3,
+   "runs": [
+    "production solver, CPU, single: 3/3",
+    "export solver, CPU, single: 3/3",
+    "production solver, GPU (NVIDIA A100), single: 3/3"
+   ],
+   "all_passed": true
+  }
+ },
+ "key_values": {
+  "dns_channel_response|centre_lap SOLUTION order >= 1.9 (supraconvergence)": {
+   "label": "observed order of the solution error",
+   "value": "observed order 2.00 (max solution error 4.03e-04 -> 1.01e-04)",
+   "limit": null,
+   "passed": true
+  },
+  "dns_channel_response|batched Thomas solve": {
+   "label": "largest residual of the tridiagonal solve",
+   "value": "max residual 4.475e-16",
+   "limit": null,
+   "passed": true
+  },
+  "dns_channel_response|laminar Poiseuille fixed point": {
+   "label": "largest relative error of the laminar fixed point",
+   "value": "max rel err 2.644e-04 (U_c 3.9975 vs 3.9964)",
+   "limit": null,
+   "passed": true
+  },
+  "dns_channel_response|discrete divergence free": {
+   "label": "|div u|/|u| after a step",
+   "value": "|div u|/|u| = 0.000e+00",
+   "limit": null,
+   "passed": true
+  },
+  "pressure_split|A1_split_is_exact": {
+   "label": "rapid plus slow part against the pressure of the solver",
+   "value": 2.738355910879867e-16,
+   "limit": "< 1e-12",
+   "passed": true
+  },
+  "pressure_split|A6_stokes_is_harmonic": {
+   "label": "Laplacian of the harmonic part",
+   "value": 5.332368259441734e-15,
+   "limit": "< 1e-11",
+   "passed": true
+  },
+  "pressure_split|A10_neumann_laplacian_second_order": {
+   "label": "observed order of the Neumann Laplacian",
+   "value": 1.9989676332089055,
+   "limit": "order in (1.7, 2.3)",
+   "passed": true
+  },
+  "multiscalar|V1_velocity_bit_identical": {
+   "label": "velocity with scalars minus velocity without, after 12 steps",
+   "value": 0.0,
+   "limit": 0.0,
+   "passed": true
+  },
+  "multiscalar|V4_dirichlet_conduction": {
+   "label": "conduction profile against its exact solution",
+   "value": 1.2656542480726785e-14,
+   "limit": 0.002,
+   "passed": true
+  },
+  "controlled_step_double|S1_production_step_equals_base_step": {
+   "label": "control off: largest difference from the base step, 7 fields, 20 steps",
+   "value": 0.0,
+   "limit": 0.0,
+   "passed": true
+  }
+ },
+ "export_comparison": {
+  "dns_channel_response.py -> src/solver/channel_response.py": {
+   "identical_without_docstrings": true,
+   "definitions_differing": [],
+   "only_in_production": [],
+   "only_in_export": [],
+   "export_sha256": "17ef205dba9d17538e2eb4dbc52723e7276d52c894d58257b6c92caba4dd69b5"
+  },
+  "dns_channel_multiscalar.py -> src/solver/channel_dns.py": {
+   "identical_without_docstrings": false,
+   "definitions_differing": [
+    "MultiScalarChannelDNS",
+    "_stencils"
+   ],
+   "only_in_production": [
+    "build_specs"
+   ],
+   "only_in_export": [
+    "conventional_heating"
+   ],
+   "export_sha256": "aa87bf92c9dfbd244c56e5bbe7a4b23070ab642cda762bdb3fb8565f886dda69"
+  },
+  "controlled_scalar_v7.py -> src/solver/controlled_scalar.py": {
+   "identical_without_docstrings": false,
+   "definitions_differing": [],
+   "only_in_production": [
+    "ControlledScalarDNSV7"
+   ],
+   "only_in_export": [
+    "ControlledScalarDNS"
+   ],
+   "export_sha256": "ec8a7ace542c3c7f22dede043b29610284507bc60a5b60ea49b5714e303a89e9"
+  },
+  "pressure_split.py -> src/solver/pressure_split.py": {
+   "identical_without_docstrings": true,
+   "definitions_differing": [],
+   "only_in_production": [],
+   "only_in_export": [],
+   "export_sha256": "931fe2ffd15197351d910a97dbfd9f1c5acea1a6b13807cc51cf31007be5c10b"
+  }
+ },
+ "closure_code": {
+  "measured_terms": {
+   "what": "the relaxation closure given the measured removal rate and the measured turbulent transport of each modulated case returns its DNS flux: relative profile error over 5 <= y+ <= 60, kh = 2, medians over R2-R6, nine cases",
+   "source": "closure_classes.json, kh2, class '+ALL'",
+   "streamwise": {
+    "min": 0.002735681961349094,
+    "max": 0.011502024344286188
+   },
+   "wall_normal": {
+    "min": 0.0022172349161154775,
+    "max": 0.006417367254809499
+   },
+   "n_cases": 9
+  },
+  "coupled": {
+   "what": "the coupled mean-temperature solver given the DNS fluxes returns the DNS mean temperature: largest relative error over the heated-wall waves of the dense wall set",
+   "source": "wall_heat_flux.json, coupled/gate",
+   "value": 0.0002144087641760244
+  }
+ },
+ "operator_checks": {
+  "key_values": {
+   "dns_channel_response|centre_lap interior truncation order >= 1.9": {
+    "label": "observed order of the interior truncation error of the cell-centre second-derivative operator",
+    "value": "observed order 2.00 (interior max rel err 8.36e-04 -> 2.09e-04)",
+    "limit": null,
+    "passed": true
+   },
+   "dns_channel_response|centre_lap truncation in the wall-adjacent row is first order, and is reported": {
+    "label": "truncation error of the cell-centre second-derivative operator in the row next to the wall, against the interior",
+    "value": "boundary max rel err 9.77e-02 vs interior 8.36e-04; the solution error is nevertheless second order",
+    "limit": null,
+    "passed": true
+   }
+  },
+  "parsed": {
+   "dns_channel_response|centre_lap interior truncation order >= 1.9": {
+    "order": 2.0,
+    "error_coarse": 0.000836,
+    "error_fine": 0.000209,
+    "record_value": "observed order 2.00 (interior max rel err 8.36e-04 -> 2.09e-04)",
+    "passed": true
+   },
+   "dns_channel_response|centre_lap SOLUTION order >= 1.9 (supraconvergence)": {
+    "order": 2.0,
+    "error_coarse": 0.000403,
+    "error_fine": 0.000101,
+    "record_value": "observed order 2.00 (max solution error 4.03e-04 -> 1.01e-04)",
+    "passed": true
+   },
+   "dns_channel_response|centre_lap truncation in the wall-adjacent row is first order, and is reported": {
+    "wall_row": 0.0977,
+    "interior": 0.000836,
+    "record_value": "boundary max rel err 9.77e-02 vs interior 8.36e-04; the solution error is nevertheless second order",
+    "passed": true
+   }
+  },
+  "counts": {
+   "dns_channel_response": {
+    "production|CPU|double": {
+     "passed": 12,
+     "total": 12
+    },
+    "export|CPU|double": {
+     "passed": 12,
+     "total": 12
+    }
+   },
+   "multiscalar": {
+    "production|CPU|double": {
+     "passed": 10,
+     "total": 10
+    },
+    "export|CPU|double": {
+     "passed": 10,
+     "total": 10
+    },
+    "production|GPU|double": {
+     "passed": 10,
+     "total": 10
+    }
+   },
+   "pressure_split": {
+    "production|CPU|double": {
+     "passed": 15,
+     "total": 15
+    },
+    "export|CPU|double": {
+     "passed": 15,
+     "total": 15
+    }
+   },
+   "controlled_step_double": {
+    "production|CPU|double": {
+     "passed": 3,
+     "total": 3
+    },
+    "export|CPU|double": {
+     "passed": 3,
+     "total": 3
+    },
+    "production|GPU|double": {
+     "passed": 3,
+     "total": 3
+    }
+   },
+   "controlled_step_single": {
+    "production|CPU|single": {
+     "passed": 3,
+     "total": 3
+    },
+    "export|CPU|single": {
+     "passed": 3,
+     "total": 3
+    },
+    "production|GPU|single": {
+     "passed": 3,
+     "total": 3
+    }
+   }
+  },
+  "reruns": [
+   {
+    "suite": "multiscalar",
+    "solver": "export",
+    "device": "CPU",
+    "note": "Rerun after fixing a test import. The first attempt exited before measuring any checks."
+   },
+   {
+    "suite": "controlled_step_double",
+    "solver": "export",
+    "device": "CPU",
+    "note": "Rerun after fixing a test import. The first attempt exited before measuring any checks."
+   },
+   {
+    "suite": "controlled_step_single",
+    "solver": "export",
+    "device": "CPU",
+    "note": "Rerun after fixing a test import. The first attempt exited before measuring any checks."
+   }
+  ],
+  "n_checks_distinct": 43,
+  "n_executions": 102,
+  "n_executions_gpu": 16
+ },
+ "inputs": {
+  "a4": "results/closure_classes.json",
+  "a4_sha256": "da7f51664c406609cf90bb08c3d7a8c3a6876b5ce8c113407ff64e30b9154dec",
+  "a5": "results/wall_heat_flux.json",
+  "a5_sha256": "65e6122c9b3da0600041388ff394a89c2c954116ade8feda89aac457ef5d2eb5"
+ }
+}

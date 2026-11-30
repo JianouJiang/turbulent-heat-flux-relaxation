@@ -15,8 +15,10 @@ the same velocity field as every other scalar. A member with k = 0 is an ordinar
 
 NUMERICS
 --------
-Fourier x, z with exact 2/3 dealiasing; staggered second-order finite differences
-in y (u, w, p, scalars at cell centres, v at cell faces).  Semi-implicit
+The GPU code implements the numerical design of DIABLO (Taylor 2008, chapter VI).
+The x and z directions use a Fourier expansion with two-thirds dealiasing.
+The y direction uses second-order finite differences on a staggered grid with
+hyperbolic-tangent stretching (u, w, p and scalars at cell centres, v at faces).  Semi-implicit
 low-storage Runge-Kutta 3 (Spalart, Moser & Rogers 1991, J. Comput. Phys. 96,
 297): explicit convection, Crank-Nicolson viscous/diffusive.  Fractional-step
 projection with the discretely compatible Poisson matrix L = D G, so the

@@ -8,13 +8,12 @@ blocks 1-32 (72 h/u_tau); large open squares at the same k+, the values recorded
 Re_tau = 180 value at the same k+; predictions_re_tau_395.json, recorded before the comparison of the 72 h sample, its
 SHA-256 in data/dns_moments_manifest.json), with the recorded tolerance as a bar.
 (a) band rate ratio R (band removal rate over the flux-weighted conventional rate, 5 <= y+ <= 60); bars, the 95%
-    block-bootstrap half-width of each long run (Re_tau = 180 continuation and 395); grey, from each point R(D) to the
-    ratio evaluated with the imbalance of the force-form flux budget counted as removal, R(A - N) (A = storage +
-    advection, N = production + transport + source covariance; long_run_profiles_<run>.json and response_profiles.json:
-    rate_ratio_residual_as_removal_x, evaluated directly; for the medians of the six realizations at kh = 2, the
-    median of R(A - N) over the realizations). Every change R(A - N) - R(D) is positive (asserted below), so each
-    grey bar points up; at the heated-wall points that missed the recorded tolerance at Re_tau = 395 it moves the
-    ratio further from the recorded value. Dashed, the family intervals recorded for the Re_tau = 180 continuation
+    block-bootstrap half-width of each long run (Re_tau = 180 continuation and 395). The ratio evaluated with the
+    imbalance of the force-form flux budget counted as removal, R(A - N) (A = storage + advection, N = production +
+    transport + source covariance; long_run_profiles_<run>.json and response_profiles.json: rate_ratio_residual_as_removal_x,
+    evaluated directly; for the medians of the six realizations at kh = 2, the median of R(A - N) over the
+    realizations), lies within a marker of R(D). The caption gives the range of the positive differences
+    R(A - N) - R(D) computed in src/figures/rate_imbalance.py (results/rate_imbalance.json). Dashed, the family intervals recorded for the Re_tau = 180 continuation
     over the k+ of its cases; circled, the heated-wall points outside the recorded tolerance at Re_tau = 395 (kh = 4, 9
     and 13 at 72 h; kh = 9 and 13 in the 36 h record).
 (b) gain ||q||/||drive/r0|| and (c) lag of the flux behind its drive.
@@ -114,9 +113,8 @@ def main():
                     continue
                 x = np.array([r['kp'] for r in sel]); v = np.array([r[key] for r in sel])
                 if key == 'R':
-                    # from the measured R(D) to R(A - N), the force-form imbalance counted as removal (one-sided, from the point)
-                    for xi, vi, r in zip(x, v, sel):
-                        ax.plot([xi, xi], [vi, r['alt']], color=S.GRID, lw=3.0, solid_capstyle='butt', zorder=1)
+                    # R(A - N), the force-form imbalance counted as removal, is not drawn (smaller than the markers; the
+                    # caption prints the range of R(A - N) - R(D), src/figures/rate_imbalance.py)
                     if src in ('long_waves_180', 'second_re_395'):
                         ax.errorbar(x, v, yerr=[r['boot'] for r in sel], fmt='none', ecolor=col, elinewidth=0.8, capsize=0, zorder=3)
                 ax.plot(x, v, marker=mk, ms=ms, color=col, ls='none', zorder=4)
@@ -161,18 +159,19 @@ def main():
                 Line2D([], [], color=S.INK2, marker='s', mfc='none', ls='-', lw=0.6, ms=7.0, mew=0.7),
                 Line2D([], [], color=S.INK2, lw=0.7, ls=(0, (4, 1.5, 1, 1.5))), Line2D([], [], color=S.INK2, lw=0.8, ls=(0, (3, 1.5))),
                 Line2D([], [], color=S.INK2, lw=0.8, ls=(0, (1, 1.2))),
-                Line2D([], [], color=S.INK, marker='o', mfc='none', ls='none', ms=9.5), Line2D([], [], color=S.GRID, lw=3.0)]
+                Line2D([], [], color=S.INK, marker='o', mfc='none', ls='none', ms=9.5)]
     labels += [r'$Re_\tau = 180$', '180, long waves', r'$Re_\tau = 395$', '395, recorded, tolerance',
                '(a) recorded interval, 180', '(d) recorded bound, 395', '(d) recorded bound, 180',
-               'missed tolerance or bound', '(a) budget residual counted as removal']
+               'missed tolerance or bound']
     fig.legend(handles, labels, loc='outside lower center', ncol=3, frameon=False)
     S.save(fig, 'fig06_second_re', S.PAGE,
            sources=['conventional_rate.json', 'response_profiles.json', 'prediction_scores_long_waves.json', 'long_run_profiles_long_waves.json',
                     f'prediction_scores_{SECOND_RE}.json', f'long_run_profiles_{SECOND_RE}.json',
                     S.C.RECORDED / f'predictions_{SECOND_RE}.json', S.C.RECORDED / 'predictions_long_waves.json'],
            statement='The comparison at equal k+ (every point at its own k+), and the recorded predictions with the ones that '
-                     'failed; counting the budget residual as removal raises every ratio, so it moves each heated-wall '
-                     'miss further from its recorded value, and the two at the shortest waves stay below one.')
+                     'failed; counting the budget residual as removal raises every ratio by less than the size of a '
+                     'marker (range in the caption), so it moves each heated-wall miss further from its recorded value, '
+                     'and the two at the shortest waves stay below one.')
 
 
 if __name__ == '__main__':

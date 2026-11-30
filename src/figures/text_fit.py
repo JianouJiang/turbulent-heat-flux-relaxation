@@ -36,7 +36,7 @@ FIT_CLEAR_PT = 1.0       # required clearance between the ink of a text and anot
 FIT_CLEAR_DATA_PT = 2.0  # ... between a text or legend and data: the word 'gap' of Fig. 5(a) visibly touches its
                          # curve at about 1 pt from it
 FIT_CLEAR_LETTER_PT = 3.0  # ... between a panel letter and any other text or legend: a letter 1.5 pt above a tick
-                         # label (10^1 below '(b)' of Fig. 7) visibly sits on it
+                         # label (10^1 below '(b)' of Fig. 10) visibly sits on it
 FIT_TEXT_ALPHA = 0.3     # a pixel is ink of a text or legend if its alpha exceeds this
 FIT_OTHER_ALPHA = 0.1    # ... of a frame or data item
 FIT_MIN_PIXELS = 3       # pixels of contact counted as a conflict (single anti-aliasing pixels are not)

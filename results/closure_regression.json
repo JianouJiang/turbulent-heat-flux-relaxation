@@ -1,0 +1,100 @@
+{
+ "R1": {
+  "passed": true,
+  "sha256_release": {
+   "closure_classes.json": "da7f51664c406609cf90bb08c3d7a8c3a6876b5ce8c113407ff64e30b9154dec",
+   "closure_classes.md": "c8c9c22efb03654003e34e324cc047b586fcc050506bfa7120518192cb5b6af4"
+  },
+  "sha256_rerun": {
+   "closure_classes.json": "da7f51664c406609cf90bb08c3d7a8c3a6876b5ce8c113407ff64e30b9154dec",
+   "closure_classes.md": "c8c9c22efb03654003e34e324cc047b586fcc050506bfa7120518192cb5b6af4"
+  }
+ },
+ "R2": {
+  "passed": true,
+  "legacy_leaves": 6698,
+  "numeric_legacy_leaves": 6698,
+  "differing": [],
+  "n_differing": 0
+ },
+ "R3": {
+  "passed": true,
+  "new_keys": 33,
+  "kh2_new": 9,
+  "other_new": 24,
+  "other_cases": 24,
+  "examples": [
+   "dev1|REL-CONST",
+   "dev2|REL-CONST",
+   "dev3|REL-CONST",
+   "dev4|REL-CONST",
+   "dev5|REL-CONST"
+  ]
+ },
+ "R4": {
+  "passed": true,
+  "recomputed": {
+   "error_x": 0.1653548949328426,
+   "amplitude_x": 0.8816341655421189,
+   "phase_x": -6.8975772572160166,
+   "error_y": 0.3105974850214254,
+   "amplitude_y": 0.7525101654434163,
+   "phase_y": -10.07778074002395,
+   "variance_production_ratio": 0.762824795372961,
+   "variance_production_error": 0.22834129278660112
+  },
+  "written": {
+   "error_x": 0.1653548949328426,
+   "amplitude_x": 0.8816341655421189,
+   "phase_x": -6.8975772572160166,
+   "error_y": 0.3105974850214254,
+   "amplitude_y": 0.7525101654434163,
+   "phase_y": -10.07778074002395,
+   "variance_production_ratio": 0.762824795372961,
+   "variance_production_error": 0.22834129278660112
+  }
+ },
+ "R5": {
+  "passed": true,
+  "recorded": {
+   "key": "REL-CONST",
+   "constants": {
+    "c_x": 2.256,
+    "c_y": 0.968,
+    "sigma_x": 0.825,
+    "sigma_y": 0.755
+   },
+   "calibration_sample": {
+    "rate_constants": "c_x, c_y: uniform-heat-flux scalar (F1_A) of the present DNS at Re_tau = 180, mean of the six realizations R1-R6, lower wall, dissipation rate of Lee & Moser (2015) at Re_tau = 180 (results/closure_constants_recipe.json), rounded to three decimals as in the sweeps",
+    "transport_coefficients": "sigma_x, sigma_y: uniform-heat-flux scalar (F1_A) of realization R1 alone (results/closure_constants_recipe.json), rounded to three decimals as in the sweeps",
+    "exposure": "R2-R6, whose modulated cases are scored at kh = 2, also contribute their uniform-heat-flux scalar to the mean from which c_x and c_y are formed; R1, which supplies sigma_x and sigma_y, is not scored"
+   },
+   "velocity_statistics": "U and R_ij of the test case; S and nu_t from the uniform member of the same pair in the test realization (Calibration(run, uniform member).S, .nu_t), as the sweeps take them from the uniform-heat-flux scalar of the same run",
+   "dissipation_rate": {
+    "seed 707102": "Lee & Moser (2015), Re_tau = 180",
+    "seed 707103": "Lee & Moser (2015), Re_tau = 180",
+    "seed 707104": "Lee & Moser (2015), Re_tau = 180",
+    "seed 707105": "Lee & Moser (2015), Re_tau = 180",
+    "seed 707106": "Lee & Moser (2015), Re_tau = 180",
+    "wavenumber_sweep": "Lee & Moser (2015), Re_tau = 180",
+    "wall_twelve_wavenumbers": "Lee & Moser (2015), Re_tau = 180"
+   },
+   "score_sample": "kh2: the nine modulated cases (eight prescribed profiles, heated wall) of R2-R6, medians over the five realizations; other_wavenumbers: every modulated case of the wavenumber sweep and of the dense wall set"
+  },
+  "recipe": {
+   "c_x": 2.2561702901644933,
+   "c_y": 0.9680512585159387,
+   "sigma_x": 0.8250341786708567,
+   "sigma_y": 0.7552651836513852
+  }
+ },
+ "all_passed": true,
+ "classes_unchanged_to_the_last_digit": true,
+ "definition": "Check the baseline closure scores against their original release digests and the enlarged comparison. Recompute the heated-wall two-constant scores independently for the five test realizations, and check the calibration recipe.",
+ "files": {
+  "legacy": "closure_classes.json",
+  "legacy_sha256": "da7f51664c406609cf90bb08c3d7a8c3a6876b5ce8c113407ff64e30b9154dec",
+  "extended": "closure_classes_extended.json",
+  "extended_sha256": "b3581902b52e94ac8fc377e2af3a80b599adc8c108a046e3ef9348296abe270b"
+ }
+}
