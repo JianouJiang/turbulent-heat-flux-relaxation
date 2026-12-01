@@ -1,0 +1,29 @@
+{
+  "apparatus": {
+    "width_mm": 30,
+    "clear_gap_mm": 95,
+    "full_height_mm": 39.75,
+    "heaters": 4,
+    "plate_spread_limit_K": 0.1,
+    "boundary": "constant heat flux supplied to thin-film heaters beneath copper plates",
+    "geometry_pages": [
+      3,
+      4
+    ],
+    "surface_figure": 2,
+    "surface_page": 6,
+    "doi": "10.1080/089161599269780",
+    "pitch_mm": 125,
+    "kh": 0.9990264638415542
+  },
+  "dns": {
+    "source": "prediction_scores_re_tau_395.json",
+    "sha256": "e7b92c54477dc33759e34cc98bb35d73165a6619f5f3199ea292d1b3ddae77fb",
+    "case": "wall_dev_k1",
+    "kh": 1.0,
+    "constant_ratio": 1.0405051382275277,
+    "profile_ratio": 1.0993137097222372
+  },
+  "modulated_rate_floor": 1e-12,
+  "uniform_shear_floor": 1e-08
+}

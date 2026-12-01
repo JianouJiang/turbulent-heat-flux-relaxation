@@ -73,7 +73,7 @@ the analyses read. One run is one directory with two files, `raw_moments.npz` an
 The moments of the 21 runs below, 2.2 GB, are the assets of the release `data-v1` of this repository, one tar file
 per run. `python3 -I data/fetch_dns_moments.py` downloads them (all, or the runs named on its command line), checks
 every file against `data/dns_moments_manifest.json` and unpacks them here; `--list` shows the sizes and `--check`
-verifies a copy already in place. Zenodo DOI `10.5281/zenodo.24539809` is reserved for the archive.
+verifies a copy already in place. The same data files and code snapshot are archived on Zenodo. [Data and code](https://doi.org/10.5281/zenodo.24539809)
 `src/solver/` produces moments in the same format (REPRODUCING.md).
 
 The moments are unchanged from the runs. In `result.json` only paths on the authors' machines were replaced: the

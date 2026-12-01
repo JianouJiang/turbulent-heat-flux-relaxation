@@ -10,6 +10,10 @@ file of a record is the readable summary, the `.json` file holds every number wi
 
 | record | written by | content |
 |---|---|---|
+| `engineering_inputs.json` | `src/engineering_inputs.py` | heater geometry, matched DNS amplitudes and solver floors |
+| `equation_replay.json` | `src/equation_replay.py` | two-component closure and coupled temperature from the printed coefficients |
+| `calibration_validation.json` | `src/calibration_validation.py` | paired calibration, wall-distance selection and DNS profile differences |
+| `reconstruction_checks.json` | `src/reconstruction_checks.py` | measured-drive reconstruction, short-wave selection and wall coordinates |
 | `removal_relaxation.{json,md,npz}` | `src/removal_relaxation.py` | rate and phase of the removal of each heat-flux component by pressure and dissipation, by part, for the nine pairs at `kh = 2`, the wavenumber sweep and the heated wall at twelve wavenumbers |
 | `signed_balance.{json,md}` | `src/signed_balance.py` | the signed balance of both flux components, term by term, reduced with one functional over the band, and the sign fractions of each part of the removal |
 | `lag_decomposition.{json,md,npz}` | `src/lag_decomposition.py` | the lag of each flux component behind its production, split into the parts due to production, transport and the relaxation-advection factor |

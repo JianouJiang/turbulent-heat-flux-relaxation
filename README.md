@@ -59,8 +59,11 @@ streamwise       r_x F_x - d/dy(D_x dF_x/dy) = -<uv> dT/dy - F_y dU/dy
 
 `Q(y)` is the total heat flux fixed by the heating, for a uniform wall heat flux or for uniform
 volumetric heating. The code keeps one more digit of each constant (2.256, 0.968; 0.825, 0.755).
-Under heating that varies along the flow as `exp(ikx)` each flux equation gains the advection by the mean flow,
-`(ikU + r_i) F_i`; the analyses of `src/` use that form (`closure_classes.py`, `predictions.py`).
+The coefficients are constant. The removal rates vary with the local velocity statistics.
+For a streamwise Fourier mode, the flux operator includes mean advection $ikU$, molecular diffusion
+$\alpha k^2$ and wall-normal diffusion. The streamwise equation also contains shear production
+$-U'q_y$. The reconstruction and coupled prediction can be repeated with
+`python3 src/equation_replay.py`. [Two-component equations](closure/transport_equations.tex)
 
 ```python
 from closure.heat_flux_closure import predict, gradient_diffusion_baseline, first_order_response
@@ -90,13 +93,13 @@ small reference table for an analytic test input. The closure was calibrated and
 3. Given the drive measured from the DNS flux budget, the flux is the first-order response of a relaxation at that
    rate carried by the mean flow, alike at both Reynolds numbers at equal wavenumber in wall units.
 4. Fitted to uniform heating, the quadratic algebraic form of Abe & Suga gives two to six times the
-   streamwise band amplitude at wavelengths of 191–1508 wall units in the two long
-   runs; the transported relaxation closure with the two rate constants is within a fifth of the DNS
+   streamwise band amplitude at wavelengths of 191–1508 wall units across the long-wave run at `Re_tau = 180`
+   and the 32-block run at `Re_tau = 395`; the transported relaxation closure with the two rate constants is within a fifth of the DNS
    amplitude. Across all 38 modulated cases, the two-constant closure has lower profile error than the closure
    with the uniform-heating rate profiles in 34 cases for the streamwise flux and 35 for the wall-normal flux.
 5. Regressions of the total removal on uniform heating return coefficients far from those measured; fits to the
    rapid pressure and to the remaining removal do not.
-6. With its two rate constants and two transport coefficients, and no function of wall distance, the closure gives
+6. With its two rate coefficients and two transport coefficients, and no fitted function of wall distance, the closure gives
    twelve uniformly heated public DNS up to `Re_tau = 5000` a peak streamwise flux +2.9 to
    +7.0% and a Nusselt number −2.9 to −0.2% from the DNS, given each case's
    velocity statistics. Beyond `y+ = 100` the measured coefficient rises above its buffer-layer values, to
@@ -221,15 +224,13 @@ them. The release provides the data used by this version of the analyses. [Data 
 
 ## Citation
 
-Please cite the manuscript authors and this repository with the commit used. The planned Zenodo archive has
-reserved DOI `10.5281/zenodo.24539809`. Its publication is pending. [Citation metadata](CITATION.cff)
+Jianou Jiang and Budimir Rosic, *Turbulent heat-flux relaxation in a plane channel under streamwise-periodic heating and data-driven closure calibration (data and code)*, version 1.0 (data-v1), 2026. [Zenodo archive](https://doi.org/10.5281/zenodo.24539809) · [Citation metadata](CITATION.cff)
 
 ## Acknowledgements and licence
 
-The Python GPU solver written for this study implements the numerical design of DIABLO. The transport equations
+The Python GPU solver used in this study implements the numerical design of DIABLO. The transport equations
 of the closure code follow the structure of the code_saturne differential turbulent heat-flux model. The equations
 include production and modelled removal for each flux component, and the flux divergence enters the coupled mean-temperature
 equation. [Acknowledgements and references](NOTICE)
 
-The code is distributed under the [MIT licence](LICENSE). Cite the original providers and observe their
-terms when using the public DNS data.
+The repository code is distributed under the [MIT licence](LICENSE). The authors’ deposited simulation data use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The third-party DNS statistics are fetched from their original providers under those providers’ terms.

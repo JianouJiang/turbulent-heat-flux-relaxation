@@ -1,0 +1,119 @@
+{
+  "case": "re_tau_395 / wall_dev_k13",
+  "rtol": 1e-10,
+  "atol": 1e-12,
+  "coefficients": [
+    2.256,
+    0.968,
+    0.825,
+    0.755
+  ],
+  "profiles": {
+    "apriori qx": {
+      "cells": 360,
+      "max_abs": 1.3947004136484323e-16,
+      "relative_norm": 7.85307720215504e-16
+    },
+    "apriori qy": {
+      "cells": 360,
+      "max_abs": 1.490373820661714e-17,
+      "relative_norm": 9.578080783363074e-16
+    },
+    "coupled T": {
+      "cells": 360,
+      "max_abs": 8.082545620880531e-16,
+      "relative_norm": 7.260533668201255e-16
+    },
+    "coupled qx": {
+      "cells": 360,
+      "max_abs": 1.2911750880923164e-16,
+      "relative_norm": 8.319037029619477e-16
+    },
+    "coupled qy": {
+      "cells": 360,
+      "max_abs": 4.9334892145808885e-17,
+      "relative_norm": 4.103562448042869e-15
+    }
+  },
+  "negative_controls": {
+    "solved temperature for supplied temperature qx": 0.05012262265234843,
+    "exchanged transport coefficients qx": 0.012261222015104371,
+    "solved temperature for supplied temperature qy": 0.07828021582545187,
+    "exchanged transport coefficients qy": 0.012966173171868536,
+    "reversed printed shear sign": "detected before solve"
+  },
+  "measured_drive": {
+    "y_plus": 15.04337804169553,
+    "drive_real_imag": [
+      -1.8470033673060602,
+      8.151038630199665
+    ],
+    "gradient_real_imag": [
+      -0.0004904817846592194,
+      -0.2812112044866194
+    ],
+    "gain": 0.1889579696430267,
+    "gain_with_gradient": 1.8249528986123704,
+    "phase_cases": 9,
+    "realizations": 6,
+    "phase_medians_and_ranges": 45
+  },
+  "uniform_by_target": {
+    "K180": {
+      "nusselt_error": -0.004758844380192473,
+      "qx_peak": 0.04684051209919926
+    },
+    "K395": {
+      "nusselt_error": -0.012941907696484622,
+      "qx_peak": 0.029441032889774732
+    },
+    "K640": {
+      "nusselt_error": -0.025393870487388503,
+      "qx_peak": 0.054231486190548184
+    },
+    "K1020": {
+      "nusselt_error": -0.024497255494148384,
+      "qx_peak": 0.050733473028904186
+    },
+    "H500": {
+      "nusselt_error": -0.005326563039300347,
+      "qx_peak": 0.03479894511958781
+    },
+    "H1000": {
+      "nusselt_error": -0.017229558730814776,
+      "qx_peak": 0.04056283868299149
+    },
+    "H2000": {
+      "nusselt_error": -0.023473121019187526,
+      "qx_peak": 0.03974894210196611
+    },
+    "H5000": {
+      "nusselt_error": -0.029250583447451906,
+      "qx_peak": 0.03382479858959209
+    },
+    "R550": {
+      "nusselt_error": -0.001649632819712754,
+      "qx_peak": 0.05803765948697759
+    },
+    "R1000": {
+      "nusselt_error": -0.012863464156235516,
+      "qx_peak": 0.06081729098963562
+    },
+    "R2000": {
+      "nusselt_error": -0.02162933661129729,
+      "qx_peak": 0.06783504194401258
+    },
+    "R4000": {
+      "nusselt_error": -0.027945545069809286,
+      "qx_peak": 0.06971871262230955
+    }
+  },
+  "nusselt_error_percent": [
+    -2.9250583447451906,
+    -0.1649632819712754
+  ],
+  "qx_peak_percent": [
+    2.944103288977473,
+    6.971871262230955
+  ]
+}

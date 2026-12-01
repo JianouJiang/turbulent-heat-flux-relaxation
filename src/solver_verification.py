@@ -133,8 +133,8 @@ def main():
     ally = {k.split('|')[0]: v['error_y']['median'] for k, v in a4.items() if k.endswith('|+ALL')}
     gate = json.loads((RESULTS_DIR / 'wall_heat_flux.json').read_text())['coupled']['consistency_check']
     closure_code = dict(
-        measured_terms=dict(what='the relaxation closure given the measured removal rate and the measured turbulent transport of each '
-                                 'modulated case returns its DNS flux: relative profile error over 5 <= y+ <= 60, kh = 2, '
+        measured_terms=dict(what='pointwise flux reconstruction from DNS velocity statistics and mean temperature, measured complex local rates, '
+                                 'measured turbulent and molecular transport, and measured wall-normal flux in streamwise shear production (-S q_y): relative profile error over 5 <= y+ <= 60, kh = 2, '
                                  'medians over R2-R6, nine cases', source="closure_classes.json, kh2, class '+ALL'", streamwise=dict(min=min(allx.values()), max=max(allx.values())),
                             wall_normal=dict(min=min(ally.values()), max=max(ally.values())), n_cases=len(allx)),
         coupled=dict(what='the coupled mean-temperature solver given the DNS fluxes returns the DNS mean temperature: largest relative '
@@ -158,8 +158,8 @@ def main():
     for k, v in key.items():
         L.append(f"| {v['label']} | {v['value']} | {v['limit']} |")
     m, c = closure_code['measured_terms'], closure_code['coupled']
-    L += ['', f"Closure code: with the measured rate and transport, streamwise error {m['streamwise']['min']:.4f}-{m['streamwise']['max']:.4f}, "
-          f"wall-normal {m['wall_normal']['min']:.4f}-{m['wall_normal']['max']:.4f} ({m['n_cases']} cases); coupled solver {c['value']:.2e}."]
+    L += ['', f"Closure code: {m['what']}. Streamwise error {m['streamwise']['min']:.4f}-{m['streamwise']['max']:.4f}, "
+          f"wall-normal {m['wall_normal']['min']:.4f}-{m['wall_normal']['max']:.4f} ({m['n_cases']} cases). With both DNS fluxes the maximum relative temperature error over the dense wall set is {c['value']:.2e}."]
     L += ['', '## Wall-normal operator convergence', '', '| Quantity (production solver, CPU) | Value |', '|---|---|']
     for k, v in operator_values.items():
         L.append(f"| {v['label']} | {v['value']} |")

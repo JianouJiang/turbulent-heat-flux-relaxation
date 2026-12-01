@@ -1,6 +1,6 @@
 Numerical methods and acknowledgements
 
-The GPU solver written in Python for this study implements the numerical design of DIABLO.
+The Python GPU solver used in this study implements the numerical design of DIABLO.
 See J. R. Taylor (2008), Numerical simulations of the stratified oceanic bottom boundary layer,
 University of California, San Diego, chapter VI. The public DIABLO source gives the channel
 discretization, time step and projection.

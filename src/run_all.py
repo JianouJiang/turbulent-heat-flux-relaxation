@@ -78,7 +78,11 @@ STEPS = [
     ('target_profile_errors', ['src/target_profile_errors.py'], 'results/target_profile_errors.*'),
     ('rate_imbalance', ['src/figures/rate_imbalance.py'], 'results/rate_imbalance.json'),
     ('supplement_tables', ['src/tables/supplement_tables.py'], 'results/supplement_tables.json, output/tables/supp_*.tex'),
+    ('engineering_inputs', ['src/engineering_inputs.py'], 'results/engineering_inputs.json'),
     ('numbers', ['src/numbers/write_numbers.py'], 'results/numbers.json, results/numbers.tex'),
+    ('equation_replay', ['src/equation_replay.py'], 'results/equation_replay.json'),
+    ('calibration_validation', ['src/calibration_validation.py'], 'results/calibration_validation.json'),
+    ('reconstruction_checks', ['src/reconstruction_checks.py'], 'results/reconstruction_checks.json'),
 ] + [(f'fig{n:02d}_{name}', [f'src/figures/fig{n:02d}_{name}.py'], f'output/figures/fig{n:02d}_{name}.pdf') for n, name in (
     (1, 'overview'), (2, 'validation'), (3, 'rates'), (4, 'phases'), (5, 'response'), (6, 'second_re'),
     (7, 'closures'), (8, 'wall_heat_flux'), (9, 'calibration'), (10, 'higher_re'))] + [

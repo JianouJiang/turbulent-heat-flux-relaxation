@@ -1,8 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite the authors and the repository commit used. The manuscript is in preparation for Physical Review Fluids. The Zenodo archive is pending publication (reserved DOI 10.5281/zenodo.24539809)."
-title: "Turbulent heat-flux relaxation in a plane channel under streamwise-periodic heating and data-driven closure calibration"
+message: "Please cite this data and code archive and identify the repository version used."
+title: "Turbulent heat-flux relaxation in a plane channel under streamwise-periodic heating and data-driven closure calibration (data and code)"
 type: software
-version: "1.0"
+version: "1.0 (data-v1)"
+date-released: "2026-12-01"
+doi: "10.5281/zenodo.24539809"
 authors:
   - family-names: Jiang
     given-names: Jianou

@@ -6,8 +6,27 @@ Ranges are over the twelve targets (Kawamura 180-1020, Hoyas group 500-5000, Sap
 model over DNS minus one, in per cent. 'PRT' is the baseline of rate_laws_and_prediction.py: temperature and
 <v theta> with Pr_t = 0.85, <u theta> by gradient diffusion with C_theta = 0.3.
 """
+import re
+
 PRED = 'rate_laws_and_prediction.json'
 B = 'prediction_baselines.json'
+
+
+# A6b records the selection limits and continuation in one producer-written field.
+PROFILE_LIMITS = re.compile(
+    r'profile on (?P<lower>[\d.]+) <= y\+ <= (?P<upper>[\d.]+); '
+    r'held at its value at y\+ = (?P=lower) below and at y\+ = (?P=upper) above '
+    r'\(fixed before scoring\); sensitivity: held beyond y\+ = (?P<sensitivity>[\d.]+)'
+)
+
+
+def profile_limit(field):
+    def read(result):
+        match = PROFILE_LIMITS.fullmatch(result['prt_profile']['continuation'])
+        if match is None:
+            raise ValueError('Unrecognized A6b Pr_t profile continuation')
+        return float(match[field])
+    return read
 
 
 def spct(v):
@@ -34,7 +53,14 @@ def hi(f):
     return lambda d: f(d)[1]
 
 
-ENTRIES = []
+ENTRIES = [
+    dict(name=name, file=B, key=profile_limit(field), fmt='{:g}', note=note)
+    for name, field, note in (
+        ('nHrPrtpYMin', 'lower', 'Pr_t calibration, lower sample-selection limit in wall units'),
+        ('nHrPrtpYMax', 'upper', 'Pr_t calibration, upper sample-selection limit in wall units'),
+        ('nHrPrtpYMaxAlt', 'sensitivity', 'Pr_t calibration, sensitivity upper limit in wall units'),
+    )
+]
 for tag, form in (('Const', 'CONST'), ('Prof', 'SHEAR'), ('Budget', 'BUDGET'), ('Grad', 'PRT')):
     ENTRIES += [dict(name=f'nHr{tag}PeakMin', file=PRED, key=lo(over_targets(form, 'qx_peak')), fmt=spct,
                      note=f'peak <u theta> error, form {form} of rate_laws_and_prediction.py (calibration present180), twelve targets, smallest (%)'),

@@ -1,0 +1,262 @@
+{
+  "reconstruction": {
+    "run": "long_waves",
+    "scalar": "dev5_k0p25",
+    "bulk_cases": {
+      "long_waves": 22,
+      "re_tau_395": 7
+    },
+    "band_cells": 51,
+    "printed_bound": 0.224,
+    "drive": 0.22361993769109,
+    "production_transport": 0.22516225394748407
+  },
+  "short_waves": {
+    "selection": {
+      "runs": [
+        "long_waves",
+        "re_tau_395"
+      ],
+      "short_lambda_plus_max": 1508.5,
+      "keys": {
+        "long_waves": [
+          "dev1_k0p75",
+          "dev1_k1",
+          "dev2_k1",
+          "dev3_k1",
+          "dev4_k1",
+          "dev5_k1",
+          "dev6_k1",
+          "dev7_k1",
+          "dev8_k1",
+          "src_k1",
+          "src_k2"
+        ],
+        "re_tau_395": [
+          "dev1_k2",
+          "dev1_k4",
+          "dev2_k4",
+          "src_k2",
+          "src_k4",
+          "wall_dev_k13",
+          "wall_dev_k2",
+          "wall_dev_k4",
+          "wall_dev_k9"
+        ]
+      },
+      "n_by_run": {
+        "long_waves": 11,
+        "re_tau_395": 9
+      },
+      "n": 20
+    },
+    "joined": [
+      {
+        "run": "long_waves",
+        "case": "dev1_k0p75",
+        "kh": 0.75,
+        "lambda_plus": 1507.9644737231006,
+        "quad": 2.3667477437501083,
+        "rel_const": 1.137661886899027
+      },
+      {
+        "run": "long_waves",
+        "case": "dev1_k1",
+        "kh": 1.0,
+        "lambda_plus": 1130.9733552923256,
+        "quad": 2.9714708662302343,
+        "rel_const": 1.084392361276765
+      },
+      {
+        "run": "long_waves",
+        "case": "dev2_k1",
+        "kh": 1.0,
+        "lambda_plus": 1130.9733552923256,
+        "quad": 2.8821529302851396,
+        "rel_const": 1.054818676037127
+      },
+      {
+        "run": "long_waves",
+        "case": "dev3_k1",
+        "kh": 1.0,
+        "lambda_plus": 1130.9733552923256,
+        "quad": 2.7982294803851366,
+        "rel_const": 1.0097772687350037
+      },
+      {
+        "run": "long_waves",
+        "case": "dev4_k1",
+        "kh": 1.0,
+        "lambda_plus": 1130.9733552923256,
+        "quad": 2.8869630366611445,
+        "rel_const": 0.9613445180547174
+      },
+      {
+        "run": "long_waves",
+        "case": "dev5_k1",
+        "kh": 1.0,
+        "lambda_plus": 1130.9733552923256,
+        "quad": 3.3407539681030634,
+        "rel_const": 0.9294834832339831
+      },
+      {
+        "run": "long_waves",
+        "case": "dev6_k1",
+        "kh": 1.0,
+        "lambda_plus": 1130.9733552923256,
+        "quad": 3.892447250056775,
+        "rel_const": 0.908974501937372
+      },
+      {
+        "run": "long_waves",
+        "case": "dev7_k1",
+        "kh": 1.0,
+        "lambda_plus": 1130.9733552923256,
+        "quad": 4.062222535518768,
+        "rel_const": 0.8690743323265859
+      },
+      {
+        "run": "long_waves",
+        "case": "dev8_k1",
+        "kh": 1.0,
+        "lambda_plus": 1130.9733552923256,
+        "quad": 3.904142296036052,
+        "rel_const": 0.8201002652139622
+      },
+      {
+        "run": "long_waves",
+        "case": "src_k1",
+        "kh": 1.0,
+        "lambda_plus": 1130.9733552923256,
+        "quad": 2.5776280095013147,
+        "rel_const": 0.948284346386102
+      },
+      {
+        "run": "long_waves",
+        "case": "src_k2",
+        "kh": 2.0,
+        "lambda_plus": 565.4866776461628,
+        "quad": 4.0379871672947765,
+        "rel_const": 0.9096492784917728
+      },
+      {
+        "run": "re_tau_395",
+        "case": "dev1_k2",
+        "kh": 2.0,
+        "lambda_plus": 1240.9290981679683,
+        "quad": 3.3057026567112664,
+        "rel_const": 1.1856889532916246
+      },
+      {
+        "run": "re_tau_395",
+        "case": "dev1_k4",
+        "kh": 4.0,
+        "lambda_plus": 620.4645490839841,
+        "quad": 6.0705995874146375,
+        "rel_const": 1.0197809452159772
+      },
+      {
+        "run": "re_tau_395",
+        "case": "dev2_k4",
+        "kh": 4.0,
+        "lambda_plus": 620.4645490839841,
+        "quad": 6.025483881191662,
+        "rel_const": 1.0159809101252455
+      },
+      {
+        "run": "re_tau_395",
+        "case": "src_k2",
+        "kh": 2.0,
+        "lambda_plus": 1240.9290981679683,
+        "quad": 2.5821591061299713,
+        "rel_const": 0.9736765942014824
+      },
+      {
+        "run": "re_tau_395",
+        "case": "src_k4",
+        "kh": 4.0,
+        "lambda_plus": 620.4645490839841,
+        "quad": 3.9136833163670874,
+        "rel_const": 0.9236139682704356
+      },
+      {
+        "run": "re_tau_395",
+        "case": "wall_dev_k13",
+        "kh": 13.0,
+        "lambda_plus": 190.91216894891818,
+        "quad": 5.744552715135288,
+        "rel_const": 0.8139886753585962
+      },
+      {
+        "run": "re_tau_395",
+        "case": "wall_dev_k2",
+        "kh": 2.0,
+        "lambda_plus": 1240.9290981679683,
+        "quad": 2.1010252633341393,
+        "rel_const": 0.9755067385539925
+      },
+      {
+        "run": "re_tau_395",
+        "case": "wall_dev_k4",
+        "kh": 4.0,
+        "lambda_plus": 620.4645490839841,
+        "quad": 2.9654336386606013,
+        "rel_const": 0.9026678988073358
+      },
+      {
+        "run": "re_tau_395",
+        "case": "wall_dev_k9",
+        "kh": 9.0,
+        "lambda_plus": 275.76202181510405,
+        "quad": 4.6985862187035705,
+        "rel_const": 0.8334844517762658
+      }
+    ],
+    "quadratic": [
+      2.1010252633341393,
+      6.0705995874146375
+    ],
+    "two_constants": [
+      0.8139886753585962,
+      1.1856889532916246
+    ],
+    "wavelength": [
+      190.91216894891818,
+      1507.9644737231006
+    ],
+    "excluded_run": "wavenumber_sweep",
+    "excluded_quadratic_fit": 0.6146534876610186,
+    "excluded": {
+      "dev1_k4": {
+        "kh": 4.0,
+        "lambda_plus": 282.7433388230814,
+        "quad": 11.343258594919273,
+        "rel_const": 0.9014915193115944,
+        "quad_error": 11.273489327768656,
+        "rel_const_error": 0.1281908727074593
+      },
+      "dev6_k4": {
+        "kh": 4.0,
+        "lambda_plus": 282.7433388230814,
+        "quad": 9.30630010367416,
+        "rel_const": 0.8719220359043114,
+        "quad_error": 9.159258846242983,
+        "rel_const_error": 0.1661668793069635
+      }
+    }
+  },
+  "coordinate": {
+    "case": "wavenumber_sweep",
+    "scalar": "dev1_k2",
+    "lower_half_cells": 108,
+    "index": 33,
+    "Re_tau": 180.0,
+    "y_plus": 18.213797057797656,
+    "d_over_h": 0.1011877614322092,
+    "y_over_h": -0.8988122385677908,
+    "prescribed": 0.158276952747265,
+    "mean_real": 0.15827693939209217,
+    "mean_imag": 5.475220971051789e-21,
+    "unshifted_reading": 0.9873947570394731
+  }
+}

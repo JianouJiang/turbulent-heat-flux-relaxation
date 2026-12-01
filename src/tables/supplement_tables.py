@@ -679,20 +679,19 @@ def s6():
         'rate_prescribed_pooled': r'Streamwise $R$ of every prescribed profile between $R$ of its own uniform member and \nTbThreeFootOwnUpper, within \nTbThreeFootOwnWithin: on the envelope pooled over the profiles (lower end \nSuFLitPoolLo--\nSuFLitPoolHi)',
         'rate_prescribed_per_case': r'The same, case by case',
         'rate_heated_wall': r'Heated wall, $kh<\nCsKhHalf$: $R$ between that of its uniform member and the largest value at $kh=\nCsKhHalf$--\nReWallAboveKhMax, within \nTbThreeFootOwnWithin{} (\nSuFLitWallLo--\nSuFLitWallHi)',
-        'rate_source': r'Free-mean source: $R$ as for the prescribed profiles, within \nTbThreeFootOwnWithin{} (\nSuFLitSrcLo--\nSuFLitSrcHi)',
+        'rate_source': r'Volumetric source with a free mean: $R$ as for the prescribed profiles, within \nTbThreeFootOwnWithin{} (\nSuFLitSrcLo--\nSuFLitSrcHi)',
         'collapse_rate_over_conventional_x': r'Within $\pm$\nSeTolRate{} of $Re_\tau=\nDsReLow$ at the same $k^+$: streamwise $R$',
         'collapse_rate_over_conventional_y': r'The same, wall-normal $R$ ($\pm$\nSeTolRate)',
         'collapse_gain_x': r'The same, gain ($\pm$\nSeTolGain)',
         'collapse_lag_x': r'The same, lag behind the drive ($\pm$\nSeTolLag$^\circ$)',
-        'rebuilt_kh_ge_1': r'Error of the flux rebuilt from its drive with $r_0$ in \nTbThreeRafRecErr, $kh\ge\nCsKhOne$',
+        'rebuilt_kh_ge_1': r'Error of the rebuilt flux using the measured drive and $r_0$ in \nTbThreeRafRecErr, $kh\ge\nCsKhOne$',
         'rebuilt_kh_lt_1': r'The same in \nTbThreeRahRecErr, $kh<\nCsKhOne$',
-
-        'wall_flux_rel_conv': r'Coupled closure with the rate profiles $r_0(y)$: wall heat flux within \nTxWallTolPct\% and $\nTxWallTolDeg^\circ$',
+        'wall_flux_rel_conv': r'Relaxation, rate profiles $r_0(y)$ (coupled): wall heat flux within \nTxWallTolPct\% and $\nTxWallTolDeg^\circ$',
         'wall_flux_lam_departs': r'Without turbulent flux the wall heat flux departs further from the DNS as the wave lengthens',
         'closures_smallest_of_five': r'That closure has the smallest error of the five, both fluxes, $kh\ge\nCsKhQuarter$',
         'closures_alg_factor_two': r'Without advection its error at least doubles, $kh\ge\nCsKhOne$',
         'closures_interval': r'Its error lies between its error on the uniform member and \nTxIntervalTop',
-        'rebuilt_trend': r'The rebuilt error grows as the wave lengthens (not among the recorded checks)',
+        'rebuilt_trend': r'The error of the rebuilt flux grows as the wave lengthens (not among the recorded checks)',
         'rebuilt_second_clause': r'It exceeds the departure of the rate from $r_0$ by no more than the error at $kh=\nCsKhHalf$; no measure of that departure is named (not scored)',
     }
     present = {c['key'] for run, _ in runs for c in lit[run]['checks']}
@@ -864,8 +863,8 @@ def s8():
     st = load('wall_heat_flux.json')['strip']
     # every closure but REL-ONE is calibrated on the uniform member of the heated wall in the dense wall set of R1
     # (src/wall_heat_flux.py: cal_one if cl == 'REL-ONE' else cal_pair); S8 says so
-    names = [('REL', 'relaxation, wall member'), ('REL-ONE', 'relaxation, scalar'), ('ALG', 'without advection'),
-             ('EDD', 'eddy diffusivity'), ('EDD-PRT', r'$Pr_t=\nCsPrtConst$'), ('LAM', 'no turbulent flux')]
+    names = [('REL', 'relaxation, rates of the uniform member'), ('REL-ONE', 'relaxation, rate profiles $r_0(y)$'), ('ALG', 'relaxation without advection'),
+             ('EDD', 'eddy diffusivity, calibrated'), ('EDD-PRT', r'eddy diffusivity, $Pr_t=\nCsPrtConst$'), ('LAM', 'mean velocity, no turbulent flux')]
     body = ''
     for i, (key, label) in enumerate(names):
         r = letters(i)
@@ -891,7 +890,7 @@ def s8():
         put(f'HStrip{tag}Repr', pct(st[strip]['wall_temperature_representation_error']), 'f', 2, note=f'S8: {strip}, wall temperature represented by twelve harmonics, error (% of the peak)', src=src + '.wall_temperature_representation_error')
         put(f'HStrip{tag}Last', pct(st[strip]['last_harmonic_effect']), 'f', 2, note=f'S8: {strip}, change of the DNS wall heat flux when the twelfth harmonic is dropped (%)', src=src + '.last_harmonic_effect')
         put(f'HStrip{tag}PeakPos', -st[strip]['peak_position_dns_plus'], 'f', 0, note=f'S8: {strip}, DNS peak upstream of the strip centre (wall units)', src=src + '.peak_position_dns_plus')
-    head = (r'\begin{tabular}{@{}lcccccc@{}}' '\n' r'\hline\hline' '\n'
+    head = (r'\begin{tabular}{@{}p{113pt}cccccc@{}}' '\n' r'\hline\hline' '\n'
             r' & \multicolumn{3}{c}{Gaussian strip} & \multicolumn{3}{c}{Raised-cosine strip} \\' '\n'
             r'Closure & Error & Peak & Shift & Error & Peak & Shift \\' '\n' r'\hline' '\n')
     frag('supp_s8_strip', head, body + r'\hline\hline' '\n' r'\end{tabular}' '\n')

@@ -130,10 +130,10 @@ def main():
     peak = dns.max()
     axf.plot(x, tw / tw.max(), color=S.MUTED, lw=1.0, ls='--', label='wall temperature')
     axf.plot(x, dns / peak, color=S.INK, lw=1.2, label='DNS')
-    axf.plot(x, rel / peak, color=S.CLOSURES['REL'][1], lw=1.0, ls=(0, (2, 1.2)), label='coupled relaxation')
+    axf.plot(x, rel / peak, color=S.CLOSURES['REL'][1], lw=1.0, ls=(0, (2, 1.2)), label=S.CLOSURES['REL'][0].replace('of the', 'of\nthe'))
     axf.set_xlim(-3, 3); axf.set_ylim(-0.42, 1.95); axf.set_yticks([0.0, 0.5, 1.0, 1.5]); axf.set_xlabel('$x/h$'); axf.set_ylabel('over peak value')
     S.background(axf.axhline(0, color=S.GRID, lw=0.6, zorder=0))
-    axf.legend(loc='upper left', borderaxespad=0.2, handlelength=1.6)
+    axf.legend(loc='upper left', borderaxespad=0.25, borderpad=0, labelspacing=0.08, handlelength=1.4, handletextpad=0.35)
     S.panel_label(axf, 'f')
     handles = h1 + [Line2D([], [], ls='none', marker=S.CLOSURES[m][2], mec=S.CLOSURES[m][1], mfc=S.CLOSURES[m][1], ms=4, mew=0.8, label=S.CLOSURES[m][0])
                     for m in ('REL-CONST', 'REL-CONV', 'REL', 'ALG', 'EDD-PRT', 'EDD')]

@@ -64,8 +64,16 @@ def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True).stdout
 
 
-def vocabulary(text):
-    t = text
+# Table I calls the first physical realization R1. Permit its three printed uses
+# in the approved scale, velocity-slice caption and named long-wave run only.
+PRINTED_REALIZATION = {('01', 'drawing'): 'Shared R1 slice',
+                       ('01', 'caption'): 'centred on the R1 velocity slice',
+                       ('07', 'caption'): 'long-wave R1 at'}
+
+
+def vocabulary(text, location=None):
+    phrase = PRINTED_REALIZATION.get(location)
+    t = text.replace(phrase, phrase.replace('R1', 'first realization')) if phrase else text
     for e in EXCEPTIONS:
         t = re.sub(e, ' ', t, flags=re.I)
     t = re.sub(r'“[^”]*”', ' ', t)           # quotations of other authors are exempt
@@ -130,6 +138,8 @@ def typed_numerals(caption):
     t = re.sub(r'(?<!\\)%.*', ' ', caption)
     t = re.sub(r'\\n[A-Z][A-Za-z]*', ' MACRO ', t)
     t = re.sub(r'\\(?:cite[tp]?|citealp|ref|label|eqref)\{[^}]*\}', ' CITE ', t)
+    # The conventional rate's zero subscript identifies a variable. Other numerals remain under test.
+    t = re.sub(r'(?<![A-Za-z])r_0(?![A-Za-z0-9])', ' LOCALRATE ', t)
     out = []
     for m in re.finditer(r'(?<![A-Za-z\\])\d+(?:[.,]\d+)?', t):
         out.append((m.group(0), re.sub(r'\s+', ' ', t[max(0, m.start() - 30):m.end() + 12])))
@@ -171,13 +181,13 @@ def check_figure(pdf, numbers, capdir=None, captions_final=False):
     fonts = [l for l in run(['pdffonts', str(pdf)]).splitlines()[2:] if l.strip()]
     fonts_embedded = all(' yes ' in f'{l} ' for l in fonts) if fonts else True
     text = run(['pdftotext', '-raw', str(pdf), '-'])
-    hits, internal = vocabulary(text)
+    hits, internal = vocabulary(text, (num, 'drawing'))
     pdf_old = old_label(text)
     cap_path = capdir / f'fig{num}.tex' if capdir is not None else None
     cap = cap_path.read_text() if cap_path is not None and cap_path.exists() else ''
     cap_text, used, missing = expand(cap, numbers)
     cap_words = len(words(cap_text))
-    cap_hits, cap_internal = vocabulary(cap_text)
+    cap_hits, cap_internal = vocabulary(cap_text, (num, 'caption'))
     allowed = CAPTION_DESIGN_VALUES.get(num, {})
     typed = typed_numerals(cap)
     typed_unlisted = [dict(numeral=v, context=c) for v, c in typed if v not in allowed]

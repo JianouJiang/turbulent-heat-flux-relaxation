@@ -1,5 +1,19 @@
 # Reproducing the results
 
+## Checking the reported equations and data
+
+After retrieving the run moments and reference profiles, run the following commands from the repository root.
+The tracked results include the inputs and coefficient values.
+
+| Command | Comparison |
+|---|---|
+| `python3 src/engineering_inputs.py` | Heater pitch and height, matched DNS amplitudes and solver denominator floors. |
+| `python3 src/equation_replay.py` | Two-component transport equations, five archived flux and temperature profiles, twelve uniform-heating targets, measured drive and phase averages. |
+| `python3 src/calibration_validation.py` | Paired calibration inputs, wall-distance cutoff and validation profiles against their original DNS references. |
+| `python3 src/reconstruction_checks.py` | The drive-reconstruction bound, the runs in the short-wave comparison and the wall-coordinate convention. |
+
+The four commands are also part of `src/run_all.py`. Figure 1 uses the same measured midspan velocity plane in all three channel sketches.
+
 ## What is here and what is not
 
 | | in this repository | |

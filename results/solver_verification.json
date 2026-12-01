@@ -1154,7 +1154,7 @@
  },
  "closure_code": {
   "measured_terms": {
-   "what": "the relaxation closure given the measured removal rate and the measured turbulent transport of each modulated case returns its DNS flux: relative profile error over 5 <= y+ <= 60, kh = 2, medians over R2-R6, nine cases",
+   "what": "pointwise flux reconstruction from DNS velocity statistics and mean temperature, measured complex local rates, measured turbulent and molecular transport, and measured wall-normal flux in streamwise shear production (-S q_y): relative profile error over 5 <= y+ <= 60, kh = 2, medians over R2-R6, nine cases",
    "source": "closure_classes.json, kh2, class '+ALL'",
    "streamwise": {
     "min": 0.002735681961349094,

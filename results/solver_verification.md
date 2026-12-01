@@ -23,7 +23,7 @@
 | conduction profile against its exact solution | 1.2656542480726785e-14 | 0.002 |
 | control off: largest difference from the base step, 7 fields, 20 steps | 0.0 | 0.0 |
 
-Closure code: with the measured rate and transport, streamwise error 0.0027-0.0115, wall-normal 0.0022-0.0064 (9 cases); coupled solver 2.14e-04.
+Closure code: pointwise flux reconstruction from DNS velocity statistics and mean temperature, measured complex local rates, measured turbulent and molecular transport, and measured wall-normal flux in streamwise shear production (-S q_y): relative profile error over 5 <= y+ <= 60, kh = 2, medians over R2-R6, nine cases. Streamwise error 0.0027-0.0115, wall-normal 0.0022-0.0064 (9 cases). With both DNS fluxes the maximum relative temperature error over the dense wall set is 2.14e-04.
 
 ## Wall-normal operator convergence
 

@@ -9,7 +9,7 @@
 The files are assets of the release `data-v1` of this repository, one tar file per run. Each is downloaded, its
 digest compared with `data/dns_moments_manifest.json`, unpacked into `data/dns_moments/<run>/` (or the directory
 named by HEATFLUX_DNS_MOMENTS), and the digests of the two files inside compared again. A file with another digest
-is deleted and reported. If the plain download is refused (while the repository is private), the GitHub command-line
+is deleted and reported. If the download fails, the GitHub command-line
 tool is used when it is installed and logged in: `gh release download data-v1 -R <repository>`.
 
 Run it with `-I` (isolated mode): the downloaded archives are data from the network.

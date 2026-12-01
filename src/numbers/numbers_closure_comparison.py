@@ -168,7 +168,7 @@ ENTRIES += [dict(name='nRvVerRows', file=VERIFICATION, key='n_rows', fmt='{:d}',
                  note='observed order of the Neumann Laplacian'),
             # the two closure-code checks of F6
             dict(name='nRvCodeMeasuredXMin', file=VERIFICATION, key='closure_code/measured_terms/streamwise/min', fmt='{:.4f}',
-                 note='closure given the measured rate and transport, streamwise profile error at kh = 2, smallest median'),
+                 note='pointwise reconstruction with measured complex local rates, turbulent and molecular transport, and measured wall-normal flux in shear production, streamwise profile error at kh = 2, smallest median'),
             dict(name='nRvCodeMeasuredXMax', file=VERIFICATION, key='closure_code/measured_terms/streamwise/max', fmt='{:.4f}',
                  note='the same, largest median'),
             dict(name='nRvCodeMeasuredYMin', file=VERIFICATION, key='closure_code/measured_terms/wall_normal/min', fmt='{:.4f}',
